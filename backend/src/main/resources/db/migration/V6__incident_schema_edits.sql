@@ -1,0 +1,10 @@
+ALTER TABLE incidents ADD COLUMN workspace_id UUID NOT NULL REFERENCES workspaces(id) ON DELETE RESTRICT;
+ALTER TABLE incidents ADD COLUMN reporter_id UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT;
+ALTER TABLE incidents ADD COLUMN service_id UUID NOT NULL REFERENCES services(id) ON DELETE RESTRICT;
+ALTER TABLE incidents ADD COLUMN owner_id UUID REFERENCES users(id) ON DELETE RESTRICT;
+ALTER TABLE incidents ADD COLUMN assigned_team_id UUID NOT NULL REFERENCES teams(id) ON DELETE RESTRICT;
+ALTER TABLE incidents ADD COLUMN severity VARCHAR(50) NOT NULL;
+ALTER TABLE incidents ADD COLUMN priority VARCHAR(50) NOT NULL;
+ALTER TABLE incidents ADD COLUMN closed_at timestamp with time zone;
+ALTER TABLE incidents ADD COLUMN resolution TEXT;
+ALTER TABLE incidents ADD COLUMN resolved_at timestamp with time zone;

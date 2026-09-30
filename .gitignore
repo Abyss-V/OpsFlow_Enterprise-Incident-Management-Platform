@@ -1,0 +1,16 @@
+# IntelliJ
+.idea/
+
+# Maven
+target/
+
+# Secrets
+*.key
+*.pem
+.env
+.env.*
+
+# Logs
+*.log
+
+frontend
