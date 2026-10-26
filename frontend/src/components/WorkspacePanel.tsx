@@ -10,6 +10,7 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
   const { id } = useParams();
   const {token,logout} = useAuth()
   const navigate = useNavigate()
+  const [error,setError] = useState()
   const [incidents,setIncidents] = useState({items:[],nextCursor: null})
   const [loading,setLoading] = useState(false)
   const getIncidents=async(cursor)=>
@@ -46,11 +47,12 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
           }
           else
           {
-            throw new Error()
+            const message = await readApiError(res)
+            setError(message)
           }
       }catch(err)
       {
-        console.log(err)
+        setError("something wrong with the server")
       }finally
       {
         setLoading(false)
@@ -73,6 +75,7 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
       <h2>Incidents</h2>
       <Incidents profile={profile} setIncidents={setIncidents} incidents={incidents}/>
       {incidents.nextCursor !== null && (<button disabled={loading} onClick={()=>getIncidents(incidents.nextCursor)}>{loading?"Loading...":"Load More"}</button>)}      </div>
+    {error && <h3 className="error">{error}</h3>}
     </div>
     <Footer profile={profile}/>
     </>

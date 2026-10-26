@@ -60,15 +60,14 @@ const Profile = ({profile}:{profile:ProfileType}) => {
             }
             else
             {
-                const errorData = await res.json();
-         
-                throw new Error(errorData.message || "Something Wrong" )
-                
+                const message = await readApiError(res)
+                            setError(message)
+
             }
         }catch(err:any)
         {
     
-            setError("something wrong with editing profile")
+            setError("something wrong with the server")
             return;
         }
     }

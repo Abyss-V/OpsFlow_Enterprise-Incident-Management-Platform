@@ -49,15 +49,15 @@ const Signup = () => {
             }
             else
             {
-                const errorData = await data.json();
-         
-                throw new Error(errorData.message || "Something Wrong" )
+                                const message = await readApiError(res)
+
+                                               setError(message)
+
                 
             }
         }catch(err:any)
         {
-            setError(err.message)
-            return;
+            setError("something wrong with the server")
         }
         
 

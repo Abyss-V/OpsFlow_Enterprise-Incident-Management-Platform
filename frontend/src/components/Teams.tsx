@@ -11,6 +11,7 @@ const Teams = ({profile}:{profile:ProfileType}) => {
     const [teams,setTeams] = useState([])
     const {token,logout} = useAuth()
     const navigate = useNavigate()
+    const [error,setError] = useState()
     const [workspace,setWorkspace] = useState(null)
     useEffect(()=>
         {
@@ -36,10 +37,15 @@ const Teams = ({profile}:{profile:ProfileType}) => {
                            setTeams(teamsJson)
                     
                         }
+                        else
+                            {
+                                                const message = await readApiError(res)
+                                    setError(message)
+                            }
                     }
                     catch(err)
                     {
-                        console.log(err)
+                        setError("something wrong with the server")
                     }
                 }
                 const getWorkspace = async()=>
@@ -64,10 +70,16 @@ const Teams = ({profile}:{profile:ProfileType}) => {
                                setWorkspace(workspaceJson)
                         
                             }
+                            else
+                                {
+                                                    const message = await readApiError(res)
+                                                    setError(message)
+
+                                }
                         }
                         catch(err)
                         {
-                            console.log(err)
+                            setError("something wrong with the server")
                         }
                     }
                     getTeams()
@@ -81,6 +93,7 @@ const Teams = ({profile}:{profile:ProfileType}) => {
         <div className='teams'>
         {teams && teams.length != 0 ? teams.map((team)=><Team team={team} error=""/>):<h3 className='notfound'>teams not found.</h3>}
         </div>
+        {error && <h3 className="error">{error}</h3>}
     </div>
     <Footer profile={profile}/>
     </>

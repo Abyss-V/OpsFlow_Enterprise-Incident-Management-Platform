@@ -14,9 +14,12 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
     const [showEdit,setShowEdit] = useState("")
     const navigate = useNavigate()
     const [services,setServices] = useState([])
-    const [notify,setNotify] = useState({"createIncident":{"error":"","success":
-    ""
-    }})
+ const [notify, setNotify] = useState({
+  createIncident: { error: "", success: "" },
+  handleEditIncident: { error: "", success: "" },
+  handleCloseIncident: { error: "", success: "" },
+  defaultError: { error: "", success: "" }
+});
     const [title,setTitle] = useState("")
     const [description,setDescription] = useState("")
     const [severity,setSeverity] = useState("")
@@ -45,19 +48,27 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           {
             
             getIncidents(null)
-            setNotify((prev)=>({...prev,createIncident:{"error":"","success":"incident has been closed"}}))
+            setNotify((prev)=>({...prev,handleCloseIncident:{"error":"","success":"incident has been closed"}}))
 
 
           }
           else
           {
-            setNotify((prev)=>({...prev,createIncident:{"error":"something wrong with closing incident","success":""}}))
+                            const message = await readApiError(res)
+
+            setNotify((prev)=>({...prev,handleCloseIncident:{"error":message,"success":""}}))
           }
         }
         catch(err)
         
         {
-          console.log(err)
+               setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
         }
       }
     const handleEditIncident = async(e,id)=>
@@ -81,19 +92,28 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           {
             
             getIncidents(null)
-            setNotify((prev)=>({...prev,createIncident:{"error":"","success":"incident has been edited"}}))
+            
+            setNotify((prev)=>({...prev,handleEditIncident:{"error":"","success":"incident has been edited"}}))
             setShowEdit("")
 
           }
           else
           {
-            setNotify((prev)=>({...prev,createIncident:{"error":"something wrong with editing incident","success":""}}))
+                            const message = await readApiError(res)
+
+            setNotify((prev)=>({...prev,handleEditIncident:{"error":message,"success":""}}))
           }
         }
         catch(err)
         
         {
-          console.log(err)
+                 setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
         }
       }
      const getIncidents=async(cursor)=>
@@ -128,9 +148,21 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
                 
        
           }
+          else
+            {
+                               const message = await readApiError(res)
+        setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+
+            }
       }catch(err)
       {
-        console.log(err)
+            setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
       }finally
       {
         setLoading(false)
@@ -164,13 +196,21 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           }
           else
           {
-            setNotify((prev)=>({...prev,createIncident:{"error":"something wrong with creating incident","success":""}}))
+                             const message = await readApiError(res)
+
+            setNotify((prev)=>({...prev,createIncident:{"error":message,"success":""}}))
           }
         }
         catch(err)
         
         {
-          console.log(err)
+                 setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
         }
       }
     
@@ -198,11 +238,22 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
             
 
           }
+          else
+            {
+                     const message = await readApiError(res)
+        setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+            }
         }
         catch(err)
         
         {
-          console.log(err)
+                setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
         }
         }
        
@@ -276,7 +327,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
 
             </div>
             {incidents.nextCursor !== null && (<button disabled={loading} onClick={()=>getIncidents(incidents.nextCursor)}>{loading?"Loading...":"Load More"}</button>)}
-
+        {notify["defaultError"].error && <h3 className="error">{notify["defaultError"].error }</h3>}
         </section>
         <Footer profile={profile}/>
     

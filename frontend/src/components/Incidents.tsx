@@ -38,10 +38,14 @@ const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,pro
               setSuccess(id)
          
             }
+            else
+              {
+           const message = await readApiError(res)
+                setError(message)
+              }
         }catch(err)
         {
-          setError(id)
-          console.log(err)
+      setError("something wrong with the server")
         }
     }
   return (
@@ -67,6 +71,7 @@ const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,pro
       </>)}
         </div>
       )):<h2 className='notfound'>No incident found.</h2> }
+      {error && <h3 className="error">{error}</h3>}
     </div>
   )
 }

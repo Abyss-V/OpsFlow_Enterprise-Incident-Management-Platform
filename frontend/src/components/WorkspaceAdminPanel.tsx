@@ -28,7 +28,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
   const [serviceName,setServiceName] = useState("")
   const [editServiceName,setEditServiceName] = useState("")
   const [loading,setLoading] = useState(false)
-  const [notify,setNotify]= useState({"createTeam":{"error":"","success":""},"editTeam":{"error":"","success":""},"createService":{"error":"","success":""},"editService":{"error":"","success":""},"removeService":{"error":"","success":""},"removeTeam":{"error":"","success":""},"editIncident":{"error":"","success":""},"handleJoin":{"error":"","success":""}})
+  const [notify,setNotify]= useState({"createTeam":{"error":"","success":""},"editTeam":{"error":"","success":""},"createService":{"error":"","success":""},"editService":{"error":"","success":""},"removeService":{"error":"","success":""},"removeTeam":{"error":"","success":""},"editIncident":{"error":"","success":""},"handleJoin":{"error":"","success":""},"defaultError":{"error":"","success":""}})
   const [showEditServiceForm,setShowEditServiceForm] = useState("")
   const [email,setEmail] = useState("")
   const getIncidents=async(cursor)=>
@@ -63,9 +63,15 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
                 
        
           }
+          else
+            {
+               const message = await readApiError(res)
+                                           setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+            }
       }catch(err)
       {
-        console.log(err)
+
+                                           setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with server","success":""}}))
       }finally
       {
         setLoading(false)
@@ -101,17 +107,20 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
 
           return;
         }
+
         else
         {
 
-          throw new Error()
+                  const message = await readApiError(res)
+                            setNotify(prev=> ({...prev,handleJoin:{"error":message,"success":""}}))
+
+
         }
       }
       catch(err)
       {
-        setNotify(prev=> ({...prev,handleJoin:{"error":"user already in the workspace or not found","success":""}}))
+        setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
 
-        console.log(err)
       }
     }
   const handleRemoveService = async(e,id)=>{
@@ -139,14 +148,17 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
           }
           else
           {
-            setNotify(prev=> ({...prev,removeService:{"error":"service bounded to incidents","success":""}}))
+                           const message = await readApiError(res)
+
+            setNotify(prev=> ({...prev,removeService:{"error":message,"success":""}}))
             return;
           }
         }
         catch(err)
         
         {
-          console.log(err)
+                     setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
+
         }
   }
   const handleEditService = async(e,id)=>
@@ -179,7 +191,9 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
           }
         
           else
-        {            setNotify(prev=> ({...prev,editService:{"error":"something wrong with editing service","success":""}}))
+        {     
+                                     const message = await readApiError(res)
+       setNotify(prev=> ({...prev,editService:{"error":message,"success":""}}))
 
   
         }
@@ -187,7 +201,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
         catch(err)
         
         {
-          console.log(err)
+       setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
         }
     }
   const handleCreateService = async(e)=>
@@ -217,17 +231,19 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
 
             setShowServiceForm(false)
             setServiceName("")
-            setTeam(null)
+            setTeam("")
           }
           else
           {
-                     setNotify(prev=> ({...prev,createService:{"error":"something wrong with creating service","success":""}}))
+                                                 const message = await readApiError(res)
+
+                     setNotify(prev=> ({...prev,createService:{"error":message,"success":""}}))
           }
         }
         catch(err)
         
         {
-          console.log(err)
+                     setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
         }
     }
   const handleEditTeam = async(e,id)=>
@@ -257,13 +273,15 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
         }
         else
         {
-          setNotify(prev=> ({...prev,editTeam:{"error":"something wrong with editing team","success":""}}))
+                                                           const message = await readApiError(res)
+
+          setNotify(prev=> ({...prev,editTeam:{"error":message,"success":""}}))
         }
       }
       catch(err)
       
       {
-        console.log(err)
+          setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
       }
     }
   const handleCreateTeam = async(e)=>
@@ -294,14 +312,17 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
             }
             else
             {
-              setNotify(prev=> ({...prev,createTeam:{"error":"something wrong with creating team","success":""}}))
+                                                                         const message = await readApiError(res)
+
+              setNotify(prev=> ({...prev,createTeam:{"error":message,"success":""}}))
              
             }
           }
           catch(err)
           
           {
-            console.log(err)
+                         setNotify(prev=> ({...prev,createTeam:{"error":"something wrong with the server","success":""}}))
+
           }
     }
     const handleRemoveTeam = async(e,id)=>
@@ -329,8 +350,10 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
               else
               {
               
-                  setNotify(prev=> ({...prev,removeTeam:{"error":"team bounded to incidents","success":""}}))
-                  return;
+                                                                                         const message = await readApiError(res)
+
+                  setNotify(prev=> ({...prev,removeTeam:{"error":message,"success":""}}))
+                  
                 
               }
             
@@ -338,7 +361,8 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
             catch(err)
             
             {
-              console.log(err)
+                                setNotify(prev=> ({...prev,removeTeam:{"error":"something wrong with the server","success":""}}))
+
             }
       }
   useEffect(()=>
@@ -366,11 +390,18 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
             setTeams(team)
 
           }
+          else
+            {
+                  const message = await readApiError(res)
+
+                  setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+            }
         }
         catch(err)
         
         {
-          console.log(err)
+                           setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
+
         }
         }
         const getServices = async()=>
@@ -395,11 +426,17 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
               
   
             }
+            else
+              {
+                const message = await readApiError(res)
+
+                  setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+              }
           }
           catch(err)
           
           {
-            console.log(err)
+            setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
           }
           }
       const getUsers = async()=>
@@ -423,11 +460,17 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
             setUsers(us.filter((user)=>user.role != "WORKSPACEADMIN"))
 
           }
+          else
+            {
+                    const message = await readApiError(res)
+
+                  setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+            }
         }
         catch(err)
         
         {
-          console.log(err)
+              setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
         }
         }
         getUsers()
@@ -438,7 +481,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
     useEffect(()=>
       {
           const timer = setTimeout(() => {
-            setNotify({"createTeam":{"error":"","success":""},"editTeam":{"error":"","success":""},"createService":{"error":"","success":""},"editService":{"error":"","success":""},"removeService":{"error":"","success":""},"removeTeam":{"error":"","success":""},"editIncident":{"error":"","success":""},"handleJoin":{"error":"","success":""}})
+            setNotify({"createTeam":{"error":"","success":""},"editTeam":{"error":"","success":""},"createService":{"error":"","success":""},"editService":{"error":"","success":""},"removeService":{"error":"","success":""},"removeTeam":{"error":"","success":""},"editIncident":{"error":"","success":""},"handleJoin":{"error":"","success":""},"defaultError":{"error":"","success":""}})
 
               }, 2000);
           
@@ -494,9 +537,10 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
                   <input value={teamName} onChange={(e)=>setTeamName(e.target.value)}/>
                   <button>Create</button>
                   {notify['createTeam'].error!=""&&<h3 className='error'>{notify['createTeam'].error}</h3>}
-                  {notify['createTeam'].success&&<h3 className='success'>{notify['createTeam'].success}</h3>}
                 </form>
                 )}
+                                  {notify['createTeam'].success&&<h3 className='success'>{notify['createTeam'].success}</h3>}
+
               </div>
               <div>
              
@@ -554,9 +598,9 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
             </select>
             <button>Create</button>
             {notify['createService'].error!=""&&<h3 className='error'>{notify['createService'].error}</h3>}
-   {notify['createService'].success&&<h3 className='success'>{notify['createService'].success}</h3>}
                   </form>
                 )}
+                 {notify['createService'].success&&<h3 className='success'>{notify['createService'].success}</h3>}
               </div>
             </div>
             <div className='incidents-container workspace-incidents'>
@@ -579,6 +623,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
                   {notify['handleJoin'].success&&<h3 className='success'>{notify['handleJoin'].success}</h3>}
               </form>
             </div>
+            {notify["defaultError"].error && <h3 className="error">{notify["defaultError"].error}</h3>}
     </section>
     <Footer profile={profile}/>
     </>

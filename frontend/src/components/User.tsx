@@ -5,7 +5,8 @@ import Workspace from "./Workspace"
 import type { ProfileType } from './ProfileType'
 
 const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:ProfileType}) => {
-    const [notify,setNotify]= useState({"addUser":{"error":"","success":""},"teamUserEdit":{"error":"","success":""},"roleEdit":{"error":"","success":""},"teamUserRemove":{"error":"","success":""}})
+    const [notify,setNotify]= useState({"addUser":{"error":"","success":""},"teamUserEdit":{"error":"","success":""},"roleEdit":{"error":"","success":""},"teamUserRemove":{"error":"","success":""},defaultError: { error: "", success: "" },
+handleUserRemove: { error: "", success: "" }})
     const [showEdit,setShowEdit] = useState("")
     const [role,setRole] = useState("")
     const [roles,setRoles] = useState([])
@@ -52,10 +53,17 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                     setTeam("")
             
                 }
+                else
+                    {
+                                                                const message = await readApiError(res)
+                    setNotify(prev=> ({...prev,addUser:{"error":message,"success":""}}))
+
+                    }
             }
             catch(err)
             {
-                console.log(err)
+                                    setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with server","success":""}}))
+
             }
         }
         const handleTeamUserRemove = async()=>
@@ -82,10 +90,17 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                     
                 
                     }
+                else
+                    {
+                                        const message = await readApiError(res)
+                        setNotify(prev=> ({...prev,teamUserRemove:{"error":message,"success":""}}))
+
+                    }
                 }
                 catch(err)
                 {
-                    console.log(err)
+                                           setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
+
                 }
             }
     const handleWorkspaceUserRemove = async()=>
@@ -113,10 +128,15 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                 
             
                 }
+                else{
+                                                        const message = await readApiError(res)
+                                           setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+                }
             }
             catch(err)
             {
-                console.log(err)
+                                                           setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
+
             }
             
         }
@@ -129,6 +149,7 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                 headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
                 body:JSON.stringify({newTeamName:team})
             }
+            try{
             const res =  await fetch(`http://localhost:8080/api/workspaces/${profile.workspace}/users/${user.id}`,requestOptions)
             if(res.status==401)
                 {
@@ -147,15 +168,22 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                 
             
                 }
-            else
+                else
+                    {
+                                                                                const message = await readApiError(res)
+                setNotify(prev=> ({...prev,teamUserEdit:{"error":message,"success":""}}))
+
+                    }
+                }
+            catch(err)
             {
-                setNotify(prev=> ({...prev,teamUserEdit:{"error":"Something wrong with the edit","success":""}}))
-           
+                           setNotify(prev=> ({...prev,defaultError:{"error":"Something wrong with the server","success":""}}))
+
             }
         }
     const handleUserEdit = async()=>
         {
-            if(profile.workspace == null && workspace == "")
+            if(user.workspace == null && workspace === "")
                 {
                     setNotify(prev=> ({...prev,roleEdit:{"error":"you must select a workspace","success":""}}))
                     return
@@ -165,7 +193,8 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                 method:'PUT',
                 headers:{'Content-Type':'application/text',Authorization:`Bearer ${token}`},
                 body:role
-            }
+            };
+            try{
             const res =  await fetch(`http://localhost:8080/api/workspaces/${user.workspace? user.workspace: workspace}/users/${user.id}/role`,requestOptions)
             if(res.status==401)
                 {
@@ -191,9 +220,16 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                             }
                         }))
                 }
-            else
+                else
+                    {
+                         const message = await readApiError(res)
+                                             setNotify(prev=> ({...prev,roleEdit:{"error":message,"success":""}}))
+
+                    }
+                }
+            catch(err)
             {
-                setNotify(prev=> ({...prev,roleEdit:{"error":"user must be in a workspace and verified","success":""}}))
+                setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
     
             }
             
@@ -220,10 +256,15 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
 
                   
                     }
+                    else{
+                                                 const message = await readApiError(res)
+                                                                                           setNotify(prev=> ({...prev,handleUserRemove:{"error":message,"success":""}}))
+
+                    }
                 }
                 catch(err)
                 {
-                    console.log(err)
+                                           setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
                 }                
             }
 
@@ -253,11 +294,17 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                         setTeams(team)
             
                       }
+                      else
+                        {
+                                                                             const message = await readApiError(res)
+                                           setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+
+                        }
                     }
                     catch(err)
                     
                     {
-                      console.log(err)
+                                           setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
                     }
                     }
                     const getServices = async()=>
@@ -282,11 +329,17 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                           
               
                         }
+                        else
+                            {
+                                   const message = await readApiError(res)
+                                           setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+                            }
                       }
                       catch(err)
                       
                       {
-                        console.log(err)
+                                                                  setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
+
                       }
                       }
                       getTeams()
@@ -301,6 +354,7 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                 headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
               
             }
+            try{
             const res =  await fetch(`http://localhost:8080/api/users/roles`,requestOptions)
             if(res.status==401)
                 {
@@ -313,6 +367,16 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                 const rolesJson = await res.json()
                 setRoles(rolesJson) 
         
+                }
+                else
+                    {
+                           const message = await readApiError(res)
+                                           setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+                    }
+                }catch(err)
+                {
+                       
+                                           setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
                 }
             }
             const getWorkspaces = async()=>
@@ -337,10 +401,17 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                       setWorkspaces(ws)
       
                     }
+                    else
+                        {
+                               const message = await readApiError(res)
+                                           setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+                        }
+             
                   }
                   catch(err)
                   {
-                    console.log(err)
+                                                               setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
+
                   }
                 }
                 getWorkspaces()
@@ -351,7 +422,8 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
         useEffect(()=>
             {
                 const timer = setTimeout(() => {
-                    setNotify({"addUser":{"error":"","success":""},"teamUserEdit":{"error":"","success":""},"roleEdit":{"error":"","success":""},"teamUserRemove":{"error":"","success":""}})
+                    setNotify({"addUser":{"error":"","success":""},"teamUserEdit":{"error":"","success":""},"roleEdit":{"error":"","success":""},"teamUserRemove":{"error":"","success":""},defaultError: { error: "", success: "" },
+handleUserRemove: { error: "", success: "" }})
                 }, 2000);
                 
                 return () => clearTimeout(timer);
@@ -368,6 +440,7 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
     <h2><span>Team:</span> {user.team==null?"No team":user.team}</h2>
     <h2><span>Verified:</span> {user.workspace==null?"unjoined":user.verified?"Verified":"Unverified"}</h2>
     <h2><span>CreatedAt:</span> {user.createdAt}</h2>
+    {notify["defaultError"].error && <h3 className="error">{notify["defaultError"].error}</h3>}
   </div>
   {(showEdit=="" && profile.role == "PLATFORMADMIN") &&<button onClick={()=>{setShowEdit(user.id)}}>Edit</button>}
   {
@@ -405,7 +478,7 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
     <>
 
   <button  className="remove-user"onClick={()=>handleUserRemove()}>Remove</button>
-  
+{notify["handleUserRemove"].error && <h3 className="error">{notify["handleUserRemove"].error}</h3>}  
   </>
   )}
    {(showEdit=="" && user.team && profile.role == "WORKSPACEADMIN") &&<button onClick={()=>{setShowEdit(user.id)}}>Edit</button>}
@@ -418,8 +491,8 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                   <option value="">Select a team...</option>
                   {teams && teams.map((t)=><option value={t.name}>{t.name}</option>)}
                   </select>
-                  {notify["teamUserEdit"].error!=""&&<h3 className='error'>{notify["teamUserEdit"].error}</h3>}
-                  {notify["teamUserEdit"].success&&<h3 className='success'>{notify["teamUserEdit"].success}</h3>}
+                  {notify["addUser"].error!=""&&<h3 className='error'>{notify["addUser"].error}</h3>}
+                  {notify["addUser"].success&&<h3 className='success'>{notify["addUser"].success}</h3>}
         <button onClick={user.team ?(e)=>handleWorkspaceUserEdit(e):(e)=>handleTeamAddUser(e)}>{user.team?"Edit Team":"Add"}</button>
         
     

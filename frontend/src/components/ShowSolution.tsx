@@ -9,6 +9,7 @@ const ShowSolution = ({profile}:{profile:ProfileType}) => {
     const {id,incidentId} = useParams()
     const {token,logout} = useAuth()
     const navigate = useNavigate()
+    const [Error,setError] = useState()
     const [incident,setIncident] = useState(null)
     useEffect(()=>{
         const getIncident = async()=>
@@ -33,9 +34,15 @@ const ShowSolution = ({profile}:{profile:ProfileType}) => {
                           setIncident(incid)
                    
                       }
+                      else{
+                                        const message = await readApiError(res)
+
+                                    setError(message)
+
+                      }
                   }catch(err)
                   {
-                    console.log(err)
+                                    setError("Something wrong with server")
                   }
             }
             getIncident()
@@ -63,6 +70,7 @@ const ShowSolution = ({profile}:{profile:ProfileType}) => {
         </div>
         </div>
         )}
+        {error&&<h3 className="error">{error}</h3>}
     <Footer profile={profile}/>
     </>
   )

@@ -9,7 +9,7 @@ const Incident = ({incident}:{incident:IncidentType}) => {
   const [showserviceEdit,setShowServiceEdit] = useState("")
   const [services,setServices] = useState([])
   const [service,setService] = useState("")
-  const [notify,setNotify]= useState({"serviceChange":{"error":"","success":""}})
+  const [notify,setNotify]= useState({"serviceChange":{"error":"","success":""},"defaultError":{"error":"","success":""}})
   const severity= {
     "CRITICAL":"#880808",
     "MEDIUM":"#FFBF00",
@@ -46,15 +46,22 @@ const Incident = ({incident}:{incident:IncidentType}) => {
 
       }
     else
-    {
-      setNotify(prev=> ({...prev,serviceChange:{"error":"Something wrong with changing service","success":""}}))
+    {       const message = await readApiError(res)
+   
+      setNotify(prev=> ({...prev,serviceChange:{"error":message,"success":""}}))
 
     }
     }
     catch(err)
     
     {
-      console.log(err)
+      setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
     }
     }
   useEffect(()=>
@@ -81,11 +88,22 @@ const Incident = ({incident}:{incident:IncidentType}) => {
             setShowServiceEdit("")
 
           }
+          else
+            {
+                const message = await readApiError(res)
+        setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+            }
         }
         catch(err)
         
         {
-          console.log(err)
+          setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
         }
         }
         getServices()

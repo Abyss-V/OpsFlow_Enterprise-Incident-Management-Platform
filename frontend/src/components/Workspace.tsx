@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import type { ProfileType } from './ProfileType'
 const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:String}) => {
   const [workspaceState,setWorkspaceState] = useState(null)
+  const [error,setError] = useState()
   const {token,logout} = useAuth()
   const navigate = useNavigate()
 
@@ -22,12 +23,21 @@ const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:String}) 
                   Authorization:`Bearer ${token}`
                 }
               }
+              try{
               const res = await fetch(`http://localhost:8080/api/workspaces/${workspace}`,requestOptions)
               if(res.ok)
                 {
                   const data = await res.json();
                   setWorkspaceState(data)
                 }
+                else
+                  {
+                     const message = await readApiError(res)
+setErrpr(error)                  }
+                  }catch(err)
+                  {
+                    setError("something wrong with the server")
+                  }
             }
             getworkspace()
       },[])
@@ -47,6 +57,7 @@ const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:String}) 
 
         <h3 className='status'><span>Status:</span> {profile.workspace && profile.verified == false ?"Unverified":profile.workspace == null?"Unjoined":"Verified"}</h3>
       </div>)}
+      {error && <h3 className="error">{error}</h3>}
       </div>
   )
 }

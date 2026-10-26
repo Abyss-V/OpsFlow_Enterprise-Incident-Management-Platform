@@ -16,7 +16,7 @@ type WorkspaceType =
   name:string
 }
 const AdminPanel = ({profile}:{profile:ProfileType}) => {
-  const [notify,setNotify]= useState({"createWorkspace":{"error":"","success":""},"editWorkspace":{"error":"","success":""}})
+  const [notify,setNotify]= useState({"createWorkspace":{"error":"","success":""},"editWorkspace":{"error":"","success":""},"removeWorkspace":{"error":"","success":""},"defaultError":{"error":"","success":""}})
 
   const {token,isAuthenticated,logout} = useAuth();
   const [name,setName] = useState("")
@@ -81,14 +81,21 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
         }
         else
         {
+        const message = await readApiError(data)
+        setNotify(prev=> ({...prev,createWorkspace:{"error":message,"success":""}}))
 
-            throw new Error()
             
         }
     }catch(err:any)
     {
-        setNotify(prev=> ({...prev,createWorkspace:{"error":"Something wrong with creating workspace","success":""}}))
-        return;
+          console.error(err);
+  setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
     }
     
 
@@ -145,14 +152,20 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
           }
           else
           {
-              throw new Error()
-              
+        const message = await readApiError(data)
+        setNotify(prev=> ({...prev,editWorkspace:{"error":message,"success":""}}))
+
           }
       }catch(err:any)
       {
-        setNotify(prev=> ({...prev,editWorkspace:{"error":"something wrong with editing workspace","success":""}}))
-
-          return;
+          console.error(err);
+  setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  })); return;
       }
       
   
@@ -166,6 +179,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
             method:'DELETE',
             headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
         }
+        try{
             const res = await fetch(`http://localhost:8080/api/workspaces/${id}`,requestOptions)
             if(res.status==401)
           {
@@ -177,6 +191,25 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
               {
                 setWorkspaces((prev)=> prev.filter((workspace)=>workspace.id != id))
               
+              }
+              else
+                {
+        
+         const message = await readApiError(res)
+        setNotify(prev=> ({...prev,removeWorkspace:{"error":message,"success":""}}))
+
+                }
+              }
+              catch(err)
+              {
+                console.error(err);
+  setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
               }
       }
       useEffect(()=>
@@ -203,12 +236,24 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
 
               }
             }
+            else
+              {
+                 const message = await readApiError(res)
+        setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+              }
+
             catch(err)
-            
             {
-              console.log(err)
-            }
-            }
+                console.error(err);
+  setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
+}}
+            
          const getWorkspaces = async()=>
           {
             const requestOptions = 
@@ -231,10 +276,21 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
                 setWorkspaces(ws)
 
               }
-            }
+                 else
+              {
+                 const message = await readApiError(res)
+        setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
+              }}
             catch(err)
             {
-              console.log(err)
+         console.error(err);
+  setNotify(prev => ({
+    ...prev,
+    defaultError: {
+      error: "Cannot connect to server",
+      success: ""
+    }
+  }));
             }
           }
           getWorkspaces()
@@ -252,7 +308,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
           useEffect(()=>
             {
                 const timer = setTimeout(() => {
-                  setNotify({"createWorkspace":{"error":"","success":""},"editWorkspace":{"error":"","success":""}})
+                  setNotify({"createWorkspace":{"error":"","success":""},"editWorkspace":{"error":"","success":""},"removeWorkspace":{"error":"","success":""},"defaultError":{"error":"","success":""}})
                     }, 2000);
                 
                 return () => clearTimeout(timer);
@@ -299,6 +355,8 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
           <Workspace key={workspace.id} profile={profile} workspace={workspace.id}/>
           {showEdit != workspace.id&&<button onClick={()=>setShowEdit(workspace.id)}>Edit</button>}
           <button className='red-btn' onClick={()=>removeworkspace(workspace.id)}>Remove</button>
+               {notify["defaultError"].error && <h3>{notify["defaultError"].error}</h3>}
+
 
           {showEdit == workspace.id && 
           (
@@ -337,6 +395,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
 
       </div>
      </div>
+     {notify["defaultError"].error && <h3>{notify["defaultError"].error}</h3>}
     </section>
     <Footer profile={profile}/>
     </>

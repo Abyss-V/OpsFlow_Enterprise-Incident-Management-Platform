@@ -60,12 +60,13 @@ const Login = () => {
             else
             {
          
-                throw new Error()
+                     const message = await readApiError(res)
+                    setError(message)
                 
             }
         }catch(err:any)
         {
-            setError("Something Wrong")
+            setError("Something Wrong with server")
             return;
         }
         
