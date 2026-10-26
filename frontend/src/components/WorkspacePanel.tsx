@@ -44,6 +44,10 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
                 
        
           }
+          else
+          {
+            throw new Error()
+          }
       }catch(err)
       {
         console.log(err)
