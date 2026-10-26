@@ -75,21 +75,24 @@ function App() {
         {
         const checklogout = setInterval(async()=>
           {
-            const requestOptions = 
-        {
-          method:'GET',
-          headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`}
-          
-        }
-            const res = await fetch("http://localhost:8080/api/users/profile",requestOptions)
-           
-            if(res.status==401)
-              {
-                logout()
-                setProfile(null)
-
-                
+     
+        try {
+          const res = await fetch(
+            "http://localhost:8080/api/users/profile",
+            {
+              headers: {
+                Authorization: `Bearer ${token}`
               }
+            }
+          );
+        
+          if (res.status === 401) {
+            logout();
+            setProfile(null);
+          }
+        } catch (err) {
+          console.error("Authentication check failed:", err);
+        }
           },2000)
  
             return () => {
