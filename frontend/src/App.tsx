@@ -117,7 +117,7 @@ function App() {
         {isAuthenticated&& <Route path='/about' element={<About profile={profile}/>}/>}
         {((profile&&profile.role == "WORKSPACEADMIN"))&&<Route path="/workspaceadminpanel" element={isAuthenticated && <WorkspaceAdminPanel profile={profile} /> }/>}
         {((profile&&profile.role == "AGENT"))&&<Route path=":id/:incidentId/solve" element={isAuthenticated && <SolveIncident  profile={profile} /> }/>}
-        {((profile&&profile.role == "AGENT"))&&<Route path=":id/:incidentId/showsolution" element={isAuthenticated && <ShowSolution profile={profile} /> }/>}
+        {((profile))&&<Route path=":id/:incidentId/showsolution" element={isAuthenticated && <ShowSolution profile={profile} /> }/>}
         {((profile&&profile.role != "PLATFORMADMIN"))&&<Route path=":id/teams" element={isAuthenticated && <Teams profile={profile} /> }/>}
 
         <Route path="/notfound" element={<Notfound/>}/>

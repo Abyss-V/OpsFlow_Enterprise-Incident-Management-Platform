@@ -6,14 +6,7 @@ import { useAuth } from './AuthContext'
 import { useNavigate } from 'react-router-dom'
 import Workspaces from './Workspaces'
 import Workspace from './Workspace'
-type WorkspaceType = 
-{
-  companyEmail: string;
-  companyName: string;
-  country: string;
-  id: string;
-  name:string
-}
+
 import type { ProfileType } from './ProfileType'
 
 const HomePage = ({profile}:{profile:ProfileType}) => {

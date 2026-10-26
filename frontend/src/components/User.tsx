@@ -16,6 +16,7 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
     const [workspaces,setWorkspaces] = useState([])
     const [team,setTeam] = useState("")
     const navigate = useNavigate()
+
     const handleTeamAddUser = async(e)=>
         {
             if(team == "")
@@ -229,6 +230,8 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
         useEffect(()=>
             {
     
+                if(user.role == "WORKSPACEADMIN")
+                {
                 const getTeams = async()=>
                     {
                       const requestOptions = 
@@ -286,6 +289,8 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                         console.log(err)
                       }
                       }
+                      getTeams()
+                    }
                 const getRoles = async()=>
                     {
 
@@ -339,7 +344,7 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
                   }
                 }
                 getWorkspaces()
-            getTeams()
+       
             getRoles()
           
             },[])
@@ -385,8 +390,7 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
 
             </select>)}
 <button onClick={()=>handleUserEdit()}>Edit Role</button>
-{notify["roleEdit"].error!=""&&<h3 className='error'>{notify["roleEdit"].error}</h3>}
-{notify["roleEdit"].success&&<h3 className='success'>{notify["roleEdit"].success}</h3>}
+
 
 
             
@@ -394,6 +398,8 @@ const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:Pro
         </div>
     ):""
   }
+  {notify["roleEdit"].error!=""&&<h3 className='error'>{notify["roleEdit"].error}</h3>}
+  {notify["roleEdit"].success&&<h3 className='success'>{notify["roleEdit"].success}</h3>}
   { profile.role=="PLATFORMADMIN" &&
   (
     <>

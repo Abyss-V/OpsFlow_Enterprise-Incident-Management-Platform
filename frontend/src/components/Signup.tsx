@@ -44,7 +44,8 @@ const Signup = () => {
                 }
             if(data.ok)
             {
-                setSuccess("user has been registered")
+                setSuccess("user has been registered , redirecting to login page...")
+                setTimeout(()=>navigate("/"),2000)
             }
             else
             {
@@ -94,7 +95,7 @@ const Signup = () => {
 
     </form>
     {error!=""&&<h3 className='error'>{error}</h3>}
-    {success&&<h3 className='success'>{success}</h3>}
+    {success&&<h3 className='success' style={{width:"200px",margin:"0 auto"}}>{success}</h3>}
     </section>
   )
 }
