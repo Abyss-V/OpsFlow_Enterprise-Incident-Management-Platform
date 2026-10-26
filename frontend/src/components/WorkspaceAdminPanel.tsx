@@ -4,7 +4,7 @@ import Navbar from './Navbar'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from './AuthContext'
 import User from './User'
-import Team from './TeamType'
+import Team from './Team'
 import Service from './Service'
 import Incident from './Incident'
 
