@@ -13,4 +13,4 @@ target/
 # Logs
 *.log
 
-frontend
+frontend/node_modules

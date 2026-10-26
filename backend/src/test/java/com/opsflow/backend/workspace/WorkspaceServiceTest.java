@@ -2,6 +2,7 @@ package com.opsflow.backend.workspace;
 
 
 import com.opsflow.backend.exception.NotFoundException;
+import com.opsflow.backend.incident.IncidentRepository;
 import com.opsflow.backend.user.UserAccount;
 import com.opsflow.backend.user.UserAccountRepository;
 import com.opsflow.backend.user.UserRole;
@@ -30,6 +31,8 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 public class WorkspaceServiceTest {
     @Mock
+    IncidentRepository incidentRepository;
+    @Mock
     WorkspaceRepository workspaceRepository;
     @Mock
     UserAccountRepository userAccountRepository;
@@ -55,7 +58,7 @@ public class WorkspaceServiceTest {
         Authentication authentication = new UsernamePasswordAuthenticationToken("email@email.com",null);
         SecurityContextHolder.getContext().setAuthentication(authentication);
         assertThrows(RuntimeException.class,()->
-        workspacesService.joinWorkspace(UUID.randomUUID()));
+        workspacesService.joinWorkspace(UUID.randomUUID(),"email@email.com"));
         SecurityContextHolder.clearContext();
         verify(userAccountRepository,never()).save(any());
     }
@@ -78,7 +81,7 @@ public class WorkspaceServiceTest {
         when(workspaceRepository.findById(workspaceId)).thenReturn(Optional.empty());
         assertThrows(NotFoundException.class,
                 ()->
-                        workspacesService.joinWorkspace(workspaceId));
+                        workspacesService.joinWorkspace(workspaceId,"email@email.com"));
         SecurityContextHolder.clearContext();
         verify(userAccountRepository,never()).save(any());
     }

@@ -1,0 +1,1832 @@
+*
+{
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+ 
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #eef2f7, #dbeafe, #f8fafc);
+  background-attachment: fixed;
+}
+.navbar
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(500px,1fr));
+  gap: 16px;
+  padding:30px 10px;
+  background-color: #222222;
+  color:white;
+  box-shadow:  0 0 10px black;
+  
+}
+.navbar .navbar-logo-container .navbar-logo
+{
+  display: block;
+  position: relative;
+  font-size: x-large;
+  width: fit-content;
+  font-weight: 300;
+  cursor: pointer;
+  border-left:0px solid #1E90FF;
+  transition: 350ms ease-in-out;
+  padding: 0 10px;
+}
+.navbar .navbar-logo-container .navbar-logo:hover
+{
+ color: #1E90FF;
+ border-left: 1px solid #1E90FF;
+ transform: translateX(5%);
+}
+.navbar .navbar-logo-container .navbar-logo span
+{
+  color: #1E90FF;
+  
+}
+.navbar .navbar-links-container
+{
+  
+  display:flex;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 0 20px;
+}
+.navbar .navbar-links-container a{
+  position: relative;
+ font-size: larger;
+ cursor: pointer;
+ font-weight: 300;
+ transition: 350ms ease-in-out;
+
+}
+.navbar .navbar-links-container a::before
+{
+  content: '';
+  position: absolute;
+  left:0;
+  bottom: -5px;
+  height: 2px;
+  width: 0;
+  border-radius: 1em;
+  background-color: #1E90FF;
+  transition: 350ms ease-in-out;
+}
+.navbar .navbar-links-container a:hover
+{
+  color: rgba(255, 255, 255, 0.612);
+}
+.navbar .navbar-links-container a:hover::before
+{
+  width: 100%;
+}
+.footer
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 16px;
+  align-items: center;
+  padding: 30px 10px;
+  position: relative;
+  color: white;
+  top: 100vh;
+  background-color: #222222;
+  box-shadow: 0 10px black;
+
+
+}
+.footer .footer-links-container
+{
+  display: grid;
+  gap: 10px;
+  padding: 0 15px;
+  font-size: larger;
+  font-weight: 300;
+
+}
+.footer .footer-links-container a
+{
+  cursor: pointer;
+}
+.footer .footer-links-container a:hover
+{
+  text-decoration: underline #1E90FF;
+}
+.footer .footer-logo-container a
+{
+  display: block;
+  position: relative;
+  font-size: x-large;
+  font-weight: 300;
+  cursor: pointer;
+  border-left:0px solid #1E90FF;
+  transition: 350ms ease-in-out;
+  padding: 0 10px;
+}
+.footer .logo-container .logo:hover
+{
+ color: #1E90FF;
+ border-left: 1px solid #1E90FF;
+ transform: translateX(5%);
+}
+.footer .footer-logo-container a span
+{
+  color: #1E90FF;
+  
+}
+
+.footer .email-copyright-container
+{
+  display: grid;
+  text-align: center;
+  gap: 15px;
+  cursor: pointer;
+}
+.footer .email-copyright-container a
+{
+  transition: 100ms ease-in-out;
+
+}
+.footer .email-copyright-container a:hover
+{
+  color: #1E90FF;
+}
+.footer .email-copyright-container h3
+{
+  font-weight: 300;
+  border: 1px solid #1E90FF;
+  width: fit-content;
+  padding: 5px;
+  margin: 0 auto;
+}
+.login-container
+{position: relative;
+  display: grid;
+  gap: 30px;
+  background-color: #222222;
+  top: 30vh;
+  width: fit-content;
+  margin: 0 auto;
+  box-shadow:  0 0 10px black;
+  border-radius: .5em;
+  padding: 45px 55px;
+}
+.login-container .login-title
+{
+  margin:  0 auto;
+  color: #1E90FF;
+  font-weight: 300;
+  border: 1px solid #1E90FF;
+  padding: 10px 20px;
+}
+
+.login-container .login-form
+{
+  display: grid;
+  gap: 30px;
+}
+.login-container .login-form h2
+{
+  color: white;
+  font-weight: 300;
+
+}
+.login-container .login-form input
+{
+  width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+}
+.login-container .login-form button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  margin: 0 auto;
+  border: none;
+  padding: 10px 50px;
+  transition: 350ms ease-in-out;
+}
+.login-container .login-form button:hover
+{
+  background-color: #1E90FF;
+  color: white;
+  border-radius: .5em;
+}
+.login-container .login-form .signup-btn
+{
+  color: #1E90FF;
+  margin: 0 auto;
+  cursor: pointer;
+}
+.signup-container .signup-form .login-btn
+{
+  color: #1E90FF;
+  margin: 0 auto;
+  cursor: pointer;
+}
+.login-container .login-form .signup-btn:hover
+{
+  text-decoration: underline;
+}
+.signup-container .signup-form .login-btn:hover
+{
+  text-decoration: underline;
+}
+.signup-container
+{position: relative;
+  display: grid;
+  gap: 30px;
+  background-color: #222222;
+  top: 30vh;
+  width: fit-content;
+  margin: 0 auto;
+  box-shadow:  0 0 10px black;
+  border-radius: .5em;
+  padding: 45px 55px;
+}
+.signup-container .signup-title
+{
+  margin:  0 auto;
+  color: #1E90FF;
+  font-weight: 300;
+  border: 1px solid #1E90FF;
+  padding: 10px 20px;
+}
+
+.signup-container .signup-form
+{
+  display: grid;
+  gap: 30px;
+}
+.signup-container .signup-form h2
+{
+  color: white;
+  font-weight: 300;
+
+}
+.signup-container .signup-form input
+{
+  width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+}
+.signup-container .signup-form button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  margin: 0 auto;
+  border: none;
+  padding: 10px 50px;
+  transition: 350ms ease-in-out;
+}
+.signup-container .signup-form button:hover
+{
+  background-color: #1E90FF;
+  color: white;
+  border-radius: .5em;
+}
+
+
+.notfound-container
+{
+  display: grid;
+  text-align: center;
+  justify-content: center;
+  position: relative;
+  top: 30vh;
+  gap: 30px;
+
+}
+.notfound-container h1
+{
+  font-size: 300px;
+  
+}
+.notfound-container h3
+{
+  font-size: 50px;
+}
+.admin-panel-container
+{
+  display: grid;
+  width: fit-content;
+  gap: 280px;
+  overflow-x: hidden;
+  position: relative;
+  top: 20vh;
+}
+.admin-panel-container h1
+{
+  margin: 0 auto;
+  color: #1E90FF;
+  font-weight: 300;
+  border-bottom: 3px solid #1E90FF;
+  padding-bottom: 10px;
+}
+.admin-panel-container .create-workspace-container
+{
+  display: grid;
+  gap: 30px;
+
+}
+.admin-panel-container .create-workspace-container .create-workspace-form
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: center;
+  margin-left: 10px;
+
+}
+.admin-panel-container .create-workspace-container .create-workspace-form input
+{
+  background-color: #222222;
+  color: white;
+  width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+
+}
+.admin-panel-container .create-workspace-container h2
+{
+  
+  background-color: #1E90FF;
+  width: 100%;
+  padding: 10px;
+  color: white;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  font-weight: 300;
+  
+}
+.admin-panel-container .create-workspace-container .create-workspace-form h3
+{
+  color: #1E90FF;
+  font-weight: 300;
+  padding-bottom: 20px;
+}
+.admin-panel-container .create-workspace-container .create-workspace-form button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 50px;
+  align-self: end;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.admin-panel-container .create-workspace-container .create-workspace-form button:hover
+{
+  background-color: rgb(111, 207, 111);
+  color: white;
+  border-radius: .5em;
+}
+.admin-panel-container {
+  width: 100%;
+}
+
+.create-workspace-container {
+  width: 100%;
+}
+
+.create-workspace-form  div {
+  min-width: 0;
+}
+
+.edit-workspace-form input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.edit-workspace-container {
+  width: 100%;
+}
+
+.edit-workspace-form  div {
+  min-width: 0;
+}
+
+.edit-workspace-form input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+
+
+
+
+.admin-panel-container .edit-workspace-container
+{
+  display: grid;
+  gap: 30px;
+}
+.admin-panel-container .edit-workspace-container .manage-workspace
+{
+  display: grid;
+  gap: 50px;
+}
+.admin-panel-container .edit-workspace-container .workspaces-container
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: center;
+  margin-left: 10px;
+
+}
+.workspace-container
+{
+  display: grid;
+  gap: 10px;  
+  background-color: #222222;
+   min-width: 0;
+   margin: 0 auto;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: .5em;
+  box-shadow: 0 0 5px black;
+}
+ .workspace-container h2
+{
+  font-weight: 300;
+  color: white;
+  overflow-wrap: anywhere;
+}
+ .workspace-container span
+{
+  color:#1E90FF;
+  font-weight: bold;
+ 
+}
+.admin-panel-container .edit-workspace-container .edit-workspace-form 
+{
+  display: grid;
+  gap: 10px;
+}
+.admin-panel-container .edit-workspace-container .edit-workspace-form input
+{
+  background-color: #222222;
+  color: white;
+  width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+
+}
+
+.admin-panel-container .edit-workspace-container .edit-workspace-title
+{
+  
+  background-color: #1E90FF;
+  width: 100%;
+  padding: 10px;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  color: white;
+  font-weight: 300;
+  
+}
+.admin-panel-container .edit-workspace-container .edit-workspace-form h3
+{
+  color: #1E90FF;
+  font-weight: 300;
+  padding-bottom: 20px;
+}
+.admin-panel-container .edit-workspace-container  button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 50px;
+  align-self: end;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.admin-panel-container .edit-workspace-container  button:hover
+{
+  background-color: #1E90FF;
+  color: white;
+  border-radius: .5em;
+}
+.admin-panel-container .edit-workspace-container  .red-btn:hover
+{
+  background-color: rgb(222, 83, 83);
+  color: white;
+  border-radius: .5em;
+}
+.notfound
+{
+  margin:  100px auto;
+}
+.workspaces-section
+{
+  position: relative;
+  display:grid;
+  gap: 100px;
+  top: 30vh;
+  margin-left: 5px;
+
+}
+.workspaces-section h1
+{
+  position: relative;
+  margin: 0 auto;
+  color: #1E90FF;
+  font-weight: 300;
+
+}
+.workspaces-section h1::before
+{
+  content: '';
+  position:absolute;
+  left: 0;
+  bottom: -10px;
+  height: 3px;
+  background-color: #1E90FF;
+  width: 100%;
+  animation: borderanimation alternate infinite 500ms ease-in-out;
+}
+@keyframes borderanimation {
+  0%
+  {
+    transform: translateY(0%);
+  }
+  100%
+  {
+    transform: translateY(90%);
+  }
+  
+}
+.workspaces-section .home-workspaces-container
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+
+  align-items: center;
+  margin-left: 10px;
+
+}
+.join-btn
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 50px;
+  align-self: end;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.join-btn:hover
+{
+  background-color: rgb(111, 207, 111);
+  color: white;
+  border-radius: .5em;
+}
+.open-btn
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 50px;
+  align-self: end;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.open-btn:hover
+{
+  background-color: rgb(111, 207, 111);
+  color: white;
+  border-radius: .5em;
+}
+.status
+{
+  color: white;
+  margin-top: 10px;
+}
+.profile-container
+{
+display: grid;
+position: relative;
+top: 30vh;
+gap: 200px;
+}
+.profile-container h1
+{
+  color: #1E90FF;
+  margin: 0 auto;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1E90FF ;
+}
+.profile-container .profile-infos
+{
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0 auto;
+  box-shadow: 0 0 5px black;
+  padding: 50px;
+  border-radius: .3em;
+  background-color: #222222;
+  
+}
+.profile-container .profile-infos h2
+{
+  font-weight: 300;
+  color:white;
+  overflow-wrap: anywhere;
+}
+.profile-container .profile-infos span
+{
+  color: #1E90FF;
+  font-weight: bold;
+}
+.profile-container .edit-profile
+{
+  display: grid;
+  gap: 120px;
+}
+.profile-container .edit-profile .edit-profile-form
+{
+  display: grid;
+  gap: 20px;
+  width: fit-content;
+  margin: 0 auto;
+}
+.profile-container .edit-profile .edit-profile-form h3
+{
+  color: #1E90FF;
+}
+.profile-container .edit-profile .edit-profile-form input{
+background-color: #222222;
+  color: white;
+  width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+}
+.profile-container .edit-profile .edit-profile-form button{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 50px;
+  align-self: end;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.profile-container .edit-profile .edit-profile-form button:hover{
+
+  background-color: #1E90FF;
+  color: white;
+  border-radius: .5em;
+}
+.users-container
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: center;
+  margin-left: 10px;
+}
+.user-container
+{
+  display: grid;
+  gap: 10px;  
+  background-color: #222222;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: .5em;
+  box-shadow: 0 0 5px black;
+}
+.user-container h2
+{
+
+  color:white;
+  font-weight: 300;
+  overflow-wrap: anywhere;
+
+}
+.user-container span
+{
+  color: #1E90FF;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+
+}
+.user-container button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 50px;
+  align-self: end;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.user-container button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+
+.user-container .remove-user:hover
+{
+  background-color: rgb(193, 60, 60);
+ 
+}
+.users-section 
+{
+  display: grid;
+  gap: 30px;
+}
+.users-section h1
+{
+    
+  background-color: #1E90FF;
+  width: 100%;
+  padding: 10px;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  color: white;
+  font-weight: 300;
+
+}
+.admin-panel-container .create-workspace-container h1
+{
+  background-color: #1E90FF;
+  width: 100%;
+  padding: 10px;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  color: white;
+  font-weight: 300;
+}
+.edit-user-container
+{
+  display: grid;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 10px;
+  margin: 0 auto;
+}
+.edit-user-container h2
+{
+  color: #1E90FF;
+  overflow-wrap: anywhere;
+  font-weight: bold;
+}
+.edit-user-container select
+{
+
+  cursor: pointer;
+  width: fit-content;
+  margin: 0 auto;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+}
+.about
+{
+  display: grid;
+  position: relative;
+  top: 40vh;
+  gap: 70px;
+
+}
+.about h1
+{
+  color: #1E90FF;
+  border-bottom: 3px solid #1E90FF;
+  padding-bottom: 10px;
+  margin: 0 auto;
+
+}
+.about h3
+{
+  width: 500px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+.manage-members-container
+{
+  display: grid;
+  gap: 100px;
+  position: relative;
+}
+.manage-members-container .manage-members-title
+{
+  
+  background-color: #1E90FF;
+  width: 100%;
+  padding: 10px;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  color: white;
+  font-weight: 300;
+}
+.manage-members-container .users
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+  gap: 16px;
+
+  align-items: center;
+  margin-left: 10px;
+}
+
+
+
+
+
+.manage-teams-container
+{
+  display: grid;
+  align-items: center;
+  gap: 100px;
+  position: relative;
+}.manage-teams-container .team-create-container
+{
+  display: grid;
+
+}
+
+.manage-teams-container .team-create-container button{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.manage-teams-container form
+{
+  display: grid;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto;
+  gap: 10px;
+}
+.manage-teams-container form h3
+{
+  color: #1E90FF;
+  margin: 0 auto;
+}
+.manage-teams-container form input{width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;}
+.manage-teams-container .team-create-container form
+{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.manage-teams-container .team-create-container input 
+{
+  width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+}
+.manage-teams-container .manage-teams-title
+{
+  
+  background-color: #1E90FF;
+  width: 100%;
+
+  padding: 10px;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  color: white;
+  font-weight: 300;
+}
+
+.teams-container
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(900px, 1fr));
+  gap: 16px;
+  align-items: center;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+.teams-container .team
+{
+  display: grid;
+  gap: 10px;
+  background-color: #222222;
+  border-radius: .3em;
+  padding: 30px 25px;
+}
+.teams-container .team button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  align-self: end;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+
+.manage-teams-container button:hover
+{
+  background-color: #1E90FF;
+  color: white;
+  border-radius: .5em;
+  }
+
+.teams-container .team button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+
+.team-container
+{
+  display: grid;
+  gap: 20px;
+  
+}
+.team-container h3
+{
+  color: white;
+  font-weight: 300;
+}
+.team-container span
+{
+  color: #1E90FF;
+  font-weight: bold;
+}
+.manage-services-container
+{
+  display: grid;
+  
+  gap: 100px;
+  position: relative;
+}
+.manage-services-container .manage-services-title
+{
+  
+  background-color: #1E90FF;
+  width: 100%;
+  padding: 10px;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  color: white;
+  font-weight: 300;
+}
+.manage-services-container .services-container
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(900px, 1fr));
+  gap: 16px;
+  align-items: center;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.manage-services-container .services-container .service
+{
+  display: grid;
+  gap: 10px;
+  background-color: #222222;
+  border-radius: .3em;
+  padding: 30px 25px;
+}
+.manage-services-container .services-container .service button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  align-self: end;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+
+.manage-services-container .services-container .service button:hover
+{
+  background-color: #1E90FF;
+  color: white;
+  border-radius: .5em;
+  }
+
+
+  .manage-services-container .services-container .service-container
+  {
+    display: grid;
+    gap: 30px;
+  
+  }
+  .manage-services-container .services-container .service-container h3
+  {
+    color: white;
+    font-weight: 300;
+  }
+  .manage-services-container .services-container form
+  {
+    display: grid;
+    gap: 10px;
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .manage-services-container .services-container form h3
+  {
+    color: #1E90FF;
+    margin:  0 auto;
+  }
+  .manage-services-container .services-container form  input
+  {
+    width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+  }
+  .manage-services-container .services-container .service-container span
+  {
+    color: #1E90FF;
+    font-weight: bold;
+  }
+  .manage-services-container .services-create-container 
+{
+  display: grid;
+  gap: 10px;
+  margin: 0 auto;
+}
+
+.manage-services-container .services-create-container button
+{
+
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.manage-services-container .services-create-container button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+.manage-services-container .services-create-container form
+{
+  display: grid;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.manage-services-container .services-create-container form h3{    color: #1E90FF;
+  margin:  0 auto;}
+.manage-services-container .services-create-container form input
+{
+  width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+}
+
+
+.workspace-admin-panel 
+{
+  display: grid;
+  position: relative;
+  gap: 150px;
+  top: 40vh;
+  overflow-x: hidden;
+}
+.workspace-admin-panel .workspace-admin-title 
+{
+  margin: 0 auto;
+  color: #1E90FF;
+  font-weight: 300;
+  border-bottom: 3px solid #1E90FF;
+  padding-bottom: 10px;
+}
+
+h3.error
+{
+  margin:  0 auto;
+  color: rgb(193, 60, 60) !important;
+  font-weight: 300;
+  
+}
+h3.success
+{
+  margin:  0 auto;
+  color: rgb(82, 172, 82) !important;
+  font-weight: 300;
+  
+}
+.incidents-panel
+{
+  position: relative;
+  top: 30vh;
+  display: grid;
+  gap: 100px;
+  margin: 0 auto;
+}
+.incidents-panel h1
+{
+  color: black;
+  margin:  0 auto;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1E90FF ;
+}
+.incidents-panel span
+{
+  color: #1E90FF;
+}
+.incidents-panel button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+
+.incidents-panel button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+.incidents-container
+{
+  display: grid;
+  gap: 50px;
+}
+.incidents-container h2
+{
+  margin: 0 auto;
+  font-size: xx-large;
+  color: #1E90FF;
+}
+.incidents-container .incidents 
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  margin-left: 10px;
+  border-radius: .3em;
+  padding: 10px;
+}
+.incidents-container .incidents .incident-container
+{
+  display: grid;
+  gap: 30px;  
+  background-color: #222222;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: .5em;
+  box-shadow: 0 0 5px black;
+}
+.incidents-container .incidents .incident-container h3
+{
+  color: white;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.incidents-container .incidents .incident-container span
+{
+  color: #1E90FF;
+}
+.incidents-container .incidents .incident-container .incident
+{
+  display: grid;
+  gap: 10px;
+}
+
+
+.incidents-container .incidents .incident-container button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.incidents-container .incidents .incident-container button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+.solution-container{
+  position: relative;
+  top: 50vh;
+  justify-content: center;
+  display: grid;
+  gap: 50px;
+  margin: 0 auto;
+}
+.solution-container h1
+{
+  margin: 0 auto;
+  color: #1E90FF;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1E90FF ;
+}
+.solution-container .solution
+{
+  display: grid;
+  gap: 50px;
+  background-color: #222222;
+  padding: 70px 75px;
+  border-radius: .3em;
+  
+  box-shadow: 0 0 10px black;
+}
+.solution-container .solution h3
+{
+  color: white;
+}
+.solution-container .solution span
+{
+  color: #1E90FF;
+}
+.solution-container .solution .resolution
+{
+  background-color: #4b4949;
+  display: block;
+  width: 500px;
+  height: 150px;
+  padding: 10px;
+  border-radius: .3em;
+}
+.solution-container .solution .description
+{
+  background-color: #4b4949;
+  display: block;
+  width: 500px;
+  height: 150px;
+  padding: 10px;
+  border-radius: .3em;
+}
+.create-incident-section
+{
+  display: grid;
+  position: relative;
+  top: 30vh;
+  gap: 100px;
+  
+}
+.create-incident-section button
+{
+
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.create-incident-section button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+.create-incident-section h1
+{
+  color: #1E90FF;
+  margin:  0 auto;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1E90FF ;
+}
+.create-incident-section .incident-panel .create-incident-form form
+{
+  display: grid;
+  background-color: #222222;
+  padding: 50px;
+  border-radius: .3em;
+  margin: 0 auto;
+  box-shadow:  0 0 10px black;
+  gap: 50px;
+  width: fit-content;
+}.create-incident-section .incident-panel
+{
+  display: grid;
+  gap: 70px;
+}
+.create-incident-section .incident-panel h2
+{
+  color: #1E90FF;
+  margin:  0 auto;
+}
+.create-incident-section .incident-panel .create-incident-form form input{
+
+  width: 300px;
+  height: 40px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+}
+.create-incident-section .incident-panel .create-incident-form form select{
+
+  width: fit-content;
+  margin: 0 auto;
+  height: 40px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+}
+
+.create-incident-section .incident-panel .create-incident-form form h3
+{
+ color: #1E90FF;
+ margin: 0 auto;
+}
+.create-incident-section .incident-panel .create-incident-form form button
+{
+
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.create-incident-section .incident-panel .create-incident-form form button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+
+.create-incident-section .create-incident-incidents
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(900px, 1fr));
+  gap: 40px;
+  margin-left: 10px;
+  margin-right: 10px;
+  border-radius: .3em;
+  padding: 10px;
+}
+.create-incident-section .create-incident-incidents .incident
+{
+  display: grid;
+  gap: 30px;  
+  background-color: #222222;
+  width: fit-content;
+  padding: 20px;
+  border-radius: .5em;
+
+}
+.create-incident-section .create-incident-incidents .incident h3
+{
+  color: white;
+}
+.create-incident-section .create-incident-incidents .incident span
+{
+  color: #1E90FF;
+}
+.create-incident-section .create-incident-incidents .incident button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.create-incident-section .create-incident-incidents .incident button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+.create-incident-section .create-incident-incidents .incident form
+{
+  display: grid;
+  gap: 10px;
+}
+.create-incident-section .create-incident-incidents .incident form h3
+{
+  color:#1E90FF;
+  margin: 0 auto;
+}
+.create-incident-section .create-incident-incidents .incident form input
+{
+  width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+  margin: 0 auto;
+}
+.create-incident-section .create-incident-incidents .incident form select
+{
+  width: fit-content;
+  margin: 0 auto;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+  margin: 0 auto;
+}
+.create-incident-section .create-incident-incidents .incident form button
+{
+
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.create-incident-section .create-incident-incidents .incident form button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+.solving-section
+{
+  position: relative;
+  display: grid;
+  top: 40vh;
+  gap: 100px;
+}
+.solving-section h1
+{
+  margin: 0 auto;
+  color: #1E90FF;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1E90FF ;
+}
+.solving-container
+{
+  display: grid;
+}
+.solving-container form
+{
+  display: grid;
+  gap: 10px;
+  width: 800px;
+  height: 400px;
+  padding: 50px;
+  margin: 0 auto;
+  border-radius: .3em;
+  box-shadow: 0 0 10px black;
+  background-color: #222222;
+}
+.solving-container form h3
+{
+  color: white;
+}
+.solving-container form span
+{
+  color: #1E90FF;
+}
+.solving-container form input { width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+  margin: 0 auto;}
+.solving-container form button{  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.solving-container form button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+textarea
+{
+  outline: none;
+  border: none;
+  border-radius: .3em;
+  padding: 10px;
+}
+
+.workspace-incidents .workspace-admin-incidents-title
+{
+  background-color: #1E90FF;
+  width: 100%;
+  padding: 10px;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  color: white;
+  font-weight: 300;
+  font-size: x-large;
+}
+
+.workspace-incidents  .incident
+{ 
+display: grid;
+gap: 30px;  
+background-color: #222222;
+
+padding: 20px;
+min-width: 0;
+  box-sizing: border-box;
+border-radius: .5em;
+}
+
+
+
+.workspace-incidents  .incident h3
+{
+  color: white;
+  overflow-wrap: anywhere;
+  min-width: 0;
+
+}
+.workspace-incidents  .incident span
+{
+  color: #1E90FF;
+}
+.workspace-incidents  .incident button
+{
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+.workspace-incidents  .incident button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+.workspace-incidents  .incident form
+{
+  display: grid;
+  gap: 10px;
+}
+.workspace-incidents  .incident form h3
+{
+  color:#1E90FF;
+  margin: 0 auto;
+}
+.workspace-incidents  .incident form select
+{
+  width: fit-content;
+  margin: 0 auto;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+  margin: 0 auto;
+}
+.workspace-teams-container
+{
+  position: relative;
+  top: 40vh;
+  display: grid;
+  gap: 200px;
+  margin: 0 auto;
+}
+.workspace-teams-container h1
+{
+  color: black;
+  margin:  0 auto;
+  border-bottom: 3px solid #1E90FF;
+  padding-bottom: 10px;
+}
+.workspace-teams-container span
+{
+  color: #1E90FF;
+  text-transform: capitalize;
+}
+.workspace-teams-container .teams
+{
+
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 40px;
+margin-left: 10px;
+margin-right: 10px;
+border-radius: .3em;
+padding: 10px;
+}
+.workspace-teams-container .teams .team-container
+{
+  background-color: #222222;
+  padding: 30px;
+  min-width: 0;
+  box-sizing: border-box;
+  border-radius: .3em;
+  box-shadow: 0 0 10px black;
+}
+.workspace-teams-container .teams .team-container h3
+{
+  overflow-wrap: anywhere;
+}
+.adding-user-workspace
+{
+  display: grid;
+  gap: 50px;
+}
+.adding-user-workspace h2
+{
+  background-color: #1E90FF;
+  width: 100%;
+  padding: 10px;
+  border-top-right-radius: 1em;
+  border-bottom-right-radius: 1em;
+  color: white;
+  font-weight: 300;
+}
+
+.adding-user-workspace form
+{
+  display: grid;
+  gap: 30px;
+}
+.adding-user-workspace form h3
+{
+  color:#1E90FF;
+  margin: 0 auto;
+}
+.adding-user-workspace form input
+{
+  width: 300px;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+  margin: 0 auto;
+}
+.adding-user-workspace form select
+{
+  width: fit-content;
+  margin: 0 auto;
+  height: 35px;
+  border-radius: .3em;
+  outline: none;
+  border: none;
+  margin: 0 auto;
+}
+.adding-user-workspace form button
+{
+
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+
+.adding-user-workspace form button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}
+.workspace-incidents button
+{
+
+  width: fit-content;
+  color: #1E90FF;
+  border-radius: .3em;
+  cursor: pointer;
+  font-size: large;
+  height: 40px;
+  margin:  0 auto;
+  justify-self: center;
+  border: none;
+  padding: 0px 50px;
+  transition: 350ms ease-in-out;
+}
+
+.workspace-incidents button:hover
+{
+background-color: #1E90FF;
+color: white;
+border-radius: .5em;
+}

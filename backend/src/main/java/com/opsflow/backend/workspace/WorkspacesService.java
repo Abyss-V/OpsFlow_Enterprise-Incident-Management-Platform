@@ -2,6 +2,8 @@ package com.opsflow.backend.workspace;
 
 import com.opsflow.backend.exception.*;
 
+import com.opsflow.backend.incident.Incident;
+import com.opsflow.backend.incident.IncidentRepository;
 import com.opsflow.backend.service.ServiceRepository;
 import com.opsflow.backend.team.*;
 import com.opsflow.backend.user.UserAccount;
@@ -23,17 +25,30 @@ public class WorkspacesService {
     private final UserAccountRepository userAccountRepository;
     private final TeamRepository teamRepository;
     private final ServiceRepository ServiceRepository;
+    private final IncidentRepository incidentRepository;
 
-    public WorkspacesService(WorkspaceRepository workspaceRepository, UserAccountRepository userAccountRepository, TeamRepository teamRepository, ServiceRepository ServiceRepository) {
+    public WorkspacesService(WorkspaceRepository workspaceRepository, UserAccountRepository userAccountRepository, TeamRepository teamRepository, ServiceRepository ServiceRepository, IncidentRepository incidentRepository) {
         this.workspaceRepository = workspaceRepository;
         this.userAccountRepository = userAccountRepository;
         this.teamRepository = teamRepository;
         this.ServiceRepository = ServiceRepository;
+        this.incidentRepository = incidentRepository;
     }
-    @PreAuthorize("hasRole('PLATFORMADMIN')")
+    
     public List<Workspace> getWorkspaces()
     {
-        return workspaceRepository.findAll();
+        List<Workspace> workspaces = workspaceRepository.findAll();
+        if(workspaces.isEmpty())
+        {
+            throw new NotFoundException("no workspace found");
+        }
+        return workspaces;
+    }
+    public Workspace getWorkspace(UUID workspaceId)
+    {
+        Workspace workspace = workspaceRepository.findById(workspaceId).orElseThrow(()->new NotFoundException("workspace not found"));
+
+        return workspace;
     }
     @PreAuthorize("hasRole('PLATFORMADMIN')")
     public Workspace createWorkspace(CreateWorkspaceRequest createWorkspaceRequest)
@@ -91,14 +106,15 @@ public class WorkspacesService {
         }
         return workspaceRepository.save(workspace);
     }
-    public UserAccount joinWorkspace(UUID workspaceId)
+    @PreAuthorize("hasRole('WORKSPACEADMIN')")
+    public UserAccount joinWorkspace(UUID workspaceId,String email)
     {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if(authentication== null)
         {
             throw new UnauthorizedAccessException("Unauthenticated user");
         }
-        String email =  authentication.getName();
+
         UserAccount user =  userAccountRepository.findByEmail(email).orElseThrow(()-> new NotFoundException("user not found"));
         if(user.getWorkspace()!=null)
         {
@@ -110,6 +126,7 @@ public class WorkspacesService {
             user.setVerified(true);
         }
         user.setWorkspace(workspace);
+        user.setVerified(true);
         return userAccountRepository.save(user);
 
     }
@@ -137,6 +154,16 @@ public class WorkspacesService {
         user.setVerified(false);
         user.setTeam(null);
         user.setRole(UserRole.VISITOR);
+        List<Incident> incidents  = incidentRepository.findByOwner(user);
+        if(!incidents.isEmpty())
+        {
+            incidents = incidents.stream().map((incident)->
+            {
+                incident.setOwner(null);
+                return incident;
+            }).toList();
+            incidentRepository.saveAll(incidents);
+        }
         return userAccountRepository.save(user);
 
     }

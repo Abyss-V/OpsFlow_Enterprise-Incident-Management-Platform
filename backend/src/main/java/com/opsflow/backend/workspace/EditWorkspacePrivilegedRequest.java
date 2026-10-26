@@ -1,6 +1,8 @@
 package com.opsflow.backend.workspace;
 
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public class EditWorkspacePrivilegedRequest {
@@ -8,9 +10,11 @@ public class EditWorkspacePrivilegedRequest {
     @Size(max = 255)
     private String name;
     @Size(max = 255)
+
     private String companyName;
 
     @Size(max = 255)
+    @Email
     private String companyEmail;
 
     @Size(max = 255)

@@ -25,7 +25,18 @@ public class Workspace {
 
     @Column(nullable = false, name = "created_at")
     private Instant createdAt = Instant.now();
+    @Version
+    @Column(nullable=false)
+    private Long version;
 
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
     public UUID getId() {
         return id;
     }

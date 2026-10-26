@@ -11,9 +11,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
-
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
-@CrossOrigin
 @RequestMapping("/api/workspaces")
 public class WorkspacesController {
     private WorkspacesService workspaceservice;
@@ -26,6 +25,12 @@ public class WorkspacesController {
     private List<WorkspaceResponse> getWorkspaces()
     {
         return workspaceservice.getWorkspaces().stream().map(workspace -> new WorkspaceResponse(workspace.getId(),workspace.getName(), workspace.getCompanyName(),workspace.getcompanyEmail(),workspace.getCountry())).toList();
+    }
+    @GetMapping("{workspaceId}")
+    private WorkspaceResponse getWorkspace(@PathVariable UUID workspaceId)
+    {
+        Workspace workspace = workspaceservice.getWorkspace(workspaceId);
+        return  new WorkspaceResponse(workspace.getId(),workspace.getName(), workspace.getCompanyName(),workspace.getcompanyEmail(),workspace.getCountry());
     }
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -54,24 +59,24 @@ public class WorkspacesController {
 
     }
     @PutMapping("{workspaceId}/join")
-    private UserResponse editWorkspace(@PathVariable UUID workspaceId)
+    private UserResponse joinWorkspace(@PathVariable UUID workspaceId,@RequestBody String email)
     {
-        UserAccount user = workspaceservice.joinWorkspace(workspaceId);
-        return new UserResponse(user.getId(),user.getName(),user.getWorkspace()!=null?user.getWorkspace().getId():null,user.getEmail(),user.getTeam()!=null?user.getTeam().getId():null,user.getRole(),user.getVerified());
+        UserAccount user = workspaceservice.joinWorkspace(workspaceId,email);
+        return new UserResponse(user.getId(),user.getName(),user.getWorkspace()!=null?user.getWorkspace().getId():null,user.getEmail(),user.getTeam()!=null?user.getTeam().getId():null,user.getRole(),user.getVerified(),user.getCreatedAt());
 
     }
     @DeleteMapping("{workspaceId}/users/{userId}")
     public UserResponse kickFromWorkspace(@PathVariable UUID workspaceId,@PathVariable UUID userId)
     {
         UserAccount user = workspaceservice.kickFromWorkspace(workspaceId,userId);
-        return new UserResponse(user.getId(),user.getName(),user.getWorkspace()!=null?user.getWorkspace().getId():null,user.getEmail(),user.getTeam()!=null?user.getTeam().getId():null,user.getRole(),user.getVerified());
+        return new UserResponse(user.getId(),user.getName(),user.getWorkspace()!=null?user.getWorkspace().getId():null,user.getEmail(),user.getTeam()!=null?user.getTeam().getId():null,user.getRole(),user.getVerified(),user.getCreatedAt());
 
     }
     @PutMapping("{workspaceId}/users/{userId}/verify")
     public UserResponse verifyWorkspace(@PathVariable UUID workspaceId,@PathVariable UUID userId)
     {
         UserAccount user = workspaceservice.verifyWorkspace(workspaceId,userId);
-        return new UserResponse(user.getId(),user.getName(),user.getWorkspace()!=null?user.getWorkspace().getId():null,user.getEmail(),user.getTeam()!=null?user.getTeam().getId():null,user.getRole(),user.getVerified());
+        return new UserResponse(user.getId(),user.getName(),user.getWorkspace()!=null?user.getWorkspace().getId():null,user.getEmail(),user.getTeam()!=null?user.getTeam().getId():null,user.getRole(),user.getVerified(),user.getCreatedAt());
 
     }
 

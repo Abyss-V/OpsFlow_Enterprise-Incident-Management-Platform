@@ -1,0 +1,74 @@
+import React, { useState } from 'react'
+import Incident from './Incident'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from './AuthContext'
+import type { ProfileType } from './ProfileType'
+import type { IncidentsType } from './IncidentsType'
+
+const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,profile:ProfileType,setIncidents:any}) => {
+  const {token,logout} = useAuth()
+  const navigate = useNavigate()
+  const [success,setSuccess] = useState("")
+  const [error,setError] = useState("")
+  const handleTakeOwnership = async(id)=>
+    {
+      const requestOptions = 
+        {
+          method:'PUT',
+          headers:
+          {
+            'Content-Type':'application/json',
+            Authorization:`Bearer ${token}`
+          }
+        }
+        try{
+
+          const res = await fetch(`http://localhost:8080/api/workspaces/${profile.workspace}/incidents/${id}/ownership/assign`,requestOptions)
+          if(res.status == 401)
+            {
+              logout()
+              navigate("/")
+              return;
+            }
+          if(res.ok)
+            {
+              const data = await res.json()
+              setIncidents(prev=>({...prev,items: prev.items.map(incident=>incident.id==id ? {...incident,owner:data.id,status:"IN_PROGRESS"}:incident)
+          }))
+              setSuccess(id)
+         
+            }
+        }catch(err)
+        {
+          setError(id)
+          console.log(err)
+        }
+    }
+  return (
+    <div className='incidents'>
+      {incidents.items && incidents.items.length != 0?
+      incidents.items.map((incident)=>
+      (<div className='incident-container'>
+      <Incident incident={incident}/>
+      {profile.role == "AGENT" && 
+      
+      (
+      
+      <>
+      
+      {profile.id!=incident.reporter && profile.team == incident.assignedTeam && !["SOLVED","CLOSED","OPEN"].includes(incident.status)&&<button onClick={()=>navigate(`/${profile.workspace}/${incident.id}/solve`)}>Solve</button>}
+      {profile.id!=incident.reporter && profile.team == incident.assignedTeam && !["SOLVED","CLOSED","IN_PROGRESS"].includes(incident.status)&&(
+        <>
+        <button onClick={()=>handleTakeOwnership(incident.id)}>Take Ownership</button>
+        {success == incident.id &&<h3 className='success'>AGENT took ownership successfully</h3>}
+        {error == incident.id&&<h3 className='error'>something wrong with taking ownership</h3>}
+        </>)}
+      
+      </>)}
+        </div>
+      )):<h2 className='notfound'>No incident found.</h2> }
+    </div>
+  )
+}
+
+export default Incidents

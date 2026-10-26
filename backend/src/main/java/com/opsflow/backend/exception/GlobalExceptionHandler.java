@@ -2,6 +2,8 @@ package com.opsflow.backend.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
 
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 
@@ -112,6 +114,22 @@ public class GlobalExceptionHandler {
     {
         ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
         problem.setDetail(exception.getMessage());
+        problem.setInstance(URI.create(httpServletRequest.getRequestURI()));
+        return problem;
+    }
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ProblemDetail handleOptimisticLockingFailureException(OptimisticLockingFailureException exception ,HttpServletRequest httpServletRequest)
+    {
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
+        problem.setDetail("Resource was modified by another request. Reload and try again.");
+        problem.setInstance(URI.create(httpServletRequest.getRequestURI()));
+        return problem;
+    }
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail handleDataIntegrityViolationException(DataIntegrityViolationException exception ,HttpServletRequest httpServletRequest)
+    {
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
+        problem.setDetail("The request conflicts with existing data");
         problem.setInstance(URI.create(httpServletRequest.getRequestURI()));
         return problem;
     }

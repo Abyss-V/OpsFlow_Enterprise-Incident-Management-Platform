@@ -1,6 +1,7 @@
 package com.opsflow.backend.service;
 
 import com.opsflow.backend.exception.*;
+import com.opsflow.backend.incident.Incident;
 import com.opsflow.backend.incident.IncidentRepository;
 import com.opsflow.backend.team.Team;
 import com.opsflow.backend.team.TeamRepository;
@@ -8,6 +9,7 @@ import com.opsflow.backend.user.UserAccount;
 import com.opsflow.backend.user.UserAccountRepository;
 import com.opsflow.backend.workspace.Workspace;
 import com.opsflow.backend.workspace.WorkspaceRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -65,6 +67,7 @@ public class ServiceCatalogService {
         });
         return  ServiceRepository.save(service);
     }
+    @Transactional
     @PreAuthorize("hasRole('WORKSPACEADMIN')")
     public OperationalService editService(UUID workspaceId, UUID serviceId, EditServiceRequest editServiceRequest)
     {
@@ -80,7 +83,7 @@ public class ServiceCatalogService {
         {
             throw new UnauthorizedAccessException("Unauthorized access");
         }
-        OperationalService service =  ServiceRepository.findByIdAndWorkspace(serviceId,workspace).orElseThrow(() -> new NotFoundException("service Not found!"));
+        OperationalService service =  ServiceRepository.findByIdAndWorkspaceForUpdate(serviceId,workspace).orElseThrow(() -> new NotFoundException("service Not found!"));
         if(!service.getWorkspace().equals(workspace))
         {
             throw new ConflictException("service doesn't exists inside workspace");
@@ -94,6 +97,16 @@ public class ServiceCatalogService {
             }
 
             service.setResponsibleTeam(team);
+            List<Incident> incidents = incidentRepository.findAllByService(service);
+            for(Incident incident:incidents)
+            {
+                incident.setAssignedTeam(team);
+                if(incident.getOwner()!=null &&(incident.getOwner().getTeam() == null || !incident.getOwner().getTeam().getId().equals(team.getId())))
+                {
+                    incident.setOwner(null);
+                }
+            }
+            incidentRepository.saveAll(incidents);
         }
         if(editServiceRequest.getName() != null && !editServiceRequest.getName().isEmpty()) {
             if(!editServiceRequest.getName().equals(service.getName())) {
@@ -132,7 +145,6 @@ public class ServiceCatalogService {
 
 
     }
-    @PreAuthorize("hasRole('WORKSPACEADMIN')")
     public List<OperationalService> getServices(UUID workspaceId)
     {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

@@ -1,5 +1,6 @@
 package com.opsflow.backend.team;
 
+import java.time.Instant;
 import java.util.UUID;
 
 public class TeamResponse {
@@ -7,12 +8,14 @@ public class TeamResponse {
     private UUID workspaceId;
     private String name;
     private UUID serviceId;
+    private Instant createdAt;
 
-    public TeamResponse(UUID id, UUID workspaceId, String name, UUID serviceId) {
+    public TeamResponse(UUID id, UUID workspaceId, String name, UUID serviceId, Instant createdAt) {
         this.id = id;
         this.workspaceId = workspaceId;
         this.name = name;
         this.serviceId = serviceId;
+        this.createdAt = createdAt;
     }
 
     public UUID getId() {
@@ -29,5 +32,9 @@ public class TeamResponse {
 
     public UUID getServiceId() {
         return serviceId;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 }

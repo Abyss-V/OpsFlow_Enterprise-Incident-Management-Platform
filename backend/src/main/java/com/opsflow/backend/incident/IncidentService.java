@@ -8,12 +8,15 @@ import com.opsflow.backend.user.UserAccountRepository;
 import com.opsflow.backend.user.UserRole;
 import com.opsflow.backend.workspace.Workspace;
 import com.opsflow.backend.workspace.WorkspaceRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
 
@@ -30,6 +33,7 @@ public class IncidentService {
         this.ServiceRepository = ServiceRepository;
         this.workspaceRepository = workspaceRepository;
     }
+    @Transactional
     @PreAuthorize("hasAnyRole('WORKSPACEADMIN','AGENT','EMPLOYEE')")
     public Incident createIncident(UUID workspaceId, CreateIncidentRequest incidentRequest) {
 
@@ -42,7 +46,7 @@ public class IncidentService {
         String email =  authentication.getName();
         UserAccount user = userRepository.findByEmailAndWorkspace(email,workspace).orElseThrow(()->new UnauthorizedAccessException("user Not authorized here"));
 
-        OperationalService service = ServiceRepository.findByIdAndWorkspace(incidentRequest.getService(),workspace).orElseThrow(()->new NotFoundException("service Not found"));
+        OperationalService service = ServiceRepository.findByIdAndWorkspaceForUpdate(incidentRequest.getService(),workspace).orElseThrow(()->new NotFoundException("service Not found"));
         Incident incident = new Incident();
         incident.setTitle(incidentRequest.getTitle());
         incident.setDescription(incidentRequest.getDescription());
@@ -90,6 +94,7 @@ public class IncidentService {
 
 
     }
+    @Transactional
     @PreAuthorize("hasRole('AGENT')")
     public UserAccount addOwnership(UUID workspaceId,UUID incidentId)
     {       Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -105,27 +110,27 @@ public class IncidentService {
             if (!user.getRole().equals(UserRole.AGENT)) {
                 throw new UnauthorizedAccessException("User is not an agent to take ownership");
             }
+        if(incident.getReporter().getId().equals(user.getId()))
+        {
+            throw new IncidentException("incident reported by the current Agent");
+        }
         if(user.getTeam() == null)
         {
             throw new ConflictException("Agent is not assigned to a Team");
         }
 
-            if (!incident.getAssignedTeam().getId().equals(user.getTeam().getId())) {
-                throw new ConflictException("user not in the responsible team for the incident");
-            }
-            if (!incident.getWorkspace().getId().equals(user.getWorkspace().getId())) {
-                throw new ConflictException("user not in the same workspace as the incident");
-            }
-
-            if(!incident.getStatus().equals(Status.OPEN) && !incident.getStatus().equals(Status.IN_PROGRESS) )
+            int updated = incidentRepository.claimIncident(incidentId,workspace,user.getTeam(),user,Status.OPEN,Status.IN_PROGRESS);
+            if(updated == 0)
             {
-                throw new IncidentException("you can't take the ownership of an already solved or closed incident");
+                if(!incidentRepository.existsByIdAndWorkspace(incidentId,workspace))
+                {
+                    throw new NotFoundException("incident not found");
+                }
+                throw new ConflictException("incident no longer claimable");
             }
-            incident.setStatus(Status.IN_PROGRESS);
-            incident.setOwner(user);
-            incidentRepository.save(incident);
             return user;
     }
+    @Transactional
     @PreAuthorize("hasRole('WORKSPACEADMIN')")
     public Incident reclassifyService(UUID workspaceId,UUID incidentId,String serviceName)
     {
@@ -139,7 +144,7 @@ public class IncidentService {
             Workspace workspace = workspaceRepository.findById(workspaceId).orElseThrow(()->new NotFoundException("workspace Not found"));
         userRepository.findByEmailAndWorkspace(email,workspace).orElseThrow(()-> new UnauthorizedAccessException("user Not authorized here"));
             Incident incident = incidentRepository.findByIdAndWorkspace(incidentId,workspace).orElseThrow(() -> new NotFoundException("incident Not found"));
-            OperationalService service = ServiceRepository.findByNameAndWorkspace(serviceName,incident.getWorkspace()).orElseThrow(() -> new NotFoundException("service Not in workspace"));
+            OperationalService service = ServiceRepository.findByNameAndWorkspaceForUpdate(serviceName,incident.getWorkspace()).orElseThrow(() -> new NotFoundException("service Not in workspace"));
 
             incident.setService(service);
             incident.setAssignedTeam(service.getResponsibleTeam());
@@ -152,16 +157,87 @@ public class IncidentService {
 
     }
     @PreAuthorize("hasAnyRole('WORKSPACEADMIN','AGENT','EMPLOYEE')")
-    public List<Incident> getIncidents(UUID workspaceId) {
+    public IncidentPage getIncidents(UUID workspaceId,String cursor,int size) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if(authentication==null)
-        {
-            throw  new LoginException("Unauthenticated user");
+        if (authentication == null) {
+            throw new LoginException("Unauthenticated user");
         }
-        String email =  authentication.getName();
-        Workspace workspace = workspaceRepository.findById(workspaceId).orElseThrow(()->new NotFoundException("workspace Not found"));
-        userRepository.findByEmailAndWorkspace(email,workspace).orElseThrow(()-> new UnauthorizedAccessException("user Not authorized here"));
-        return incidentRepository.findByWorkspace(workspace).orElseThrow(()->new NotFoundException("incidents Not found"));
+        String email = authentication.getName();
+        Workspace workspace = workspaceRepository.findById(workspaceId).orElseThrow(() -> new NotFoundException("workspace Not found"));
+        userRepository.findByEmailAndWorkspace(email, workspace).orElseThrow(() -> new UnauthorizedAccessException("user Not authorized here"));
+        if (size < 1 || size > 100) {
+            throw new IllegalArgumentException("size must be between 1 and 100");
+        }
+        int fetchsize = size + 1;
+        List<Incident> rows;
+        if (cursor == null || cursor.isBlank()) {
+            rows = incidentRepository.findFirstPage(workspaceId, fetchsize);
+        } else {
+            IncidentCursor decoded = decodeCursor(cursor);
+            rows = incidentRepository.findNextPage(workspaceId, decoded.createdAt(), decoded.incidentId(), fetchsize);
+        }
+        Boolean hasNext = rows.size() > size;
+        List<Incident> items = hasNext ? List.copyOf(rows.subList(0, size)) : List.copyOf(rows);
+        String nextCursor = null;
+        if (hasNext && !items.isEmpty()) {
+            Incident last = items.get(items.size() - 1);
+            nextCursor = encodeCursor(last.getCreatedAt(), last.getId());
+        }
+        return new IncidentPage(items, nextCursor);
+    }
+    @PreAuthorize("hasAnyRole('WORKSPACEADMIN','AGENT','EMPLOYEE')")
+    public IncidentPage getUserIncidents(UUID workspaceId,UUID userId,String cursor,int size) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null) {
+            throw new LoginException("Unauthenticated user");
+        }
+        String email = authentication.getName();
+        Workspace workspace = workspaceRepository.findById(workspaceId).orElseThrow(() -> new NotFoundException("workspace Not found"));
+        userRepository.findByEmailAndWorkspace(email, workspace).orElseThrow(() -> new UnauthorizedAccessException("user Not authorized here"));
+        if (size < 1 || size > 100) {
+            throw new IllegalArgumentException("size must be between 1 and 100");
+        }
+        int fetchsize = size + 1;
+        List<Incident> rows;
+        if (cursor == null || cursor.isBlank()) {
+            rows = incidentRepository.findUserFirstPage(workspaceId,userId, fetchsize);
+        } else {
+            IncidentCursor decoded = decodeCursor(cursor);
+            rows = incidentRepository.findUserNextPage(workspaceId, userId,decoded.createdAt(), decoded.incidentId(), fetchsize);
+        }
+        Boolean hasNext = rows.size() > size;
+        List<Incident> items = hasNext ? List.copyOf(rows.subList(0, size)) : List.copyOf(rows);
+        String nextCursor = null;
+        if (hasNext && !items.isEmpty()) {
+            Incident last = items.get(items.size() - 1);
+            nextCursor = encodeCursor(last.getCreatedAt(), last.getId());
+        }
+        return new IncidentPage(items, nextCursor);
+    }
+    private record IncidentCursor(Instant createdAt,UUID incidentId){}
+    private String encodeCursor(Instant createdAt, UUID incidentId) {
+        String raw = createdAt.toString() + "|" + incidentId;
+
+        return Base64.getUrlEncoder()
+                .withoutPadding()
+                .encodeToString(raw.getBytes(StandardCharsets.UTF_8));
+    }
+    private IncidentCursor decodeCursor(String cursor) {
+        try {
+            String raw = new String(
+                    Base64.getUrlDecoder().decode(cursor),
+                    StandardCharsets.UTF_8
+            );
+
+            String[] parts = raw.split("\\|", 2);
+
+            return new IncidentCursor(
+                    Instant.parse(parts[0]),
+                    UUID.fromString(parts[1])
+            );
+        } catch (RuntimeException exception) {
+            throw new IllegalArgumentException("Invalid cursor");
+        }
     }
     @PreAuthorize("hasAnyRole('WORKSPACEADMIN','AGENT','EMPLOYEE')")
     public Incident getIncident(UUID workspaceId , UUID incidentId) {
@@ -206,9 +282,13 @@ public class IncidentService {
         Workspace workspace = workspaceRepository.findById(workspaceId).orElseThrow(()->new NotFoundException("workspace Not found"));
         UserAccount user = userRepository.findByEmailAndWorkspace(email,workspace).orElseThrow(()-> new UnauthorizedAccessException("user Not authorized here"));
         Incident incident = incidentRepository.findByIdAndWorkspace(incidentId,workspace).orElseThrow(() -> new NotFoundException("incident Not found"));
-        if(incidentRepository.existsByReporter(user))
+        if(user.getTeam() == null || !user.getTeam().getId().equals(incident.getAssignedTeam().getId()))
         {
-            throw new IncidentException("incident already bounded to a reporter");
+            throw new ConflictException("Agent must be in the assigned team");
+        }
+        if(incident.getReporter().getId().equals(user.getId()))
+        {
+            throw new IncidentException("incident reported by the current Agent");
         }
         if(incident.getStatus().equals(Status.SOLVED) || incident.getStatus().equals(Status.CLOSED) )
         {

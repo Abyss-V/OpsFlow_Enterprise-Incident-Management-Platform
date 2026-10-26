@@ -27,7 +27,18 @@ public class Team {
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
+    @Version
+    @Column(nullable=false)
+    private Long version;
 
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
     public UUID getId() {
         return id;
     }

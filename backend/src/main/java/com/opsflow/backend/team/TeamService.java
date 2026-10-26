@@ -1,6 +1,7 @@
 package com.opsflow.backend.team;
 
 import com.opsflow.backend.exception.*;
+import com.opsflow.backend.incident.Incident;
 import com.opsflow.backend.incident.IncidentRepository;
 import com.opsflow.backend.user.UserAccount;
 import com.opsflow.backend.user.UserAccountRepository;
@@ -108,6 +109,8 @@ public class TeamService {
             {
                 throw new DeletionRejectedException("Team already bounded by service or incident");
             }
+
+
             teamRepository.delete(team);
             return true;
 
@@ -164,6 +167,10 @@ public class TeamService {
         Team team =  teamRepository.findByIdAndWorkspace(teamId,workspace).orElseThrow(()-> new NotFoundException("team Not found!"));
 
         UserAccount user = userAccountRepository.findByIdAndTeam(userId,team).orElseThrow(() -> new NotFoundException("user Not found!"));
+        if(editTeamUserRequest.getRole()!=null && (editTeamUserRequest.getRole().equals(UserRole.VISITOR.name()) || editTeamUserRequest.getRole().equals(UserRole.PLATFORMADMIN.name())))
+        {
+            throw new UnauthorizedAccessException("Action Not authorized");
+        }
         if(!user.getWorkspace().equals(workspace))
         {
             throw new ConflictException("user doesn't exist in the workspace");
@@ -174,11 +181,33 @@ public class TeamService {
             if(!newTeam.getWorkspace().equals(workspace))
             {
                 throw new ConflictException("team doesn't exist inside workspace");
+            }List<Incident> incidents  = incidentRepository.findByOwner(user);
+            if(!newTeam.equals(user.getTeam()) && !incidents.isEmpty())
+            {
+                incidents = incidents.stream().map((incident)->
+                {
+                    incident.setOwner(null);
+                    return incident;
+                }).toList();
+                incidentRepository.saveAll(incidents);
             }
+
             user.setTeam(newTeam);
+
         }
         if(editTeamUserRequest.getRole()!=null && !editTeamUserRequest.getRole().isEmpty() && !UserRole.valueOf(editTeamUserRequest.getRole()).name().equals("PLATFORMADMIN") &&  !UserRole.valueOf(editTeamUserRequest.getRole()).name().equals("VISITOR"))
         {
+
+            List<Incident> incidents  = incidentRepository.findByOwner(user);
+            if(!user.getRole().name().equals(editTeamUserRequest.getRole()) && !incidents.isEmpty())
+            {
+                incidents = incidents.stream().map((incident)->
+                {
+                    incident.setOwner(null);
+                    return incident;
+                }).toList();
+                incidentRepository.saveAll(incidents);
+            }
             user.setRole(UserRole.valueOf(editTeamUserRequest.getRole()));
         }
         return userAccountRepository.save(user);
@@ -206,6 +235,17 @@ public class TeamService {
             user.setRole(UserRole.EMPLOYEE);
         }
         user.setTeam(null);
+        List<Incident> incidents  = incidentRepository.findByOwner(user);
+        if(!incidents.isEmpty())
+        {
+            incidents = incidents.stream().map((incident)->
+            {
+                incident.setOwner(null);
+                return incident;
+            }).toList();
+            incidentRepository.saveAll(incidents);
+        }
+
         return userAccountRepository.save(user);
 
     }

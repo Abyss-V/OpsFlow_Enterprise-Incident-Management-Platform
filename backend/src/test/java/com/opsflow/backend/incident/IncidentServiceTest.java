@@ -98,7 +98,9 @@ public class IncidentServiceTest {
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
         when(userAccountRepository.findByEmailAndWorkspace(authentication.getName(),workspace)).thenReturn(Optional.of(user));
-        when(ServiceRepository.findByIdAndWorkspace(service.getId(),workspace)).thenReturn(Optional.empty());
+        when(ServiceRepository.findByIdAndWorkspaceForUpdate(
+                service.getId(), workspace
+        )).thenReturn(Optional.empty());
         assertThrows(NotFoundException.class,()->
                 {
                   incidentService.createIncident(workspace.getId(),createIncidentRequest);
@@ -147,7 +149,9 @@ public class IncidentServiceTest {
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
         when(userAccountRepository.findByEmailAndWorkspace(authentication.getName(),workspace)).thenReturn(Optional.of(user));
-        when(ServiceRepository.findByIdAndWorkspace(service.getId(),workspace)).thenReturn(Optional.of(service));
+        when(ServiceRepository.findByIdAndWorkspaceForUpdate(
+                service.getId(), workspace
+        )).thenReturn(Optional.of(service));
         when(incidentRepository.save(any(Incident.class))).thenReturn(incident);
 
         Incident inc = incidentService.createIncident(workspace.getId(),createIncidentRequest);
@@ -314,6 +318,8 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(service.getWorkspace());
+        incident.setId(UUID.randomUUID());
+
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
@@ -321,6 +327,16 @@ public class IncidentServiceTest {
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
         when(userAccountRepository.findByEmailAndWorkspace(authentication.getName(),workspace)).thenReturn(Optional.of(user));
+
+
+
+        when(incidentRepository.claimIncident(
+                incident.getId(), workspace, team1, user,
+                Status.OPEN, Status.IN_PROGRESS
+        )).thenReturn(0);
+        when(incidentRepository.existsByIdAndWorkspace(
+                incident.getId(), workspace
+        )).thenReturn(true);
         assertThrows(ConflictException.class,()->
         {
             incidentService.addOwnership(workspace.getId(),incident.getId());
@@ -373,11 +389,12 @@ public class IncidentServiceTest {
                 List.of(new SimpleGrantedAuthority("ROLE_" + "AGENT")));
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        when(userAccountRepository.findByEmailAndWorkspace(authentication.getName(),workspace)).thenReturn(Optional.of(user));
-        assertThrows(ConflictException.class,()->
-        {
-            incidentService.addOwnership(workspace.getId(),incident.getId());
-        });
+        when(userAccountRepository.findByEmailAndWorkspace(
+                authentication.getName(), workspace
+        )).thenReturn(Optional.empty());
+
+        assertThrows(UnauthorizedAccessException.class, () ->
+                incidentService.addOwnership(workspace.getId(), incident.getId()));
     }
     @Test
     void addOwnershipIncidentFinished()
@@ -406,6 +423,7 @@ public class IncidentServiceTest {
         service.setWorkspace(workspace);
 
         Incident incident = new Incident();
+        incident.setId(UUID.randomUUID());
         incident.setTitle("title");
         incident.setDescription("description");
         incident.setStatus(Status.CLOSED);
@@ -415,17 +433,28 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(service.getWorkspace());
+
+
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + "AGENT")));
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        when(userAccountRepository.findByEmailAndWorkspace(authentication.getName(),workspace)).thenReturn(Optional.of(user));
-        assertThrows(IncidentException.class,()->
-        {
-            incidentService.addOwnership(workspace.getId(),incident.getId());
-        });
+        when(userAccountRepository.findByEmailAndWorkspace(
+                authentication.getName(), workspace
+        )).thenReturn(Optional.of(user));
+
+        when(incidentRepository.claimIncident(
+                incident.getId(), workspace, team1, user,
+                Status.OPEN, Status.IN_PROGRESS
+        )).thenReturn(0);
+        when(incidentRepository.existsByIdAndWorkspace(
+                incident.getId(), workspace
+        )).thenReturn(true);
+
+        assertThrows(ConflictException.class, () ->
+                incidentService.addOwnership(workspace.getId(), incident.getId()));
     }
     @Test
     void addOwnership()
@@ -464,6 +493,8 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(service.getWorkspace());
+        incident.setId(UUID.randomUUID());
+
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
@@ -471,10 +502,18 @@ public class IncidentServiceTest {
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
         when(userAccountRepository.findByEmailAndWorkspace(authentication.getName(),workspace)).thenReturn(Optional.of(user));
-        when(incidentRepository.save(any(Incident.class))).thenReturn(incident);
-        UserAccount u = incidentService.addOwnership(workspace.getId(),incident.getId());
-        assertEquals(u,incident.getOwner());
-        assertEquals(Status.IN_PROGRESS,incident.getStatus());
+
+
+
+        when(incidentRepository.claimIncident(
+                incident.getId(), workspace, team1, user,
+                Status.OPEN, Status.IN_PROGRESS
+        )).thenReturn(1);
+
+
+        UserAccount result = incidentService.addOwnership(
+                workspace.getId(), incident.getId());
+        assertSame(user, result);
     }
     @Test
     void reclassifyIncidentNotInWorkspace()
@@ -519,7 +558,9 @@ public class IncidentServiceTest {
         incident.setWorkspace(otherWorkspace);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
-        when(ServiceRepository.findByNameAndWorkspace(service.getName(),incident.getWorkspace())).thenReturn(Optional.empty());
+        when(ServiceRepository.findByNameAndWorkspaceForUpdate(
+                service.getName(), incident.getWorkspace()
+        )).thenReturn(Optional.empty());
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + "AGENT")));
 
@@ -577,7 +618,9 @@ public class IncidentServiceTest {
         incident.setWorkspace(workspace);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
-        when(ServiceRepository.findByNameAndWorkspace(service2.getName(),incident.getWorkspace())).thenReturn(Optional.of(service2));
+        when(ServiceRepository.findByNameAndWorkspaceForUpdate(
+                service2.getName(), incident.getWorkspace()
+        )).thenReturn(Optional.of(service2));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + "AGENT")));
 
@@ -639,7 +682,7 @@ public class IncidentServiceTest {
         when(userAccountRepository.findByEmailAndWorkspace(authentication.getName(),workspace)).thenReturn(Optional.empty());
         assertThrows(UnauthorizedAccessException.class,()->
         {
-            incidentService.getIncidents(workspace.getId());
+            incidentService.getIncidents(workspace.getId(),null,10);
         });
 
     }
@@ -680,14 +723,17 @@ public class IncidentServiceTest {
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(workspace);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
-        when(incidentRepository.findByWorkspace(workspace)).thenReturn(Optional.of(List.of(incident)));
+        when(incidentRepository.findFirstPage(workspace.getId(), 11))
+                .thenReturn(List.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + "AGENT")));
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
         when(userAccountRepository.findByEmailAndWorkspace(authentication.getName(),workspace)).thenReturn(Optional.of(user));
-        List<Incident> incidents = incidentService.getIncidents(workspace.getId());
-        assertFalse(incidents.isEmpty());
+        IncidentPage page = incidentService.getIncidents(workspace.getId(),null,10);
+        assertEquals(1,page.items().size());
+        assertSame(incident,page.items().get(0));
+        assertNull(page.nextCursor());
 
     }
     @Test
@@ -822,6 +868,11 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(workspace);
+        user.setId(UUID.randomUUID());
+
+        UserAccount reporter = new UserAccount();
+        reporter.setId(UUID.randomUUID());
+        incident.setReporter(reporter);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
@@ -872,6 +923,11 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(workspace);
+        user.setId(UUID.randomUUID());
+
+        UserAccount reporter = new UserAccount();
+        reporter.setId(UUID.randomUUID());
+        incident.setReporter(reporter);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
@@ -922,6 +978,11 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(workspace);
+        user.setId(UUID.randomUUID());
+
+        UserAccount reporter = new UserAccount();
+        reporter.setId(UUID.randomUUID());
+        incident.setReporter(reporter);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
@@ -972,6 +1033,11 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(workspace);
+        user.setId(UUID.randomUUID());
+
+        UserAccount reporter = new UserAccount();
+        reporter.setId(UUID.randomUUID());
+        incident.setReporter(reporter);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,

@@ -56,8 +56,8 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain SecurityFilterChain(HttpSecurity http, AuthenticationManager authenticationManager) throws Exception
     {
-        http.csrf(csrf->csrf.disable()).authorizeHttpRequests(auth->
-                auth.requestMatchers("/api/auth/login","/api/auth/signup").permitAll().requestMatchers("/api/workspaces/*/join").hasRole("VISITOR")
+        http.cors(Customizer.withDefaults()).csrf(csrf->csrf.disable()).authorizeHttpRequests(auth->
+                auth.requestMatchers("/api/auth/login","/api/auth/signup").permitAll().requestMatchers("/api/workspaces/*/join").hasRole("WORKSPACEADMIN")
                         .requestMatchers("/api/**").authenticated().anyRequest().authenticated())
                 .oauth2ResourceServer((oauth2)->oauth2.jwt(jwt->jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())))
                 .sessionManagement((session)->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

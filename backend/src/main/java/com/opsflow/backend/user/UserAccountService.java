@@ -51,16 +51,44 @@ public class UserAccountService {
         userAccountRepository.findByEmailAndWorkspace(authentication.getName(),workspace).orElseThrow(()-> new UnauthorizedAccessException("user doesn't belong to workspace"));
         return userAccountRepository.findByIdAndWorkspace(userId,workspace).orElseThrow(()-> new NotFoundException("user Not found"));
     }
+    public UserAccount getPlatformProfile()
+    {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if(authentication == null)
+        {
+            throw new UnauthorizedAccessException("user Not authenticated");
+        }
+
+        return userAccountRepository.findByEmail(authentication.getName()).orElseThrow(()-> new UnauthorizedAccessException("user not found"));
+    }
     @PreAuthorize("hasRole('PLATFORMADMIN')")
     public UserAccount getProfilePrivileged(UUID userId)
     {
 
         return userAccountRepository.findById(userId).orElseThrow(()-> new NotFoundException("user Not found"));
     }
-    @PreAuthorize("hasRole('PLATFORMADMIN')")
-    public UserAccount editProfileRolePrivileged(UUID userId,String role)
+    @PreAuthorize("hasAnyRole('WORKSPACEADMIN','PLATFORMADMIN')")
+    public UserAccount editProfileRolePrivileged(UUID userId,UUID workspaceId,String role)
     {
-        UserAccount user = userAccountRepository.findById(userId).orElseThrow(()-> new NotFoundException("user Not found"));
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        UserAccount loggeduser = userAccountRepository.findByEmail(authentication.getName()).orElseThrow(()->new NotFoundException("user Not Found"));
+
+        UserAccount user;
+        if(authentication == null)
+        {
+            throw new UnauthorizedAccessException("user Not authenticated");
+        }
+
+        Workspace workspace = workspaceRepository.findById(workspaceId).orElseThrow(()-> new NotFoundException("workspace Not found"));
+        if(loggeduser.getRole().name().equals("PLATFORMADMIN")) {
+    user = userAccountRepository.findById(userId).orElseThrow(() -> new NotFoundException("user Not found"));
+        }
+        else
+        {
+            user = userAccountRepository.findByIdAndWorkspace(userId,workspace).orElseThrow(() -> new NotFoundException("user Not found"));
+
+        }
         if(role == null ||role.isEmpty())
         {
             throw new NotFoundException("Role not found");
@@ -69,14 +97,27 @@ public class UserAccountService {
         {
             throw new ConflictException("Agent must have a team ");
         }
-        if(UserRole.valueOf(role).equals(UserRole.VISITOR))
+
+        if(user.getWorkspace() == null)
         {
-            throw new ConflictException("you can' change to a visitor");
+            user.setWorkspace(workspace);
         }
 
-
-
+        user.setVerified(true);
         user.setRole(UserRole.valueOf(role));
+        if(!UserRole.valueOf(role).equals(UserRole.AGENT))
+        {
+            List<Incident> incidents  = incidentRepository.findByOwner(user);
+            if(!incidents.isEmpty())
+            {
+                incidents = incidents.stream().map((incident)->
+                {
+                    incident.setOwner(null);
+                    return incident;
+                }).toList();
+                incidentRepository.saveAll(incidents);
+            }
+        }
         return userAccountRepository.save(user);
     }
     public UserAccount editProfile(UUID userId,EditUserRequest editUserRequest)
@@ -113,7 +154,13 @@ public class UserAccountService {
     @PreAuthorize("hasRole('PLATFORMADMIN')")
     public List<UserAccount> getUsers()
     {
-        return userAccountRepository.findAll();
+        List<UserAccount> users = userAccountRepository.findAll();
+        if(users.isEmpty())
+        {
+            throw new NotFoundException("no user found");
+
+        }
+        return users;
     }
     @PreAuthorize("hasRole('WORKSPACEADMIN')")
     public UserAccount editWorkspaceUser(UUID workspaceId,UUID userId,EditUserPrivilegedRequest editUserPrivilegedRequest)
@@ -136,6 +183,16 @@ public class UserAccountService {
 
         {
             Team team = teamRepository.findByNameAndWorkspace(editUserPrivilegedRequest.getNewTeamName(),workspace).orElseThrow(()-> new NotFoundException("team Not found"));
+            List<Incident> incidents  = incidentRepository.findByOwner(user);
+            if(user.getTeam() != null && !user.getTeam().getName().equals(editUserPrivilegedRequest.getNewTeamName()) && !incidents.isEmpty())
+            {
+                incidents = incidents.stream().map((incident)->
+                {
+                    incident.setOwner(null);
+                    return incident;
+                }).toList();
+                incidentRepository.saveAll(incidents);
+            }
             user.setTeam(team);
 
 
@@ -189,6 +246,7 @@ public class UserAccountService {
         }
 
             userAccountRepository.delete(user);
+
             return true;
 
     }

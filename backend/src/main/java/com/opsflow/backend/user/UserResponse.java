@@ -1,5 +1,6 @@
 package com.opsflow.backend.user;
 
+import java.time.Instant;
 import java.util.UUID;
 
 public class UserResponse {
@@ -16,8 +17,8 @@ public class UserResponse {
 
     private UserRole role;
     private Boolean isVerified;
-
-    public UserResponse(UUID id, String name, UUID workspaceId, String email, UUID team, UserRole role, Boolean isVerified) {
+    private Instant createdAt;
+    public UserResponse(UUID id, String name, UUID workspaceId, String email, UUID team, UserRole role, Boolean isVerified, Instant createdAt) {
         this.id = id;
         this.name = name;
         this.workspaceId = workspaceId;
@@ -25,6 +26,7 @@ public class UserResponse {
         this.teamId = team;
         this.role = role;
         this.isVerified = isVerified;
+        this.createdAt = createdAt;
     }
 
     public String getName() {
@@ -57,5 +59,13 @@ public class UserResponse {
 
     public void setId(UUID id) {
         this.id = id;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
     }
 }

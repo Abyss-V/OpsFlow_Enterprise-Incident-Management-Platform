@@ -263,7 +263,9 @@ public class ServiceCatalogServiceTest {
         team1.setName("team1");
         EditServiceRequest editServiceRequest = new EditServiceRequest("service1",team1.getId());
         when(userAccountRepository.findByEmail(admin.getEmail())).thenReturn(Optional.of(admin));
-        when(ServiceRepository.findByIdAndWorkspace(service.getId(),workspace)).thenReturn(Optional.of(service));
+        when(ServiceRepository.findByIdAndWorkspaceForUpdate(
+                service.getId(), workspace
+        )).thenReturn(Optional.of(service));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + "WORKSPACEADMIN")));
 
@@ -306,8 +308,10 @@ public class ServiceCatalogServiceTest {
             EditServiceRequest editServiceRequest = new EditServiceRequest("servi1",team1.getId());
             when(teamRepository.findByIdAndWorkspace(editServiceRequest.getTeam(),workspace)).thenReturn(Optional.of(team1));
             when(userAccountRepository.findByEmail(admin.getEmail())).thenReturn(Optional.of(admin));
-            when(ServiceRepository.findByIdAndWorkspace(service.getId(),workspace)).thenReturn(Optional.of(service));
-            Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
+        when(ServiceRepository.findByIdAndWorkspaceForUpdate(
+                service.getId(), workspace
+        )).thenReturn(Optional.of(service));
+        Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
                     List.of(new SimpleGrantedAuthority("ROLE_" + "WORKSPACEADMIN")));
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -349,7 +353,9 @@ public class ServiceCatalogServiceTest {
         EditServiceRequest editServiceRequest = new EditServiceRequest("service2",team1.getId());
         when(teamRepository.findByIdAndWorkspace(editServiceRequest.getTeam(),workspace)).thenReturn(Optional.of(team1));
         when(userAccountRepository.findByEmail(admin.getEmail())).thenReturn(Optional.of(admin));
-        when(ServiceRepository.findByIdAndWorkspace(service.getId(),workspace)).thenReturn(Optional.of(service));
+        when(ServiceRepository.findByIdAndWorkspaceForUpdate(
+                service.getId(), workspace
+        )).thenReturn(Optional.of(service));
         when(ServiceRepository.findByNameAndWorkspace(service2.getName(),workspace)).thenReturn(Optional.of(service2));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + "WORKSPACEADMIN")));
@@ -393,7 +399,9 @@ public class ServiceCatalogServiceTest {
         EditServiceRequest editServiceRequest = new EditServiceRequest("service2",team1.getId());
         when(teamRepository.findByIdAndWorkspace(editServiceRequest.getTeam(),workspace)).thenReturn(Optional.of(team1));
         when(userAccountRepository.findByEmail(admin.getEmail())).thenReturn(Optional.of(admin));
-        when(ServiceRepository.findByIdAndWorkspace(service.getId(),workspace)).thenReturn(Optional.of(service));
+        when(ServiceRepository.findByIdAndWorkspaceForUpdate(
+                service.getId(), workspace
+        )).thenReturn(Optional.of(service));
         when(ServiceRepository.findByNameAndWorkspace(service2.getName(),workspace)).thenReturn(Optional.empty());
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + "WORKSPACEADMIN")));

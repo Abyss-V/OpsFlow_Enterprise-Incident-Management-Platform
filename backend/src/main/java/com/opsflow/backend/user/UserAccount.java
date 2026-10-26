@@ -47,7 +47,18 @@ public class UserAccount {
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
+    @Version
+    @Column(nullable=false)
+    private Long version;
 
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
 
 
     public String getEmail() {
