@@ -78,7 +78,16 @@ useEffect(()=>{
         getIncident()
     
 },[])
+useEffect(()=>
+  {
+      const timer = setTimeout(() => {
+        setError("")
 
+          }, 2000);
+      
+      return () => clearTimeout(timer);
+  
+  },[error])
   return (
     <>
     <Navbar profile={profile}/>

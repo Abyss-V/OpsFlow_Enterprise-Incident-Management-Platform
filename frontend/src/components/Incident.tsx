@@ -98,6 +98,16 @@ const Incident = ({incident}:{incident:IncidentType}) => {
         }
         getServices()
     },[])
+    useEffect(()=>
+      {
+          const timer = setTimeout(() => {
+            setNotify({"serviceChange":{"error":"","success":""},"defaultError":{"error":"","success":""}})
+
+              }, 2000);
+          
+          return () => clearTimeout(timer);
+      
+      },[notify])
   return (
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-4">

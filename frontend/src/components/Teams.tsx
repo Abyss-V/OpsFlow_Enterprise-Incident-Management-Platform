@@ -84,15 +84,25 @@ const Teams = ({profile}:{profile:ProfileType}) => {
                     getTeams()
                     getWorkspace()
         },[])
+        useEffect(()=>
+            {
+                const timer = setTimeout(() => {
+                  setError("")
+      
+                    }, 2000);
+                
+                return () => clearTimeout(timer);
+            
+            },[error])
   return (
     <>
     <Navbar profile={profile} />
-    <div className='workspace-teams-container'>
-        {workspace&& <h1><span>{workspace.name}</span> Teams</h1>}
-        <div className='teams'>
+    <div className='ml-64 min-h-screen bg-slate-50 p-8 space-y-6'>
+        {workspace&& <h1 className='font-bold text-2xl text-slate-900 capitalize'>{workspace.name} Teams</h1>}
+        <div className='space-y-4 p-6  bg-white border border-slate-200 shadow-sm rounded-xl w-full'>
         {teams && teams.length != 0 ? teams.map((team)=><Team team={team} error=""/>):<h3 className="text-center text-sm text-slate-500 py-6">teams not found.</h3>}
         </div>
-        {error && <h3 className="error">{error}</h3>}
+        {error && <h3 className="text-red-500 text-center">{error}</h3>}
     </div>
     
     </>

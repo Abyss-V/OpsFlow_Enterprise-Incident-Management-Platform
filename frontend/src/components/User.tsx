@@ -406,7 +406,7 @@ handleUserRemove: { error: "", success: "" }})
     <h2><span>Team:</span> {user.team==null?"No team":user.team}</h2>
     <h2><span>Verified:</span> {user.workspace==null?"unjoined":user.verified?"Verified":"Unverified"}</h2>
     <h2><span>CreatedAt:</span> {user.createdAt}</h2>
-    {notify["defaultError"].error && <h3 className="error">{notify["defaultError"].error}</h3>}
+    {notify["defaultError"].error && <h3 className="text-center text-red-500">{notify["defaultError"].error}</h3>}
   </div>
   {(showEdit=="" && profile.role == "PLATFORMADMIN") &&<button onClick={()=>{setShowEdit(user.id)}}className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer">Edit</button>}
   {
@@ -444,7 +444,7 @@ handleUserRemove: { error: "", success: "" }})
     <>
 
   <button  onClick={()=>handleUserRemove()} className="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer">Remove</button>
-{notify["handleUserRemove"].error && <h3 className="error">{notify["handleUserRemove"].error}</h3>}  
+{notify["handleUserRemove"].error && <h3 className="text-center text-red-500">{notify["handleUserRemove"].error}</h3>}  
   </>
   )}
    {(showEdit=="" && user.team && profile.role == "WORKSPACEADMIN") &&<button onClick={()=>{setShowEdit(user.id)}}className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer">Edit</button>}

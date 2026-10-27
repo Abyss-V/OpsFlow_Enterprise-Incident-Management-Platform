@@ -61,7 +61,16 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
     {
           getIncidents(null)
     },[])
+    useEffect(()=>
+      {
+          const timer = setTimeout(() => {
+            setError("")
 
+              }, 2000);
+          
+          return () => clearTimeout(timer);
+      
+      },[error])
   return (
     <>
     <Navbar profile={profile}/>
@@ -78,7 +87,7 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
       <h2 className="text-xl font-semibold text-slate-800 mb-5">Incidents</h2>
       <Incidents profile={profile} setIncidents={setIncidents} incidents={incidents}/>
       {incidents.nextCursor !== null && (<button disabled={loading} onClick={()=>getIncidents(incidents.nextCursor)}>{loading?"Loading...":"Load More"}</button>)}      </div>
-    {error && <h3 className="error">{error}</h3>}
+    {error && <h3 className="text-center text-red-500">{error}</h3>}
     </div>
     
     </>

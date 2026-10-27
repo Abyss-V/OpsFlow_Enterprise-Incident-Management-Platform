@@ -45,6 +45,16 @@ setError(message)                  }
       {
         return <h2 className="text-center text-sm text-slate-500 py-4">No workspace found.</h2>
       }
+      useEffect(()=>
+        {
+            const timer = setTimeout(() => {
+              setError("")
+  
+                }, 2000);
+            
+            return () => clearTimeout(timer);
+        
+        },[error])
   return (
     <div  className="space-y-3 min-w-0 text-sm text-slate-700 break-words [&_span]:font-semibold [&_span]:text-slate-500" >
       <h2><span>Workspace Id: </span>{workspaceState?.id}</h2>

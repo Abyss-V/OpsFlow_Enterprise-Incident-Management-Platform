@@ -11,7 +11,7 @@ type WorkspaceType =
 import type { ProfileType } from './ProfileType'
 const Workspaces = ({profile,workspaces}:{profile:ProfileType,workspaces:Array<WorkspaceType>}) => {
   return (
-    <section className="home-workspaces-container">
+    <section className="ml-64 min-h-screen bg-slate-50 p-8">
         {workspaces.length != 0?
         workspaces.map(
           (workspace)=>
@@ -23,7 +23,7 @@ const Workspaces = ({profile,workspaces}:{profile:ProfileType,workspaces:Array<W
             }
 
         )
-        :<h2 className="notfound">No workspace found.</h2>}
+        :<h2 className="text-center text-sm text-slate-500 py-6">No workspace found.</h2>}
     </section>
   )
 }

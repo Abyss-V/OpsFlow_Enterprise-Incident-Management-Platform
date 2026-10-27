@@ -259,7 +259,21 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
             getIncidents(null)
             getServices()
       },[])
+      useEffect(()=>
+        {
+            const timer = setTimeout(() => {
+              setNotify({
+                createIncident: { error: "", success: "" },
+                handleEditIncident: { error: "", success: "" },
+                handleCloseIncident: { error: "", success: "" },
+                defaultError: { error: "", success: "" }
+              })
   
+                }, 2000);
+            
+            return () => clearTimeout(timer);
+        
+        },[notify])
   return (
     <>
         <Navbar profile={profile}/>

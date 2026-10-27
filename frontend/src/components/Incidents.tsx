@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Incident from './Incident'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from './AuthContext'
@@ -48,6 +48,16 @@ const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,pro
       setError("something wrong with the server")
         }
     }
+    useEffect(()=>
+      {
+          const timer = setTimeout(() => {
+            setError("")
+
+              }, 2000);
+          
+          return () => clearTimeout(timer);
+      
+      },[error])
   return (
     <div className='flex flex-col gap-4'>
       {incidents.items && incidents.items.length != 0?

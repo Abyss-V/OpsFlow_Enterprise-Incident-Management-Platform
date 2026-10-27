@@ -249,7 +249,7 @@ public class TeamService {
         return userAccountRepository.save(user);
 
     }
-    @PreAuthorize("hasRole('WORKSPACEADMIN')")
+    
     public List<Team> getTeams (UUID workspaceId)
     {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
