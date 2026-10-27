@@ -1,10 +1,8 @@
-import  { useEffect, useState } from 'react'
-import Navbar from './Navbar'
-import Footer from './Footer'
 
-import { useAuth } from './AuthContext'
-import { useNavigate } from 'react-router-dom'
-import Workspaces from './Workspaces'
+import Navbar from './Navbar'
+
+
+
 import Workspace from './Workspace'
 
 import type { ProfileType } from './ProfileType'

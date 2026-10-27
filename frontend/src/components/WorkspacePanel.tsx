@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 import Navbar from "./Navbar";
-import Footer from "./Footer";
-
 import Incidents from "./Incidents";
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'

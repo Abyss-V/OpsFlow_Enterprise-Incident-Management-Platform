@@ -1,4 +1,4 @@
-import React from 'react'
+
 
 const Service = ({service,error}:{service: any,error:any}) => {
   return (

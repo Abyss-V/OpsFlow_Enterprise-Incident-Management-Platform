@@ -10,17 +10,7 @@ const Incident = ({incident}:{incident:IncidentType}) => {
   const [services,setServices] = useState([])
   const [service,setService] = useState("")
   const [notify,setNotify]= useState({"serviceChange":{"error":"","success":""},"defaultError":{"error":"","success":""}})
-  const severity= {
-    "CRITICAL":"#880808",
-    "MEDIUM":"#FFBF00",
-    "LOW":"#50C878",
-    "HIGH":"#CC5500"
-  }
-  const status = {
-    "CLOSED":"#880808",
-    "OPEN":"#FFBF00",
-    "SOLVED":"#50C878"
-  }
+
   const endpoint = window.location.pathname;
   const handleServiceChange= async(e)=>
     {

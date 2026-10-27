@@ -16,7 +16,6 @@ import IncidentPanel from './components/IncidentPanel'
 
 import WorkspaceAdminPanel from './components/WorkspaceAdminPanel'
 import SolveIncident from './components/SolveIncident'
-import Incident from './components/Incident'
 import ShowSolution from './components/ShowSolution'
 
 import Teams from './components/Teams'

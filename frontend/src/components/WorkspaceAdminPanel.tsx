@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react'
-import Footer from './Footer'
+import { useEffect, useState } from 'react'
 import Navbar from './Navbar'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from './AuthContext'

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { useAuth } from "./AuthContext"
 import { useNavigate } from "react-router-dom"
-import Workspace from "./Workspace"
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
 const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:ProfileType}) => {
@@ -13,13 +12,13 @@ handleUserRemove: { error: "", success: "" }})
     const {token,logout} = useAuth()
     const [teams,setTeams] = useState([])
     const [workspace,setWorkspace] = useState("")
-    const [services,setServices] = useState([])
     const [workspaces,setWorkspaces] = useState([])
     const [team,setTeam] = useState("")
     const navigate = useNavigate()
 
     const handleTeamAddUser = async(e)=>
         {
+            e.preventDefault()
             if(team == "")
                 {
                     setNotify(prev=> ({...prev,addUser:{"error":"Something wrong with the add","success":""}}))
@@ -143,6 +142,7 @@ handleUserRemove: { error: "", success: "" }})
     
     const handleWorkspaceUserEdit = async(e)=>
         {
+            e.preventDefault()
             const requestOptions = 
             {
                 method:'PUT',

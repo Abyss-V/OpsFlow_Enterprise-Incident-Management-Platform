@@ -1,6 +1,5 @@
 
 import Navbar from './Navbar'
-import Footer from './Footer'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from './AuthContext'
@@ -18,21 +17,7 @@ const Profile = ({profile}:{profile:ProfileType}) => {
   const handleeditprofile = async(e)=>
     {
       e.preventDefault()
-      // if(name.trim().length < 3)
-      //   {
-      //           setError("name must have atleast 3 characters")
-      //           return;
-      //   }
-      //   if(!email.match(/^[a-zA-Z0-9]+@[a-zA-Z0-9]+\.[A-Za-z]+$/))
-      //   {
-      //               setError("Invalid Email")
-      //               return;
-      //   }
-      //   if(password.trim().length < 8)
-      //   {
-      //               setError("Password must have atleast 8 characters")
-      //               return;
-      //   }
+
         const requestOptions = 
         {
             method:'PUT',

@@ -6,7 +6,7 @@ import type { ProfileType } from './ProfileType'
 const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:String}) => {
   const [workspaceState,setWorkspaceState] = useState(null)
   const [error,setError] = useState("")
-  const {token,logout} = useAuth()
+  const {token} = useAuth()
   const navigate = useNavigate()
 
   
