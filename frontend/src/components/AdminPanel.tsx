@@ -73,7 +73,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
         if(data.ok)
         {
             const ws = await data.json()
-            setWorkspaces([...workspaces,ws])
+            setWorkspaces(prev=>[...prev,ws])
             setCompanyName("")
             setCompanyEmail("")
             setCountry("")
@@ -391,12 +391,12 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
         <h1>Manage Users</h1>
       <div className='users-container'>
           {users.length != 0?
-          users.map((user)=> <User profile={profile} setUsers={setUsers}  user={user}/>):<h2 className='notfound'>No workspace found.</h2> 
+          users.map((user)=> <User profile={profile} setUsers={setUsers}   user={user}/>):<h2 className='notfound'>No workspace found.</h2> 
         }
 
       </div>
      </div>
-     {notify["defaultError"].error && <h3>{notify["defaultError"].error}</h3>}
+     {notify["defaultError"].error && <h3 className='error'>{notify["defaultError"].error}</h3>}
     </section>
     <Footer profile={profile}/>
     </>
