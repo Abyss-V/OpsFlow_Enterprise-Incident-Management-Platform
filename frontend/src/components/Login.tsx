@@ -64,6 +64,14 @@ const Login = () => {
                 
             }
             }
+                else
+            {
+         
+                     const message = await readApiError(data)
+                    setError(message)
+                
+            }
+            
             
        
         }catch(err:any)
@@ -85,17 +93,18 @@ const Login = () => {
           },[error])
         
   return (
-    <section className='login-container'>
-        <h1 className='login-title'>Login</h1>
-        <form className='login-form' onSubmit={(e)=>handlesubmit(e)}>
-            <h2>Email:</h2>
-            <input value={email} onChange={(e)=>setEmail(e.target.value)}  type='email' required/>
-            <h2>Password:</h2>
-            <input value={password} onChange={(e)=>setPassword(e.target.value)}  type='password' required/>
-            <button type='submit'>Login</button>
-            <a className="signup-btn"onClick={()=>navigate("/signup")}>Signup</a>
+    <section  className='flex flex-col text-center justify-center items-center gap-10 min-h-screen items-center'>
+        <h1 className='text-3xl font-bold text-blue-500'>Login</h1>
+        <form className='flex flex-col text-white w-full max-w-md  rounded-xl px-10 py-10 text-center justify-center items-center gap-10 bg-slate-900' onSubmit={(e)=>handlesubmit(e)}>
+            <h2 className='text-xl'>Email:</h2>
+            <input className='bg-white rounded-sm  w-full py-1.5 outline-none text-black border border-slate-300 focus:ring-2 focus:ring-blue-500'  value={email} onChange={(e)=>setEmail(e.target.value)}  type='email' required/>
+            <h2 className='text-xl'>Password:</h2>
+            <input className='bg-white rounded-sm  w-full py-1.5 outline-none text-black border border-slate-300 focus:ring-2 focus:ring-blue-500' value={password} onChange={(e)=>setPassword(e.target.value)}  type='password' required/>
+            <button className='block px-7 py-3 rounded-lg cursor-pointer bg-white  text-blue-500 hover:bg-blue-500 hover:text-white' type='submit'>Login</button>
+            <a  className='block px-4 py-3 rounded-lg cursor-pointer hover:bg-slate-700' onClick={()=>navigate("/signup")}>Signup</a>
         </form>
-        {error!=""&&<h3 className='error'>{error}</h3>}
+        {error!=""&&<h3 className='text-center text-red-500'>{error}</h3>}
+    
 
     </section>
   )

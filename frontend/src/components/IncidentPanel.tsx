@@ -265,71 +265,71 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
     <>
         <Navbar profile={profile}/>
 
-        <section className="create-incident-section">
-          <h1>Incident Panel </h1>
-            <div className="incident-panel">
-                <h2>Create Incidents</h2>
-                <div className="create-incident-form">
-                    <form onSubmit={(e)=>handleCreateIncident(e)}>
-                        <h3>Title:</h3>
-                        <input value={title} onChange={(e)=>setTitle(e.target.value)}/>
-                        <h3>Description:</h3>
-                        <textarea value={description} onChange={(e)=>setDescription(e.target.value)}/>
-                        <h3>Severity:</h3>
-                        <select value={severity} onChange={(e)=>setSeverity(e.target.value)}>
+        <section className="ml-64 min-h-screen bg-slate-50 p-8 space-y-6">
+          <h1 className="text-2xl font-bold text-slate-900">Incident Panel </h1>
+            <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                <h2 className="text-xl font-semibold text-slate-800 mb-5">Create Incidents</h2>
+                <div>
+                    <form  className='max-w-2xl space-y-4' onSubmit={(e)=>handleCreateIncident(e)}>
+                        <h3 className='text-sm font-medium text-slate-700'>Title:</h3>
+                        <input className='w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500' value={title} onChange={(e)=>setTitle(e.target.value)}/>
+                        <h3 className='text-sm font-medium text-slate-700'>Description:</h3>
+                        <textarea className="w-full min-h-28 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"  value={description} onChange={(e)=>setDescription(e.target.value)}/>
+                        <h3 className='text-sm font-medium text-slate-700'>Severity:</h3>
+                        <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={severity} onChange={(e)=>setSeverity(e.target.value)}>
                         <option>select the severity...</option>
                           <option value="LOW">LOW</option>
                           <option value="MEDIUM">MEDIUM</option>
                           <option value="HIGH">HIGH</option>
                           <option value="CRITICAL">CRITICAL</option>
                         </select>
-                        <h3>Service:</h3>
-                        <select value={service} onChange={(e)=>setService(e.target.value)}>
+                        <h3 className='text-sm font-medium text-slate-700'>Service:</h3>
+                        <select className="	w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={service} onChange={(e)=>setService(e.target.value)}>
                           <option value="">select the service...</option>
                           {services && services.map((service)=><option value={service.name}>{service.name}</option>)}
                         </select>
-                        {notify['createIncident'].error!=""&&<h3 className='error'>{notify['createIncident'].error}</h3>}
-                        {notify['createIncident'].success&&<h3 className='success'>{notify['createIncident'].success}</h3>}
-                        <button>Create</button>
+                        {notify['createIncident'].error!=""&&<h3  className='text-red-500 text-center'>{notify['createIncident'].error}</h3>}
+                        {notify['createIncident'].success&&<h3  className='text-green-500 text-center'>{notify['createIncident'].success}</h3>}
+                        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer">Create</button>
                     </form>
                 </div>
             </div>
-            <div className="create-incident-incidents">
+            <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-6 space-y-4">
             {incidents && incidents.items.length!=0?
       incidents.items.map((incident)=>
       
       {
 
       return(
-        <div className="incident">
+        <div className="rounded-xl border border-slate-200 p-5 space-y-4">
       <Incident incident={incident}/>
-      {showEdit==""&&<button onClick={()=>setShowEdit(incident.id)}>Edit</button>}
+      {showEdit==""&&<button onClick={()=>setShowEdit(incident.id)} className="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer">Edit</button>}
       {
         showEdit == incident.id && (
-          <form onSubmit={(e)=>handleEditIncident(e,incident.id)}>
-            <h3>Title:</h3>
-                        <input value={editTitle} onChange={(e)=>setEditTitle(e.target.value)}/>
-                        <h3>Description:</h3>
-                        <textarea value={editDescription} onChange={(e)=>setEditDescription(e.target.value)} />
-                        <h3>Severity:</h3>
-                        <select value={editSeverity} onChange={(e)=>setEditSeverity(e.target.value)}>
+          <form className='max-w-2xl space-y-4' onSubmit={(e)=>handleEditIncident(e,incident.id)}>
+            <h3 className='text-sm font-medium text-slate-700'>Title:</h3>
+                        <input className='w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500' value={editTitle} onChange={(e)=>setEditTitle(e.target.value)}/>
+                        <h3 className='text-sm font-medium text-slate-700'>Description:</h3>
+                        <textarea className="w-full min-h-28 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" value={editDescription} onChange={(e)=>setEditDescription(e.target.value)} />
+                        <h3 className='text-sm font-medium text-slate-700'>Severity:</h3>
+                        <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={editSeverity} onChange={(e)=>setEditSeverity(e.target.value)}>
                         <option>select the severity...</option>
                           <option value="LOW">LOW</option>
                           <option value="MEDIUM">MEDIUM</option>
                           <option value="HIGH">HIGH</option>
                           <option value="CRITICAL">CRITICAL</option>
                         </select>
-            <button>Edit</button>
+            <button className="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-sm hover:bg-slate-200 cursor-pointer">Edit</button>
           </form>
         )
       }
-      {!["SOLVED","CLOSED"].includes(incident.status) &&(<button onClick={(e)=>{handleCloseIncident(e,incident.id)}}>Close</button>)}</div>)}):<h2 className='notfound'>No incident found.</h2> }
+      {!["SOLVED","CLOSED"].includes(incident.status) &&(<button onClick={(e)=>{handleCloseIncident(e,incident.id)}} className="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer">Close</button>)}</div>)}):<h2 className="text-center text-sm text-slate-500 py-6">No incident found.</h2> }
 
             </div>
-            {incidents.nextCursor !== null && (<button disabled={loading} onClick={()=>getIncidents(incidents.nextCursor)}>{loading?"Loading...":"Load More"}</button>)}
-        {notify["defaultError"].error && <h3 className="error">{notify["defaultError"].error }</h3>}
+            {incidents.nextCursor !== null && (<button disabled={loading} onClick={()=>getIncidents(incidents.nextCursor)} className="mt-4 bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-100 cursor-pointer disabled:opacity-50">{loading?"Loading...":"Load More"}</button>)}
+        {notify["defaultError"].error && <h3  className="text-red-500 text-center">{notify["defaultError"].error }</h3>}
         </section>
-        <Footer profile={profile}/>
+        
     
     </>
   )

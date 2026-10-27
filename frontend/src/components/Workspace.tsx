@@ -33,7 +33,7 @@ const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:String}) 
                 else
                   {
                      const message = await readApiError(res)
-setError(error)                  }
+setError(message)                  }
                   }catch(err)
                   {
                     setError("something wrong with the server")
@@ -43,21 +43,21 @@ setError(error)                  }
       },[])
     if(workspace == null)
       {
-        return <h2 className="notfound">No workspace found.</h2>
+        return <h2 className="text-center text-sm text-slate-500 py-4">No workspace found.</h2>
       }
   return (
-    <div className='workspace-container'>
+    <div  className="space-y-3 min-w-0 text-sm text-slate-700 break-words [&_span]:font-semibold [&_span]:text-slate-500" >
       <h2><span>Workspace Id: </span>{workspaceState?.id}</h2>
       <h2><span>Workspace Name: </span>{workspaceState?.name}</h2>
-      <h2><span>Workspace Email: </span>{workspaceState?.companyName}</h2>
-      <h2><span>Workspace Email: </span>{workspaceState?.companyEmail}</h2>
-      <h2><span>Workspace Country: </span>{workspaceState?.country}</h2>
-      {(profile && profile.role != "PLATFORMADMIN") &&(<div>
-        <button className='open-btn' hidden={!profile.verified?true:false} onClick={()=>navigate(`/${workspaceState.id}`)} >Open</button>
+      <h2><span>Company Name: </span>{workspaceState?.companyName}</h2>
+      <h2><span>Company Email: </span>{workspaceState?.companyEmail}</h2>
+      <h2><span>Company Country: </span>{workspaceState?.country}</h2>
+      {(profile && profile.role != "PLATFORMADMIN") &&(<div className="space-y-4">
+        <button className='	bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer' hidden={!profile.verified?true:false} onClick={()=>navigate(`/${workspaceState.id}`)} >Open</button>
 
-        <h3 className='status'><span>Status:</span> {profile.workspace && profile.verified == false ?"Unverified":profile.workspace == null?"Unjoined":"Verified"}</h3>
+        <h3><span>Status:</span> {profile.workspace && profile.verified == false ?"Unverified":profile.workspace == null?"Unjoined":"Verified"}</h3>
       </div>)}
-      {error && <h3 className="error">{error}</h3>}
+      {error && <h3 className="text-center text-red-500">{error}</h3>}
       </div>
   )
 }

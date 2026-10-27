@@ -93,9 +93,9 @@ const Profile = ({profile}:{profile:ProfileType}) => {
   return (
     <>
     <Navbar profile={profile}/>
-    <section className='profile-container'>
-        <h1>Profile</h1>
-        <div className='profile-infos'>
+    <section className='ml-64 min-h-screen bg-slate-50 space-y-6 p-8'>
+        <h1 className='text-2xl font-bold text-slate-800'>Profile</h1>
+        <div className='rounded-lg bg-white min-w-0 text-sm space-y-4 p-4 shadow-sm border border-slate-200 text-slate-700 [&_span]:font-semibold [&_span]:text-slate-500'>
                 <h2><span>Name:</span> {profileState.name}</h2>
                 <h2><span>Email:</span> {profileState.email}</h2>
                 <h2><span>Role:</span> {profileState.role}</h2>
@@ -104,24 +104,24 @@ const Profile = ({profile}:{profile:ProfileType}) => {
                 <h2><span>Verified:</span> {profileState.workspace==null?"unjoined":profileState.verified?"Verified":"Unverified"}</h2>
                 <h2><span>CreatedAt:</span> {profileState.createdAt}</h2>
         </div>
-        <div className='edit-profile'>
-          <h1>Edit Profile</h1>
-          <div>
-            <form className='edit-profile-form' onSubmit={(e)=>{handleeditprofile(e)}}>
-              <h3>Name:</h3>
-              <input value={name} onChange={(e)=>setName(e.target.value)} type='text'/>
-              <h3>Email:</h3>
-              <input value={email} onChange={(e)=>setEmail(e.target.value)}  type='email'/>
-              <h3>Password:</h3>
-              <input value={password} onChange={(e)=>setPassword(e.target.value)}  type='password'/>
-              {error!=""&&<h3 className='error'>{error}</h3>}
-              {success!=""&&<h3 className='success'>{success}</h3>}
-              <button>Edit</button>
+        <div className='space-y-4'>
+          <h1 className='text-2xl font-bold text-slate-800'>Edit Profile</h1>
+          <div className='mt-4' >
+            <form className='rounded-lg text-sm  border border-slate-200 shadow-sm p-4 bg-white max-w-2xl space-y-3 text-slate-700' onSubmit={(e)=>{handleeditprofile(e)}}>
+              <h3 className="text-sm font-medium text-slate-700">Name:</h3>
+              <input className='w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-700 focus:ring-1 focus:ring-blue-700 outline-none' value={name} onChange={(e)=>setName(e.target.value)} type='text'/>
+              <h3 className="text-sm font-medium text-slate-700">Email:</h3>
+              <input className='w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-700 focus:ring-1 focus:ring-blue-700 outline-none' value={email} onChange={(e)=>setEmail(e.target.value)}  type='email'/>
+              <h3 className="text-sm font-medium text-slate-700">Password:</h3>
+              <input  className='w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-700 focus:ring-1 focus:ring-blue-700 outline-none' value={password} onChange={(e)=>setPassword(e.target.value)}  type='password'/>
+              {error!=""&&<h3 className='text-center text-red-500'>{error}</h3>}
+              {success!=""&&<h3 className='text-center text-green-500'>{success}</h3>}
+              <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 cursor-pointer">Edit</button>
             </form>
           </div>
         </div>
     </section>
-    <Footer profile={profile}/>
+    
     </>
   )
 }

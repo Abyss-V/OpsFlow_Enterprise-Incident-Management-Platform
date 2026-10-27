@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+
 import Incidents from "./Incidents";
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
@@ -66,18 +67,22 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
   return (
     <>
     <Navbar profile={profile}/>
-    <div className="incidents-panel">
-      <h1><span>Workspace Id:</span> {profile.workspace}</h1>
-
-        <button onClick={()=>navigate("/incidentpanel")}>Create/Edit Incidents</button>
-        <button onClick={()=>navigate(`/${id}/teams`)}>Teams</button>
-      <div className="incidents-container">
-      <h2>Incidents</h2>
+    <div className="ml-64 min-h-screen bg-slate-50 p-8">
+      <h1 className="text-2xl font-bold text-slate-900">Workspace Dashboard</h1>
+      <p className="text-sm text-slate-500 mt-2">
+  Workspace ID: {profile.workspace}
+</p>
+<div className="flex gap-3 mt-6 mb-8">
+        <button className="bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 cursor-pointer"  onClick={()=>navigate("/incidentpanel")}>Create/Edit Incidents</button>
+        <button  className="bg-white border border-slate-200 text-slate-700 px-5 py-2.5 rounded-lg hover:bg-slate-100 cursor-pointer" onClick={()=>navigate(`/${id}/teams`)}>Teams</button>
+      </div>
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <h2 className="text-xl font-semibold text-slate-800 mb-5">Incidents</h2>
       <Incidents profile={profile} setIncidents={setIncidents} incidents={incidents}/>
       {incidents.nextCursor !== null && (<button disabled={loading} onClick={()=>getIncidents(incidents.nextCursor)}>{loading?"Loading...":"Load More"}</button>)}      </div>
     {error && <h3 className="error">{error}</h3>}
     </div>
-    <Footer profile={profile}/>
+    
     </>
   )
 }

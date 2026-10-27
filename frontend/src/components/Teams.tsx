@@ -91,11 +91,11 @@ const Teams = ({profile}:{profile:ProfileType}) => {
     <div className='workspace-teams-container'>
         {workspace&& <h1><span>{workspace.name}</span> Teams</h1>}
         <div className='teams'>
-        {teams && teams.length != 0 ? teams.map((team)=><Team team={team} error=""/>):<h3 className='notfound'>teams not found.</h3>}
+        {teams && teams.length != 0 ? teams.map((team)=><Team team={team} error=""/>):<h3 className="text-center text-sm text-slate-500 py-6">teams not found.</h3>}
         </div>
         {error && <h3 className="error">{error}</h3>}
     </div>
-    <Footer profile={profile}/>
+    
     </>
   )
 }

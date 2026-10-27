@@ -492,140 +492,143 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
   return (
     <>
     <Navbar profile={profile}/>
-    <section className='workspace-admin-panel'>
-            <h1 className='workspace-admin-title'>Workspace Admin Panel</h1>
-            <div className='manage-members-container'>
-              <h2 className='manage-members-title'>Manage Workspace Users</h2>
-              <div className='users'>
-                {users.length != 0 ? users.map((user)=><User  profile={profile} user={user} setUsers={setUsers}/> ):<h2 className='notfound'>no user found.</h2>}
+    <section className='ml-64 min-h-screen bg-slate-50 p-8 space-y-6'>
+            <h1 className='text-2xl font-bold text-slate-900'>Workspace Admin Panel</h1>
+            <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
+              <h2 className="text-xl font-semibold text-slate-800 mb-5">Manage Workspace Users</h2>
+              <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
+                {users.length != 0 ? users.map((user)=><User  profile={profile} user={user} setUsers={setUsers}/> ):<h2 className="text-center text-sm text-slate-500 py-6">no user found.</h2>}
               </div>
             </div>
-            <div className='manage-teams-container'>
-              <h2 className='manage-teams-title'>Manage Workspace Teams</h2>
-              <div className='teams-container'>
+            <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
+              <h2 className='text-xl font-semibold text-slate-800 mb-5'>Manage Workspace Teams</h2>
+              <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
              
                 {teams.length != 0?
                   teams.map((team)=> (
-                    <div className='team'>
+                    <div className='rounded-lg border border-slate-200 p-4 space-y-3'>
                   <Team team={team} error={notify['removeTeam'].error}/>
-                  {!showEditTeamForm&& <button onClick={()=>setShowEditTeamForm(team.id)}>Edit</button>}
+                  {!showEditTeamForm&& <button onClick={()=>setShowEditTeamForm(team.id)} className='bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer'>Edit</button>}
 
-                  <button onClick={(e)=>handleRemoveTeam(e,team.id)}>Remove</button>
+                  <button onClick={(e)=>handleRemoveTeam(e,team.id)} className='bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer'>Remove</button>
 
                   {showEditTeamForm == team.id &&(
 
-                    <form onSubmit={(e)=>handleEditTeam(e,team.id)}>
+                    <form  className="mt-4 space-y-3" onSubmit={(e)=>handleEditTeam(e,team.id)}>
                       <h3>Team Name:</h3>
-                      <input value={editTeamName} onChange={(e)=>setEditTeamName(e.target.value)}/>
-                      <button>Edit</button>
-                      <button onClick={()=>setShowEditTeamForm("")} type='button' className='red-btn'>Cancel</button>
-                      {notify['editTeam'].error!=""&&<h3 className='error'>{notify['editTeam'].error}</h3>}
-                      {notify['editTeam'].success&&<h3 className='success'>{notify['editTeam'].success}</h3>}
+                      <input  className='w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none' value={editTeamName} onChange={(e)=>setEditTeamName(e.target.value)}/>
+                      <button className='bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer'>Edit</button>
+                      <button onClick={()=>setShowEditTeamForm("")} type='button' className='	bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer'>Cancel</button>
+                      {notify['editTeam'].error!=""&&<h3 className='text-red-500 text-center'>{notify['editTeam'].error}</h3>}
+                      {notify['editTeam'].success&&<h3 className='text-green-500 text-center'>{notify['editTeam'].success}</h3>}
                     </form>
                   )}
                   </div>
-                  )) : <h3 className='notfound'>not team found.</h3>}
+                  )) : <h3 className="text-center text-sm text-slate-500 py-6">not team found.</h3>}
                   
               </div>
-              <div className='team-create-container'>
-                {!showTeamForm&&<button onClick={()=>setShowTeamForm(!showTeamForm)}>Create</button>}
+              <div className='mt-5'>
+                {!showTeamForm&&<button onClick={()=>setShowTeamForm(!showTeamForm)} className='	bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer'>Create</button>}
                 
                 {showTeamForm&&
                 (
-                  <form onSubmit={(e)=>handleCreateTeam(e)}>
+                  <form className="mt-4 space-y-3" onSubmit={(e)=>handleCreateTeam(e)}>
                   <h3>Team name:</h3>
-                  <input value={teamName} onChange={(e)=>setTeamName(e.target.value)}/>
-                  <button>Create</button>
-                  {notify['createTeam'].error!=""&&<h3 className='error'>{notify['createTeam'].error}</h3>}
+                  <input   className='w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none' value={teamName} onChange={(e)=>setTeamName(e.target.value)}/>
+                  <button className='	bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer'>Create</button>
+                  {notify['createTeam'].error!=""&&<h3 className='text-red-500 text-center'>{notify['createTeam'].error}</h3>}
                 </form>
                 )}
-                                  {notify['createTeam'].success&&<h3 className='success'>{notify['createTeam'].success}</h3>}
+                                  {notify['createTeam'].success&&<h3 className='text-green-500 text-center'>{notify['createTeam'].success}</h3>}
 
               </div>
               <div>
              
               </div>
             </div>
-            <div className='manage-services-container'>
-              <h2 className='manage-services-title'>Manage Workspace Services</h2>
-              <div className='services-container'>
+            <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
+              <h2 className='text-xl font-semibold text-slate-800 mb-5'>Manage Workspace Services</h2>
+              <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
                 {services.length != 0?
                   services.map((service)=>
                   
                   
                   (
-                    <div className='service'>
+                    <div className='rounded-lg border border-slate-200 p-4 space-y-3'>
                   <Service service={service} error={notify['removeService'].error} />
-                    {!showEditServiceForm &&<button onClick={()=>setShowEditServiceForm(service.id)}>Edit</button>}
-                    <button onClick={(e)=>handleRemoveService(e,service.id)}>Remove</button>
+                    {!showEditServiceForm &&<button onClick={()=>setShowEditServiceForm(service.id)} className='bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer'>Edit</button>}
+                    <button onClick={(e)=>handleRemoveService(e,service.id)} className='bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer'>Remove</button>
 
                     {showEditServiceForm == service.id && 
                       (
                     
-                              <form onSubmit={(e)=>handleEditService(e,service.id)}>
+                              <form  className="mt-4 space-y-3" onSubmit={(e)=>handleEditService(e,service.id)}>
                             <h3>Service Name:</h3>
-                            <input value={editServiceName} onChange={(e)=>setEditServiceName(e.target.value)}/>
+                            <input  className='w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none' value={editServiceName} onChange={(e)=>setEditServiceName(e.target.value)}/>
                             <h3>Team:</h3>
-                            <select value={editTeam} onChange={(e) => setEditTeam(e.target.value)}>
+                            <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={editTeam} onChange={(e) => setEditTeam(e.target.value)}>
                   
                   <option value="">Select a team...</option>
                   {teams && teams.map((t)=><option value={t.name}>{t.name}</option>)}
                   </select>
-                  <button>Edit</button>
-                  <button onClick={()=>setShowEditServiceForm("")} className='red-btn' type='button'>Cancel</button>
-                  {notify['editService'].error!=""&&<h3 className='error'>{notify['editService'].error}</h3>}
-                  {notify['editService'].success&&<h3 className='success'>{notify['editService'].success}</h3>}
+                  <button className='bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer'>Edit</button>
+                  <button onClick={()=>setShowEditServiceForm("")} className='bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer' type='button'>Cancel</button>
+                  {notify['editService'].error!=""&&<h3 className='text-red-500 text-center'>{notify['editService'].error}</h3>}
+                  {notify['editService'].success&&<h3 className='text-green-500 text-center'>{notify['editService'].success}</h3>}
                         </form>
                         
 
                       )}
                       </div>
-                  )) : <h3 className='notfound'>not service found.</h3>}
+                  )) : <h3 className="text-center text-sm text-slate-500 py-6">not service found.</h3>}
               </div>
-              <div className='services-create-container'>
-                {!showServiceForm&&<button onClick={()=>setShowServiceForm(!showServiceForm)}>Create</button>}
+              <div className='mt-5'>
+                {!showServiceForm&&<button className='bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer' onClick={()=>setShowServiceForm(!showServiceForm)}>Create</button>}
                 
                 {showServiceForm&&
                 (
-                  <form onSubmit={(e)=>handleCreateService(e)}>
+                  <form  className="mt-4 space-y-3"  onSubmit={(e)=>handleCreateService(e)}>
                       <h3>Service Name:</h3>
-                      <input value={serviceName} onChange={(e)=>setServiceName(e.target.value)}/>
+                      <input  className='w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none' value={serviceName} onChange={(e)=>setServiceName(e.target.value)}/>
                       <h3>Team:</h3>
-                      <select value={team} onChange={(e) => setTeam(e.target.value)}>
+                      <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={team} onChange={(e) => setTeam(e.target.value)}>
             
             <option value="">Select a team...</option>
             {teams && teams.map((t)=><option value={t.name}>{t.name}</option>)}
             </select>
-            <button>Create</button>
-            {notify['createService'].error!=""&&<h3 className='error'>{notify['createService'].error}</h3>}
+            <button className='	bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer'>Create</button>
+            {notify['createService'].error!=""&&<h3 className='text-red-500 text-center'>{notify['createService'].error}</h3>}
                   </form>
                 )}
-                 {notify['createService'].success&&<h3 className='success'>{notify['createService'].success}</h3>}
+                 {notify['createService'].success&&<h3 className='text-green-500 text-center'>{notify['createService'].success}</h3>}
               </div>
             </div>
-            <div className='incidents-container workspace-incidents'>
-              <h2 className='workspace-admin-incidents-title'>Manage Workspace Incidents</h2>
-              <div className='incidents'>
-                  {incidents && incidents.items.length != 0 ? incidents.items.map((incident)=><Incident incident={incident} />):<h3 className='notfound'>no incident found.</h3>}
+            <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
+              <h2 className='text-xl font-semibold text-slate-800 mb-5'>Manage Workspace Incidents</h2>
+              <div className='flex flex-col gap-4'>
+                  {incidents && incidents.items.length != 0 ? incidents.items.map((incident)=>
+                  {
+                    return(<div className='rounded-xl border border-slate-200 p-5 shadow-sm'> 
+                  <Incident incident={incident} /></div>)}):<h3 className="text-center text-sm text-slate-500 py-6">no incident found.</h3>}
 
                
               </div>
               {incidents && incidents.nextCursor != null && (<button disabled={loading} onClick={()=>getIncidents(incidents.nextCursor)}>{loading?"Loading...":"Load More"}</button>)} 
 
             </div>
-            <div className='adding-user-workspace'>
-              <h2>Add Users To Workspace</h2>
-              <form onSubmit={(e)=>{handlejoin(e)}}>
+            <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
+              <h2 className='text-xl font-semibold text-slate-800 mb-5'>Add Users To Workspace</h2>
+              <form className="mt-4 space-y-3"  onSubmit={(e)=>{handlejoin(e)}}>
                 <h3>Email:</h3>
-                <input type='email' value={email} onChange={(e)=>setEmail(e.target.value)}/>
-                <button>Add</button>
-                {notify['handleJoin'].error!=""&&<h3 className='error'>{notify['handleJoin'].error}</h3>}
-                  {notify['handleJoin'].success&&<h3 className='success'>{notify['handleJoin'].success}</h3>}
+                <input className='w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none' type='email' value={email} onChange={(e)=>setEmail(e.target.value)}/>
+                <button className='	bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer'>Add</button>
+                {notify['handleJoin'].error!=""&&<h3 className='text-red-500 text-center'>{notify['handleJoin'].error}</h3>}
+                  {notify['handleJoin'].success&&<h3 className='text-green-500 text-center'>{notify['handleJoin'].success}</h3>}
               </form>
             </div>
-            {notify["defaultError"].error && <h3 className="error">{notify["defaultError"].error}</h3>}
+            {notify["defaultError"].error && <h3 className="text-red-500 text-center">{notify["defaultError"].error}</h3>}
     </section>
-    <Footer profile={profile}/>
+    
     </>
   )
 }

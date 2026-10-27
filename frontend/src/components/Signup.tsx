@@ -80,21 +80,21 @@ const Signup = () => {
         
         },[success])
   return (
-    <section className='signup-container'>
-    <h1 className='signup-title'>Signup</h1>
-    <form className='signup-form' onSubmit={(e)=>{handlesubmit(e)}}>
-        <h2>Name:</h2>
-        <input value={name} onChange={(e)=>setName(e.target.value)} type='text' required/>
-        <h2>Email:</h2>
-        <input value={email} onChange={(e)=>setEmail(e.target.value)} type='email' required/>
-        <h2>Password:</h2>
-        <input value={password} onChange={(e)=>setPassword(e.target.value)} type='password' required/>
-        <button type='submit'>signup</button>
-        <a className="login-btn" onClick={()=>navigate("/")}>Login</a>
+    <section className='flex flex-col text-center justify-center items-center gap-10 min-h-screen '>
+    <h1 className='text-3xl font-bold text-blue-500'>Signup</h1>
+    <form className='flex flex-col text-white   w-full max-w-md rounded-xl px-10 py-10 text-center justify-center items-center gap-4 bg-slate-900' onSubmit={(e)=>{handlesubmit(e)}}>
+        <h2  className='text-xl'>Name:</h2>
+        <input className='bg-white rounded-sm  w-full py-1.5 outline-none text-black  border border-slate-300 focus:ring-2 focus:ring-blue-500' value={name} onChange={(e)=>setName(e.target.value)} type='text' required/>
+        <h2  className='text-xl'>Email:</h2>
+        <input className='bg-white rounded-sm  w-full py-1.5 outline-none text-black border border-slate-300 focus:ring-2 focus:ring-blue-500' value={email} onChange={(e)=>setEmail(e.target.value)} type='email' required/>
+        <h2  className='text-xl'>Password:</h2>
+        <input className='bg-white rounded-sm  w-full py-1.5 outline-none text-black border border-slate-300 focus:ring-2 focus:ring-blue-500' value={password} onChange={(e)=>setPassword(e.target.value)} type='password' required/>
+        <button className='block px-7 py-3 rounded-lg cursor-pointer bg-white  text-blue-500 hover:bg-blue-500 hover:text-white' type='submit'>Signup</button>
+        <a className='block px-4 py-3 rounded-lg cursor-pointer hover:bg-slate-700' onClick={()=>navigate("/")}>Login</a>
 
     </form>
-    {error!=""&&<h3 className='error'>{error}</h3>}
-    {success&&<h3 className='success' style={{width:"200px",margin:"0 auto"}}>{success}</h3>}
+    {error!=""&&<h3 className='text-center text-red-500'>{error}</h3>}
+    {success&&<h3 className='text-center text-green-500' >{success}</h3>}
     </section>
   )
 }

@@ -319,64 +319,61 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
   return (
     <>
     <Navbar profile={profile}/>
-    <section className='admin-panel-container'>
-      <h1 className='admin-panel-title'>Admin Panel</h1>
-      <div className='create-workspace-container'>
-        <h1>Create Workspace</h1>
-        <form className='create-workspace-form' onSubmit={(e)=>handlecreatesubmit(e)}>
+    <section className='ml-64 p-8 min-h-screen bg-slate-50 space-y-6'>
+      <h1 className='text-2xl font-bold text-slate-900'>Admin Panel</h1>
+      <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
+        <h1 className='text-xl font-semibold text-slate-800 mb-5'>Create Workspace</h1>
+        <form className='max-w-2xl space-y-4' onSubmit={(e)=>handlecreatesubmit(e)}>
           <div >
-          <h3>Name:</h3>
-          <input onChange={(e)=>setName(e.target.value)} value={name} required type='text'/>
+          <h3 className="text-sm font-medium text-slate-700">Name:</h3>
+          <input className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onChange={(e)=>setName(e.target.value)} value={name} required type='text'/>
           </div>
           <div>
-          <h3>Company Name:</h3>
-          <input onChange={(e)=>setCompanyName(e.target.value)} value={companyName}  required  type='text'/>
+          <h3 className="text-sm font-medium text-slate-700">Company Name:</h3>
+          <input className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onChange={(e)=>setCompanyName(e.target.value)} value={companyName}  required  type='text'/>
           </div>
           <div>
-          <h3>Company Email:</h3>
-          <input onChange={(e)=>setCompanyEmail(e.target.value)} value={companyEmail} required  type='email'/>
+          <h3 className="text-sm font-medium text-slate-700">Company Email:</h3>
+          <input className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onChange={(e)=>setCompanyEmail(e.target.value)} value={companyEmail} required  type='email'/>
           </div>
           <div>
-          <h3>Country:</h3>
-          <input onChange={(e)=>setCountry(e.target.value)} value={country} required type='text'/>
+          <h3 className="text-sm font-medium text-slate-700">Country:</h3>
+          <input className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onChange={(e)=>setCountry(e.target.value)} value={country} required type='text'/>
           </div>
-          <button type='submit'>Create</button>
+          <button type='submit'className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer">Create</button>
           
         </form>
-        {notify["createWorkspace"].error&&<h3 className='error'>{notify["createWorkspace"].error}</h3>}
-        {notify["createWorkspace"].success&&<h3 className='success'>{notify["createWorkspace"].success}</h3>}
+        {notify["createWorkspace"].error&&<h3  className='text-red-500 text-center'>{notify["createWorkspace"].error}</h3>}
+        {notify["createWorkspace"].success&&<h3  className='text-green-500 text-center'>{notify["createWorkspace"].success}</h3>}
       </div>
-      <div className='edit-workspace-container'>
-        <h1 className='edit-workspace-title'>Manage Workpace</h1>
-        <div className='manage-workspace'>
+      <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
+        <h1 className='text-xl font-semibold text-slate-800 mb-5'>Manage Workspaces</h1>
+        <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
         {workspaces.length!=0?workspaces.map((workspace)=>{
           return (
-            <div className='workspaces-container'>
+            <div key={workspace.id} className='rounded-lg border border-slate-200 p-4 space-y-4 min-w-0'>
             
-          <Workspace key={workspace.id} profile={profile} workspace={workspace.id}/>
-          {showEdit != workspace.id&&<button onClick={()=>setShowEdit(workspace.id)}>Edit</button>}
-          <button className='red-btn' onClick={()=>removeworkspace(workspace.id)}>Remove</button>
-               {notify["defaultError"].error && <h3>{notify["defaultError"].error}</h3>}
+          <Workspace  profile={profile} workspace={workspace.id}/>
+          {showEdit != workspace.id&&<button onClick={()=>setShowEdit(workspace.id)} className="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer">Edit</button>}
+          <button className='bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer' onClick={()=>removeworkspace(workspace.id)} >Remove</button>
 
 
           {showEdit == workspace.id && 
           (
-            <form className='edit-workspace-form' onSubmit={(e)=>handleeditsubmit(e,workspace.id)}>
-            <h3>Name:</h3>
-            <input onChange={(e)=>setEditName(e.target.value)} value={editName} type='text'/>
-            <h3>Company Name:</h3>
-            <input onChange={(e)=>setEditCompanyName(e.target.value)} value={editCompanyName} type='text'/>
-            <h3>Company Email:</h3>
-            <input onChange={(e)=>setEditCompanyEmail(e.target.value)} value={editCompanyEmail} type='email'/>
-            <h3>Country:</h3>
-            <input onChange={(e)=>setEditCountry(e.target.value)} value={editCountry} type='text'/>
-            <button type='submit'>Edit</button>
+            <form className='mt-4 space-y-3' onSubmit={(e)=>handleeditsubmit(e,workspace.id)}>
+            <h3 className="text-sm font-medium text-slate-700">Name:</h3>
+            <input className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onChange={(e)=>setEditName(e.target.value)} value={editName} type='text'/>
+            <h3 className="text-sm font-medium text-slate-700">Company Name:</h3>
+            <input className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onChange={(e)=>setEditCompanyName(e.target.value)} value={editCompanyName} type='text'/>
+            <h3 className="text-sm font-medium text-slate-700">Company Email:</h3>
+            <input className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onChange={(e)=>setEditCompanyEmail(e.target.value)} value={editCompanyEmail} type='email'/>
+            <h3 className="text-sm font-medium text-slate-700">Country:</h3>
+            <input className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onChange={(e)=>setEditCountry(e.target.value)} value={editCountry} type='text'/>
+            <button type='submit'className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer">Edit</button>
             
-            <button onClick={()=>setShowEdit("")} type='button' className='red-btn'>Cancel</button>
-            {notify["editWorkspace"].error!=""&&<h3 className='error' style={{color:"rgb(193, 60, 60)"
-            }}>{notify["editWorkspace"].error}</h3>}
-            {notify["editWorkspace"].success!=""&&<h3 className='success' style={{color:"rgb(82, 172, 82)"
-            }}>{notify["editWorkspace"].success}</h3>}
+            <button onClick={()=>setShowEdit("")} type='button' className="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer">Cancel</button>
+            {notify["editWorkspace"].error!=""&&<h3  className='text-red-500 text-center' >{notify["editWorkspace"].error}</h3>}
+            {notify["editWorkspace"].success!=""&&<h3  className='text-green-500 text-center' >{notify["editWorkspace"].success}</h3>}
 
           </form>
           )}
@@ -384,21 +381,21 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
           )
           }) 
     
-        : <h2 className='notfound'>No workspace found.</h2>}
+        : <h2 className="text-center text-sm text-slate-500 py-6">No workspace found.</h2>}
         </div>
       </div>
-      <div className='users-section'>
-        <h1>Manage Users</h1>
-      <div className='users-container'>
+      <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
+        <h1 className='text-xl font-semibold text-slate-800 mb-5'>Manage Users</h1>
+      <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
           {users.length != 0?
-          users.map((user)=> <User profile={profile} setUsers={setUsers}   user={user}/>):<h2 className='notfound'>No workspace found.</h2> 
+          users.map((user)=> <User profile={profile} setUsers={setUsers}   user={user}/>):<h2 className="text-center text-sm text-slate-500 py-6">No user found.</h2> 
         }
 
       </div>
      </div>
-     {notify["defaultError"].error && <h3 className='error'>{notify["defaultError"].error}</h3>}
+     {notify["defaultError"].error && <h3  className='text-red-500 text-center'>{notify["defaultError"].error}</h3>}
     </section>
-    <Footer profile={profile}/>
+    
     </>
   )
 }

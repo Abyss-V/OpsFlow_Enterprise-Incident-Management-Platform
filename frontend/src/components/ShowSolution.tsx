@@ -53,25 +53,28 @@ const ShowSolution = ({profile}:{profile:ProfileType}) => {
     <Navbar profile={profile}/>
     
         {incident&&(
-            <div className='solution-container'>
-                <h1>Solution</h1>
-        <div className='solution'>
+            <div className='ml-64 p-8 min-h-screen bg-slate-50 space-y-6'>
+                <h1 className='text-2xl font-bold text-slate-900'>Solution</h1>
+        <div className='border bg-white space-y-4 p-8 border-slate-200 shadow-sm rounded-lg  min-w-0  text-sm text-slate-700 break-words  [&_span]:font-semibold [&_span]:text-slate-500'>
         <h3><span>Incident Id:</span> {incident.id}</h3>
         <h3><span>Incident Title:</span> {incident.title}</h3>
-        <h3><span>Incident Description:</span><br></br><br></br><span className='description'>{incident.description}</span></h3>
+        <div className='space-y-2'>
+        <h3 className='text-sm font-semibold text-slate-500'>Incident Description:</h3><p className='text-sm text-slate-700 whitespace-pre-wrap break-words'>{incident.description}</p>
+        </div>
         <h3><span>Incident Status:</span> {incident.status}</h3>
         <h3><span>Incident Solver:</span> {incident.owner}</h3>
         <h3><span>Incident Reporter:</span> {incident.reporter}</h3>
         <h3><span>Incident Service:</span> {incident.service}</h3>
         <h3><span>Incident Team:</span> {incident.assignedTeam}</h3>
-        <h3><span>Incident Solution:</span><br></br><br></br><span className='resolution'>{incident.resolution}</span></h3>
-        <h3><span>Incident ResolvedAt:</span> {incident.resolvedAt}</h3>
+        <div className='space-y-2'>
+        <h3 className='text-sm font-semibold text-slate-500'>Incident Resolution:</h3><p className='text-sm text-slate-700 whitespace-pre-wrap break-words'>{incident.resolution}</p>
+        </div>        <h3><span>Incident ResolvedAt:</span> {incident.resolvedAt}</h3>
         <h3><span>Incident createdAt:</span> {incident.createdAt}</h3>
         </div>
         </div>
         )}
-        {error&&<h3 className="error">{error}</h3>}
-    <Footer profile={profile}/>
+        {error&&<h3 className="ml-64 px-8 text-sm text-red-600">{error}</h3>}
+    
     </>
   )
 }

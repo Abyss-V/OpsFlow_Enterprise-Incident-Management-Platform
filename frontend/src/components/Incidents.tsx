@@ -49,10 +49,10 @@ const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,pro
         }
     }
   return (
-    <div className='incidents'>
+    <div className='flex flex-col gap-4'>
       {incidents.items && incidents.items.length != 0?
       incidents.items.map((incident)=>
-      (<div className='incident-container'>
+      (<div className='rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-200 transition-colors'>
       <Incident incident={incident}/>
       {profile.role == "AGENT" && 
       
@@ -60,18 +60,18 @@ const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,pro
       
       <>
       
-      {profile.id!=incident.reporter && profile.team == incident.assignedTeam && !["SOLVED","CLOSED","OPEN"].includes(incident.status)&&<button onClick={()=>navigate(`/${profile.workspace}/${incident.id}/solve`)}>Solve</button>}
+      {profile.id!=incident.reporter && profile.team == incident.assignedTeam && !["SOLVED","CLOSED","OPEN"].includes(incident.status)&&<button className='bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 cursor-pointer' onClick={()=>navigate(`/${profile.workspace}/${incident.id}/solve`)}>Solve</button>}
       {profile.id!=incident.reporter && profile.team == incident.assignedTeam && !["SOLVED","CLOSED","IN_PROGRESS"].includes(incident.status)&&(
-        <>
-        <button onClick={()=>handleTakeOwnership(incident.id)}>Take Ownership</button>
+        <div className='flex flex-wrap gap-3 mt-4'>
+        <button className='bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-200 cursor-pointer' onClick={()=>handleTakeOwnership(incident.id)}>Take Ownership</button>
         {success == incident.id &&<h3 className='success'>AGENT took ownership successfully</h3>}
         {error == incident.id&&<h3 className='error'>something wrong with taking ownership</h3>}
-        </>)}
+        </div>)}
       
       </>)}
         </div>
-      )):<h2 className='notfound'>No incident found.</h2> }
-      {error && <h3 className="error">{error}</h3>}
+      )):<h2  className="text-center text-slate-500 py-10">No incident found.</h2> }
+      {error && <h3 className="text-center text-red-500 py-10">{error}</h3>}
     </div>
   )
 }

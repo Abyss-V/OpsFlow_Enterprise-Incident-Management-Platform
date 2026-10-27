@@ -83,41 +83,38 @@ useEffect(()=>{
   return (
     <>
     <Navbar profile={profile}/>
-    <section className='solving-section'>
-        <h1>Solve Incident</h1>
-    <div className='solving-container'>
+    <section className='ml-64 min-h-screen bg-slate-50 p-8 space-y-6'>
+        <h1 className='text-2xl font-bold text-slate-900'>Solve Incident</h1>
+    <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
         {incident&&(
             <>
-    <form onSubmit={(e)=>handleSolveIncident(e)}>
+    <form className='max-w-2xl space-y-4 text-sm text-slate-700 break-words [&_span]:font-semibold [&_span]:text-slate-500' onSubmit={(e)=>handleSolveIncident(e)}>
         <h3>
-            <span>incident Id:</span> {incident.id}
-        </h3>
-        <h3>
-            <span>incident Id:</span> {incident.title}
+            <span>incident Title:</span> {incident.title}
         </h3>
 
         <h3>
             <span>incident description:</span> {incident.description}
         </h3>
         <h3><span>Solution:</span></h3>
-        <textarea value={solution} onChange={(e)=>setSolution(e.target.value)}/>
+        <textarea className='w-full min-h-36 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500' value={solution} onChange={(e)=>setSolution(e.target.value)}/>
         
          
        
-        <button>Solve</button>
+        <button className="bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 cursor-pointer">Solve</button>
     </form>
        {incident.resolution &&(
-        <div>
-        <p>{incident.resolution}</p>
+        <div className='mt-6 rounded-lg border border-blue-100 bg-blue-50 p-5 space-y-3'>
+        <p className='text-sm text-slate-700 whitespace-pre-wrap break-words'>{incident.resolution}</p>
 
-        <h3>{incident.resolvedAt}</h3>
+        <h3 className='text-xs text-slate-500'>{incident.resolvedAt}</h3>
         </div>)}
         
         </>)}
     </div>
-    {error && <h3 className="error">{error}</h3>}
+    {error && <h3 className="text-red-500 text-center">{error}</h3>}
     </section>
-    <Footer profile={profile}/>
+    
     </>
   )
 }

@@ -271,7 +271,7 @@ handleUserRemove: { error: "", success: "" }})
         useEffect(()=>
             {
     
-                if(user.role == "WORKSPACEADMIN")
+                if(profile.role == "WORKSPACEADMIN")
                 {
                 const getTeams = async()=>
                     {
@@ -307,41 +307,7 @@ handleUserRemove: { error: "", success: "" }})
                                            setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
                     }
                     }
-                    const getServices = async()=>
-                      {
-                        const requestOptions = 
-                        {
-                            method:'GET',
-                            headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
-                        }
-                        try{
-                        const res = await fetch(`http://localhost:8080/api/workspaces/${profile.workspace}/services`,requestOptions)
-                      if(res.status==401)
-                        {
-                          logout()
-                          navigate("/")
-                          return;
-                        }
-                      if(res.ok)
-                        {
-                          const service = await res.json()
-                          setServices(service)
-                          
-              
-                        }
-                        else
-                            {
-                                   const message = await readApiError(res)
-                                           setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
-                            }
-                      }
-                      catch(err)
-                      
-                      {
-                                                                  setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
-
-                      }
-                      }
+           
                       getTeams()
                     }
                 const getRoles = async()=>
@@ -431,8 +397,8 @@ handleUserRemove: { error: "", success: "" }})
             },[notify])
         
   return (
-    <div className="user-container">
-    <div className="user-info-container">
+    <div className="rounded-lg border border-slate-200 p-4 space-y-4 min-w-0">
+    <div className="space-y-2 text-sm text-slate-700 break-words [&_span]:font-semibold [&_span]:text-slate-500">
     <h2><span>Name:</span> {user.name}</h2>
     <h2><span>Email:</span> {user.email}</h2>
     <h2><span>Role:</span> {user.role}</h2>
@@ -442,27 +408,27 @@ handleUserRemove: { error: "", success: "" }})
     <h2><span>CreatedAt:</span> {user.createdAt}</h2>
     {notify["defaultError"].error && <h3 className="error">{notify["defaultError"].error}</h3>}
   </div>
-  {(showEdit=="" && profile.role == "PLATFORMADMIN") &&<button onClick={()=>{setShowEdit(user.id)}}>Edit</button>}
+  {(showEdit=="" && profile.role == "PLATFORMADMIN") &&<button onClick={()=>{setShowEdit(user.id)}}className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer">Edit</button>}
   {
     showEdit ==  user.id && (profile.role == "PLATFORMADMIN" || profile.role =="WORKSPACEADMIN" )?
     (
-        <div className="edit-user-container">
+        <div className="mt-4 space-y-3 rounded-lg bg-slate-50 p-4">
           
             
             <h2>Role:</h2>
-            <select value={role} onChange={(e) => setRole(e.target.value)}>
+            <select className="w-full rounded-lg border  border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={role} onChange={(e) => setRole(e.target.value)}>
             
             <option value="">Select a role...</option>
             {profile.role =="PLATFORMADMIN" && roles && roles.map((roleName)=>(!["EMPLOYEE","AGENT","PLATFORMADMIN","VISITOR"].includes(roleName))&&<option value={roleName}>{roleName}</option>)}
             {profile.role =="WORKSPACEADMIN" && roles && roles.map((roleName)=>(!["WORKSPACEADMIN","PLATFORMADMIN","VISITOR"].includes(roleName))&&<option value={roleName}>{roleName}</option>)}
             
 </select>
-{user.workspace == null && (<select value={workspace} onChange={(e)=>setWorkspace(e.target.value)}>
+{user.workspace == null && (<select className="w-full rounded-lg border  border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={workspace} onChange={(e)=>setWorkspace(e.target.value)}>
                 <option>Select Workspace...</option>
                 {workspaces && workspaces.map((w)=><option value={w.id}>{w.id}</option>)}
 
             </select>)}
-<button onClick={()=>handleUserEdit()}>Edit Role</button>
+<button onClick={()=>handleUserEdit()}className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer">Edit Role</button>
 
 
 
@@ -471,29 +437,39 @@ handleUserRemove: { error: "", success: "" }})
         </div>
     ):""
   }
-  {notify["roleEdit"].error!=""&&<h3 className='error'>{notify["roleEdit"].error}</h3>}
-  {notify["roleEdit"].success&&<h3 className='success'>{notify["roleEdit"].success}</h3>}
+  {notify["roleEdit"].error!=""&&<h3 className='text-red-500 text-center'>{notify["roleEdit"].error}</h3>}
+  {notify["roleEdit"].success&&<h3 className='text-green-500 text-center'>{notify["roleEdit"].success}</h3>}
   { profile.role=="PLATFORMADMIN" &&
   (
     <>
 
-  <button  className="remove-user"onClick={()=>handleUserRemove()}>Remove</button>
+  <button  onClick={()=>handleUserRemove()} className="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer">Remove</button>
 {notify["handleUserRemove"].error && <h3 className="error">{notify["handleUserRemove"].error}</h3>}  
   </>
   )}
-   {(showEdit=="" && user.team && profile.role == "WORKSPACEADMIN") &&<button onClick={()=>{setShowEdit(user.id)}}>Edit</button>}
-   {(showEdit=="" && !user.team && profile.role == "WORKSPACEADMIN") &&<button onClick={()=>{setShowEdit(user.id)}}>Add</button>}
+   {(showEdit=="" && user.team && profile.role == "WORKSPACEADMIN") &&<button onClick={()=>{setShowEdit(user.id)}}className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer">Edit</button>}
+   {(showEdit=="" && !user.team && profile.role == "WORKSPACEADMIN") &&<button onClick={()=>{setShowEdit(user.id)}}className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer">Add</button>}
    {showEdit == user.id  && profile.role == "WORKSPACEADMIN"  && (
-            <div className="edit-user-container">
+            <div className="mt-4 space-y-3 rounded-lg bg-slate-50 p-4">
             <h2>Team:</h2>
-            <select value={team} onChange={(e) => setTeam(e.target.value)}>
+            <select className="w-full rounded-lg border  border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={team} onChange={(e) => setTeam(e.target.value)}>
                   
                   <option value="">Select a team...</option>
                   {teams && teams.map((t)=><option value={t.name}>{t.name}</option>)}
                   </select>
-                  {notify["addUser"].error!=""&&<h3 className='error'>{notify["addUser"].error}</h3>}
-                  {notify["addUser"].success&&<h3 className='success'>{notify["addUser"].success}</h3>}
-        <button onClick={user.team ?(e)=>handleWorkspaceUserEdit(e):(e)=>handleTeamAddUser(e)}>{user.team?"Edit Team":"Add"}</button>
+                  {notify.teamUserEdit.error && (
+  <h3 className="text-red-500 text-center">
+    {notify.teamUserEdit.error}
+  </h3>
+)}
+{notify.teamUserEdit.success && (
+  <h3 className="text-green-500 text-center">
+    {notify.teamUserEdit.success}
+  </h3>
+)}
+                  {notify["addUser"].error!=""&&<h3 className='text-red-500 text-center'>{notify["addUser"].error}</h3>}
+                  {notify["addUser"].success&&<h3 className='text-green-500 text-center'>{notify["addUser"].success}</h3>}
+        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer" onClick={user.team ?(e)=>handleWorkspaceUserEdit(e):(e)=>handleTeamAddUser(e)}>{user.team?"Edit Team":"Add"}</button>
         
     
 </div>)}
@@ -501,10 +477,10 @@ handleUserRemove: { error: "", success: "" }})
    
     {user.team && (
         <>
-          {notify["teamUserRemove"].error!=""&&<h3 className='error'>{notify["teamUserRemove"].error}</h3>}
-          {notify["teamUserRemove"].success&&<h3 className='success'>{notify["teamUserRemove"].success}</h3>}
-        <button  className="remove-user"onClick={()=>handleTeamUserRemove()}>Kick</button></>)}
-    <button  className="remove-user"onClick={()=>handleWorkspaceUserRemove()}>Remove</button></>)}
+          {notify["teamUserRemove"].error!=""&&<h3 className='text-red-500 text-center'>{notify["teamUserRemove"].error}</h3>}
+          {notify["teamUserRemove"].success&&<h3 className='text-green-500 text-center'>{notify["teamUserRemove"].success}</h3>}
+        <button  onClick={()=>handleTeamUserRemove()} className="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer">Kick</button></>)}
+    <button  onClick={()=>handleWorkspaceUserRemove()}className="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer">Remove</button></>)}
   </div>
   )
 }

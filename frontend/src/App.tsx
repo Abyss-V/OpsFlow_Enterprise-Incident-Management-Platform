@@ -13,7 +13,7 @@ import AdminPanel from './components/AdminPanel'
 import Profile from './components/Profile'
 import WorkspacePanel from './components/WorkspacePanel'
 import IncidentPanel from './components/IncidentPanel'
-import About from './components/About'
+
 import WorkspaceAdminPanel from './components/WorkspaceAdminPanel'
 import SolveIncident from './components/SolveIncident'
 import Incident from './components/Incident'
@@ -114,7 +114,6 @@ function App() {
         {isAuthenticated&& <Route path='/profile' element={<Profile profile={profile}/>}/>}
         {(profile&&profile.role != "PLATFORMADMIN")&& <Route path='/:id' element={<WorkspacePanel profile={profile}/>}/>}
         {(profile&&profile.role != "PLATFORMADMIN")&& <Route path='/incidentpanel' element={<IncidentPanel profile={profile}/>}/>}
-        {isAuthenticated&& <Route path='/about' element={<About profile={profile}/>}/>}
         {((profile&&profile.role == "WORKSPACEADMIN"))&&<Route path="/workspaceadminpanel" element={isAuthenticated && <WorkspaceAdminPanel profile={profile} /> }/>}
         {((profile&&profile.role == "AGENT"))&&<Route path=":id/:incidentId/solve" element={isAuthenticated && <SolveIncident  profile={profile} /> }/>}
         {((profile))&&<Route path=":id/:incidentId/showsolution" element={isAuthenticated && <ShowSolution profile={profile} /> }/>}

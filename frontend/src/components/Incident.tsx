@@ -109,33 +109,48 @@ const Incident = ({incident}:{incident:IncidentType}) => {
         getServices()
     },[])
   return (
-    <div className="incident">
+    <div className="space-y-4">
+      <div className="flex items-start justify-between gap-4">
+      <div className="min-w-0">
+        <h3 className="text-lg font-semibold text-slate-900">{incident.title}</h3>
+        <p className="mt-2 text-sm text-slate-500">
+        {incident.status} · {incident.service} · {incident.createdAt}
+        </p>
+        </div>
       
-      <h3><span>id:</span> {incident.id}</h3>
-    <h3><span>Team title:</span> {incident.title}</h3>
-    <h3 style={{color:status[incident.status]}}><span>status:</span> {incident.status}</h3>
-    <h3><span>workspace Id:</span> {incident.workspace}</h3>
-    <h3><span>reporter Id:</span> {incident.reporter}</h3>
-    <h3><span>service Id:</span> {incident.service}</h3>
-    {incident.owner&& <h3><span>owner Id:</span> {incident.owner}</h3>}
-    <h3><span>assigned team Id:</span> {incident.assignedTeam}</h3>
-    <h3 style={{color:severity[incident.priority]}}><span>priority:</span> {incident.priority}</h3>
-    {incident.closedAt && <h3><span>closedAt:</span> {incident.closedAt}</h3>}
-    {incident.resolvedAt &&<h3><span>resolvedAt:</span> {incident.resolvedAt}</h3>}
-    <h3><span>CreatedAt:</span> {incident.createdAt}</h3>
-    {incident.resolvedAt && endpoint != "/workspaceadminpanel" &&<button onClick={()=>navigate(`/${incident.workspace}/${incident.id}/showsolution`)}>show solution</button>}
-    {!showserviceEdit && endpoint == "/workspaceadminpanel" && <button onClick={()=>setShowServiceEdit(incident.id)}>Edit</button>}
+
+
+    <h3 className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${
+incident.priority === "CRITICAL" ? "bg-red-100 text-red-700" :
+incident.priority === "HIGH" ? "bg-orange-100 text-orange-700" :
+incident.priority === "MEDIUM" ? "bg-amber-100 text-amber-700" :
+"bg-green-100 text-green-700"
+
+    }`}> {incident.priority}</h3>
+    </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
+    <p>Incident ID: {incident.id}</p>
+  <p>Workspace: {incident.workspace}</p>
+  <p>Reporter: {incident.reporter}</p>
+  <p>Assigned Team: {incident.assignedTeam}</p>
+  {incident.owner && <p>Owner: {incident.owner}</p>}
+  {incident.closedAt && <p>Closed: {incident.closedAt}</p>}
+  {incident.resolvedAt && <p>Resolved: {incident.resolvedAt}</p>}
+    </div>
+
+    {incident.resolvedAt && endpoint != "/workspaceadminpanel" &&<button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer" onClick={()=>navigate(`/${incident.workspace}/${incident.id}/showsolution`)}>show solution</button>}
+    {!showserviceEdit && endpoint == "/workspaceadminpanel" && <button className="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer" onClick={()=>setShowServiceEdit(incident.id)}>Edit</button>}
     {
       showserviceEdit && endpoint == "/workspaceadminpanel" && (
-        <form onSubmit={(e)=>handleServiceChange(e)}>
+        <form className="flex flex-col gap-3 mt-4" onSubmit={(e)=>handleServiceChange(e)}>
           <h3>Service</h3>
-          <select value={service} onChange={(e)=>setService(e.target.value)}>
+          <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" value={service} onChange={(e)=>setService(e.target.value)}>
             <option value="">Select Service...</option>
             {services && services.map((service)=><option value={service.name}>{service.name}</option>)}
           </select>
    
-          <button>Edit</button>
-          {notify['serviceChange'].error!=""&&<h3 className='error'>{notify['serviceChange'].error}</h3>}
+          <button className="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer">Edit</button>
+          {notify['serviceChange'].error!=""&&<h3 className='text-red-500 text-center'>{notify['serviceChange'].error}</h3>}
 
         </form>
       )
