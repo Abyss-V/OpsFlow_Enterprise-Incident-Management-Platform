@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "./AuthContext";
 import type { IncidentType } from "./IncidentType";
-
+import { readApiError } from './utils/apiError'
 const Incident = ({incident}:{incident:IncidentType}) => {
   const navigate = useNavigate()
   const {token,logout} = useAuth()

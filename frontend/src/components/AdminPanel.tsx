@@ -6,6 +6,7 @@ import Workspace from './Workspace'
 import { useNavigate } from 'react-router-dom'
 import User from './User'
 import type { ProfileType } from './ProfileType'
+import { readApiError } from './utils/apiError'
 
 type WorkspaceType = 
 {
@@ -235,13 +236,13 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
                 setUsers(us.filter((user)=>user.role != "PLATFORMADMIN"))
 
               }
-            }
+            
             else
               {
                  const message = await readApiError(res)
         setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
               }
-
+            }
             catch(err)
             {
                 console.error(err);

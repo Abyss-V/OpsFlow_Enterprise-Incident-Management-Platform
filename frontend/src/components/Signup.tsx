@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 import '../App.css'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from './AuthContext'
-
-
+import { readApiError } from './utils/apiError'
 const Signup = () => {
     const [name,setName] = useState("")
     const [email,setEmail] = useState("")
@@ -49,7 +48,7 @@ const Signup = () => {
             }
             else
             {
-                                const message = await readApiError(res)
+                                const message = await readApiError(data)
 
                                                setError(message)
 

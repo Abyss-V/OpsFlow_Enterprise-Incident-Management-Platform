@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from './AuthContext'
 import type { ProfileType } from './ProfileType'
+import { readApiError } from './utils/apiError'
 const Profile = ({profile}:{profile:ProfileType}) => {
   const [name,setName] = useState("")
   const [profileState,setProfileState] = useState(profile)

@@ -2,7 +2,7 @@ import '../App.css'
 import { useEffect, useState } from 'react'
 import { useAuth } from './AuthContext'
 import {  useNavigate } from 'react-router-dom'
-
+import { readApiError } from './utils/apiError'
 import "./Signup"
 
 const Login = () => {
@@ -56,14 +56,16 @@ const Login = () => {
                     navigate("/adminpanel")
                     }
                 }
-            }
-            else
+                else
             {
          
                      const message = await readApiError(res)
                     setError(message)
                 
             }
+            }
+            
+       
         }catch(err:any)
         {
             setError("Something Wrong with server")

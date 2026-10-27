@@ -5,13 +5,13 @@ import Navbar from './Navbar'
 import Footer from './Footer'
 import Team from './Team'
 import type { ProfileType } from './ProfileType'
-
+import { readApiError } from './utils/apiError'
 const Teams = ({profile}:{profile:ProfileType}) => {
     const {id} = useParams()
     const [teams,setTeams] = useState([])
     const {token,logout} = useAuth()
     const navigate = useNavigate()
-    const [error,setError] = useState()
+    const [error,setError] = useState("")
     const [workspace,setWorkspace] = useState(null)
     useEffect(()=>
         {

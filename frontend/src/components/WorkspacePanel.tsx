@@ -5,12 +5,12 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import Incidents from "./Incidents";
 import type { ProfileType } from './ProfileType'
-
+import { readApiError } from './utils/apiError'
 const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
   const { id } = useParams();
   const {token,logout} = useAuth()
   const navigate = useNavigate()
-  const [error,setError] = useState()
+  const [error,setError] = useState("")
   const [incidents,setIncidents] = useState({items:[],nextCursor: null})
   const [loading,setLoading] = useState(false)
   const getIncidents=async(cursor)=>

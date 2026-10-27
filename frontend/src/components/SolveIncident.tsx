@@ -4,12 +4,13 @@ import { useAuth } from './AuthContext'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import type { ProfileType } from './ProfileType'
+import { readApiError } from './utils/apiError'
 const SolveIncident = ({profile}:{profile:ProfileType}) => {
     const {id,incidentId} = useParams()
     const {token,logout} = useAuth()
     const [incident,setIncident] = useState(null)
     const navigate = useNavigate()
-    const [error,setError]= useState()
+    const [error,setError]= useState("")
     const [solution,setSolution] = useState("")
 
     const handleSolveIncident = async(e)=>

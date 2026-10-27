@@ -7,7 +7,7 @@ import { useAuth } from "./AuthContext"
 import { useNavigate } from "react-router-dom"
 import Incident from "./Incident"
 import type { ProfileType } from './ProfileType'
-
+import { readApiError } from './utils/apiError'
 const IncidentPanel = ({profile}:{profile:ProfileType}) => {
     const {token,logout} = useAuth()
     const [incidents,setIncidents] = useState({items:[],nextCursor: null})

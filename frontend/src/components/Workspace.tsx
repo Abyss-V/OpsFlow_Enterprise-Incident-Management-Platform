@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
 import { useNavigate } from "react-router-dom";
-
+import { readApiError } from './utils/apiError'
 import type { ProfileType } from './ProfileType'
 const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:String}) => {
   const [workspaceState,setWorkspaceState] = useState(null)
-  const [error,setError] = useState()
+  const [error,setError] = useState("")
   const {token,logout} = useAuth()
   const navigate = useNavigate()
 
@@ -33,7 +33,7 @@ const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:String}) 
                 else
                   {
                      const message = await readApiError(res)
-setErrpr(error)                  }
+setError(error)                  }
                   }catch(err)
                   {
                     setError("something wrong with the server")
