@@ -55,7 +55,8 @@ public class WorkspaceServiceTest {
         user.setEmail("email@email.com");
         user.setWorkspace(workspace);
         when(userAccountRepository.findByEmail(user.getEmail())).thenReturn(Optional.of(user));
-        Authentication authentication = new UsernamePasswordAuthenticationToken("email@email.com",null);
+        Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
+                List.of(new SimpleGrantedAuthority("ROLE_" + "WORKSPACEADMIN")));
         SecurityContextHolder.getContext().setAuthentication(authentication);
         assertThrows(RuntimeException.class,()->
         workspacesService.joinWorkspace(UUID.randomUUID(),"email@email.com"));
@@ -67,13 +68,13 @@ public class WorkspaceServiceTest {
     {
 
         UserAccount user = new UserAccount();
-        user.setRole(UserRole.EMPLOYEE);
+        user.setRole(UserRole.VISITOR);
         user.setVerified(true);
         user.setEmail("email@email.com");
         user.setWorkspace(null);
         UUID workspaceId = UUID.randomUUID();
-        Authentication authentication = new UsernamePasswordAuthenticationToken("email@email.com",null,
-                List.of(new SimpleGrantedAuthority("ROLE_" + "VISITOR")));
+        Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
+                List.of(new SimpleGrantedAuthority("ROLE_" + "WORKSPACEADMIN")));
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
         when(userAccountRepository.findByEmail("email@email.com"))

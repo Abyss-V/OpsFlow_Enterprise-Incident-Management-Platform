@@ -214,6 +214,7 @@ public class IncidentServiceTest {
         workspace.setCompanyName("BCG X");
         workspace.setcompanyEmail("email@email.com");
         UserAccount user = new UserAccount();
+        user.setId(UUID.randomUUID());
         user.setRole(UserRole.EMPLOYEE);
         user.setVerified(true);
         user.setWorkspace(workspace);
@@ -231,6 +232,12 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(service.getWorkspace());
+        UserAccount reporter = new UserAccount();
+        reporter.setId(UUID.randomUUID());
+        reporter.setWorkspace(workspace);
+        reporter.setRole(UserRole.EMPLOYEE);
+
+        incident.setReporter(reporter);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
@@ -253,6 +260,7 @@ public class IncidentServiceTest {
         workspace.setCompanyName("BCG X");
         workspace.setcompanyEmail("email@email.com");
         UserAccount user = new UserAccount();
+        user.setId(UUID.randomUUID());
         user.setRole(UserRole.AGENT);
         user.setVerified(true);
         user.setWorkspace(workspace);
@@ -270,6 +278,12 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(service.getWorkspace());
+        UserAccount reporter = new UserAccount();
+        reporter.setId(UUID.randomUUID());
+        reporter.setWorkspace(workspace);
+        reporter.setRole(UserRole.EMPLOYEE);
+
+        incident.setReporter(reporter);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
@@ -296,6 +310,7 @@ public class IncidentServiceTest {
         workspace.setCompanyName("BCG X");
         workspace.setcompanyEmail("email@email.com");
         UserAccount user = new UserAccount();
+        user.setId(UUID.randomUUID());
         user.setRole(UserRole.AGENT);
         user.setVerified(true);
         user.setTeam(team1);
@@ -319,7 +334,12 @@ public class IncidentServiceTest {
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(service.getWorkspace());
         incident.setId(UUID.randomUUID());
+        UserAccount reporter = new UserAccount();
+        reporter.setId(UUID.randomUUID());
+        reporter.setWorkspace(workspace);
+        reporter.setRole(UserRole.EMPLOYEE);
 
+        incident.setReporter(reporter);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
@@ -361,6 +381,7 @@ public class IncidentServiceTest {
         otherWorkspace.setCompanyName("BCG X");
         otherWorkspace.setcompanyEmail("email@email.com");
         UserAccount user = new UserAccount();
+        user.setId(UUID.randomUUID());
         user.setRole(UserRole.AGENT);
         user.setVerified(true);
         user.setTeam(team1);
@@ -383,6 +404,12 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(service.getWorkspace());
+        UserAccount reporter = new UserAccount();
+        reporter.setId(UUID.randomUUID());
+        reporter.setWorkspace(workspace);
+        reporter.setRole(UserRole.EMPLOYEE);
+
+        incident.setReporter(reporter);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
@@ -410,6 +437,7 @@ public class IncidentServiceTest {
         workspace.setcompanyEmail("email@email.com");
 
         UserAccount user = new UserAccount();
+        user.setId(UUID.randomUUID());
         user.setRole(UserRole.AGENT);
         user.setVerified(true);
         user.setTeam(team1);
@@ -433,7 +461,12 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(service.getWorkspace());
+        UserAccount reporter = new UserAccount();
+        reporter.setId(UUID.randomUUID());
+        reporter.setWorkspace(workspace);
+        reporter.setRole(UserRole.EMPLOYEE);
 
+        incident.setReporter(reporter);
 
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
@@ -470,6 +503,7 @@ public class IncidentServiceTest {
         workspace.setcompanyEmail("email@email.com");
 
         UserAccount user = new UserAccount();
+        user.setId(UUID.randomUUID());
         user.setName("user1");
         user.setRole(UserRole.AGENT);
         user.setVerified(true);
@@ -494,7 +528,12 @@ public class IncidentServiceTest {
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(service.getWorkspace());
         incident.setId(UUID.randomUUID());
+        UserAccount reporter = new UserAccount();
+        reporter.setId(UUID.randomUUID());
+        reporter.setWorkspace(workspace);
+        reporter.setRole(UserRole.EMPLOYEE);
 
+        incident.setReporter(reporter);
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,
@@ -750,6 +789,7 @@ public class IncidentServiceTest {
         workspace.setcompanyEmail("email@email.com");
 
         UserAccount user = new UserAccount();
+
         user.setRole(UserRole.AGENT);
         user.setVerified(true);
         user.setTeam(team1);
@@ -797,6 +837,7 @@ public class IncidentServiceTest {
         workspace.setcompanyEmail("email@email.com");
 
         UserAccount user = new UserAccount();
+        user.setId(UUID.randomUUID());
         user.setRole(UserRole.AGENT);
         user.setVerified(true);
         user.setTeam(team1);
@@ -819,6 +860,7 @@ public class IncidentServiceTest {
         incident.setPriority(Priority.valueOf(Severity.LOW.name()));
         incident.setAssignedTeam(service.getResponsibleTeam());
         incident.setWorkspace(workspace);
+
         when(workspaceRepository.findById(workspace.getId())).thenReturn(Optional.of(workspace));
         when(incidentRepository.findByIdAndWorkspace(incident.getId(),workspace)).thenReturn(Optional.of(incident));
         Authentication authentication = new UsernamePasswordAuthenticationToken("email1@email.com",null,

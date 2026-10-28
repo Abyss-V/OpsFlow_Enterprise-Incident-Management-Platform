@@ -50,7 +50,7 @@ public class WorkspaceRepositoryTest {
         UserAccount user = new UserAccount();
         user.setName("user");
         user.setWorkspace(workspaceFirst);
-        user.setEmail("yassine@email.com");
+        user.setEmail("repository-test-1@example.com");
         user.setVerified(true);
         user.setRole(UserRole.EMPLOYEE);
         user.setPassword("password123");

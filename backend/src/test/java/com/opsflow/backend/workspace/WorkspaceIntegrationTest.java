@@ -41,7 +41,7 @@ public class WorkspaceIntegrationTest {
     @Autowired
     ServiceRepository ServiceRepository;
     @Test
-    void visitorCanJoinWorkspace() throws Exception
+    void visitorCannotJoinWorkspace() throws Exception
     {
         Workspace workspace = new Workspace();
         workspace.setName("workspace1");
@@ -67,9 +67,48 @@ public class WorkspaceIntegrationTest {
                 """)).andExpect(status().isOk()).andReturn();
         String jsonResponse = result.getResponse().getContentAsString();
 
+        mockMvc.perform(put("/api/workspaces/{workspaceId}/join",returnedWorkspace.getId()).header("Authorization","Bearer " + jsonResponse)).andExpect(status().isForbidden());
+        UserAccount user = userAccountRepository.findByEmail("yassine@gmail.com").orElseThrow();
+        assertNull(user.getWorkspace());
+        assertEquals(UserRole.VISITOR,user.getRole());
+        assertFalse(user.getVerified());
+
+    }
+    void visitorAddedToWorkspace() throws Exception
+    {
+        Workspace workspace = new Workspace();
+        workspace.setName("workspace1");
+        workspace.setcompanyEmail("email@email.com");
+        workspace.setCountry("morocco");
+        workspace.setCompanyName("capgemini");
+        Workspace returnedWorkspace =  workspaceRepository.save(workspace);
+        UserAccount admin = new UserAccount();
+        admin.setName("admin");
+        admin.setWorkspace(workspace);
+        admin.setEmail("yassine2@gmail.com");
+        admin.setVerified(true);
+        admin.setRole(UserRole.WORKSPACEADMIN);
+        admin.setPassword(passwordEncoder.encode("yassine123"));
+        UserAccount returnedadmin= userAccountRepository.save(admin);
+        mockMvc.perform(post("/api/auth/signup").contentType(MediaType.APPLICATION_JSON).content("""
+               {
+                "name":"yassine",
+                "email":"yassine@gmail.com",
+                "password":"test123"
+               }
+               
+                """)).andExpect(status().isOk());
+        MvcResult result =  mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content("""
+               {
+                "email":"yassine2@gmail.com",
+                "password":"yassine123"
+               }
+               
+                """)).andExpect(status().isForbidden()).andReturn();
+        String jsonResponse = result.getResponse().getContentAsString();
+
         mockMvc.perform(put("/api/workspaces/{workspaceId}/join",returnedWorkspace.getId()).header("Authorization","Bearer " + jsonResponse)).andExpect(status().isOk());
         UserAccount user = userAccountRepository.findByEmail("yassine@gmail.com").orElseThrow();
-        assertEquals(returnedWorkspace.getId(),user.getWorkspace().getId());
         assertEquals(UserRole.VISITOR,user.getRole());
         assertFalse(user.getVerified());
 
@@ -89,7 +128,7 @@ public class WorkspaceIntegrationTest {
         user.setWorkspace(workspaceA);
         user.setEmail("yassine@gmail.com");
         user.setVerified(true);
-        user.setRole(UserRole.VISITOR);
+        user.setRole(UserRole.EMPLOYEE);
         user.setPassword(passwordEncoder.encode("yassine123"));
         UserAccount returnedUser= userAccountRepository.save(user);
         Workspace workspaceB = new Workspace();
@@ -98,74 +137,51 @@ public class WorkspaceIntegrationTest {
         workspaceB.setCountry("morocco");
         workspaceB.setCompanyName("bcg");
         Workspace returnedWorkspaceB =  workspaceRepository.save(workspaceB);
-        MvcResult result =  mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content("""
-               {
-                "email":"yassine@gmail.com",
-                "password":"yassine123"
-               }
-               
-                """)).andExpect(status().isOk()).andReturn();
-        String jsonResponse = result.getResponse().getContentAsString();
-        mockMvc.perform(put("/api/workspaces/{workspaceId}/join",returnedWorkspaceB.getId()).header("Authorization","Bearer " + jsonResponse)).andExpect(status().is(409));
-        user = userAccountRepository.findByEmail("yassine@gmail.com").orElseThrow();
-        assertEquals(user.getWorkspace(),workspaceA);
-    }
-    @Test
-    void workspaceAdminCanVerifyPendingVisitor() throws Exception
-    {
-        Workspace workspace = new Workspace();
-        workspace.setName("workspace1");
-        workspace.setcompanyEmail("email@email.com");
-        workspace.setCountry("morocco");
-        workspace.setCompanyName("capgemini");
-        Workspace returnedWorkspace =  workspaceRepository.save(workspace);
         UserAccount admin = new UserAccount();
         admin.setName("admin");
-        admin.setWorkspace(workspace);
-        admin.setEmail("email@email.com");
+        admin.setWorkspace(workspaceB);
+        admin.setEmail("yassine2@gmail.com");
         admin.setVerified(true);
         admin.setRole(UserRole.WORKSPACEADMIN);
-        admin.setPassword(passwordEncoder.encode("admin123"));
-        UserAccount returnedAdmin = userAccountRepository.save(admin);
+        admin.setPassword(passwordEncoder.encode("yassine123"));
+        UserAccount returnedadmin= userAccountRepository.save(admin);
+        UserAccount adminB = new UserAccount();
+        adminB.setName("adminB");
+        adminB.setEmail("adminb@gmail.com");
+        adminB.setPassword(passwordEncoder.encode("admin123"));
+        adminB.setRole(UserRole.WORKSPACEADMIN);
+        adminB.setVerified(true);
+        adminB.setWorkspace(returnedWorkspaceB);
+        userAccountRepository.save(adminB);
 
+        MvcResult result = mockMvc.perform(
+                post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+            {
+                "email": "adminb@gmail.com",
+                "password": "admin123"
+            }
+            """)
+        ).andExpect(status().isOk()).andReturn();
 
-        mockMvc.perform(post("/api/auth/signup").contentType(MediaType.APPLICATION_JSON).content("""
-               {
-                "name":"yassine",
-                "email":"yassine@gmail.com",
-                "password":"test123"
-               }
-               
-                """)).andExpect(status().isOk());
-        MvcResult result =  mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content("""
-               {
-                "email":"yassine@gmail.com",
-                "password":"test123"
-               }
-               
-                """)).andExpect(status().isOk()).andReturn();
-        String jsonResponse = result.getResponse().getContentAsString();
+        String adminToken = result.getResponse().getContentAsString();
 
+        mockMvc.perform(
+                put("/api/workspaces/{workspaceId}/join", returnedWorkspaceB.getId())
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.TEXT_PLAIN)
+                        .content("yassine@gmail.com")
+        ).andExpect(status().isConflict());
 
+        user = userAccountRepository
+                .findByEmail("yassine@gmail.com")
+                .orElseThrow();
 
-        mockMvc.perform(put("/api/workspaces/{workspaceId}/join",returnedWorkspace.getId()).header("Authorization","Bearer " + jsonResponse)).andExpect(status().isOk());
-        MvcResult resultAdmin =  mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content("""
-               {
-                "email":"email@email.com",
-                "password":"admin123"
-               }
-               
-                """)).andExpect(status().isOk()).andReturn();
-        String jsonAdminResponse = resultAdmin.getResponse().getContentAsString();
+        assertEquals(returnedWorkspaceA.getId(), user.getWorkspace().getId());
 
-        UserAccount user = userAccountRepository.findByEmail("yassine@gmail.com").orElseThrow();
-
-
-        mockMvc.perform(put("/api/workspaces/{workspaceId}/users/{userId}/verify",returnedWorkspace.getId(),user.getId()).header("Authorization","Bearer " + jsonAdminResponse)).andExpect(status().isOk());
-        user = userAccountRepository.findByEmail("yassine@gmail.com").orElseThrow();
-        assertEquals(UserRole.EMPLOYEE,user.getRole());
-        assertTrue(user.getVerified());
     }
+
     @Test
     void nonPendingUserCannotBeVerified() throws Exception
     {

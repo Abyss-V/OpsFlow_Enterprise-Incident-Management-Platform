@@ -40,6 +40,7 @@ public class IncidentControllerTest {
         Authentication authentication = new UsernamePasswordAuthenticationToken("email@email.com",null,
                 List.of(new SimpleGrantedAuthority("ROLE_" + "WORKSPACEADMIN")));
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        mockMvc.perform(put("/api/workspaces/{workspaceId}/incidents/{incidentId}/edit", UUID.randomUUID(),UUID.randomUUID()).content(payload).contentType(MediaType.APPLICATION_JSON)).andExpect(status().is(400)).andExpect(jsonPath("$.status").value(400)).andExpect(jsonPath("$.detail").value("Request Validation Error"));
+        mockMvc.perform(put("/api/workspaces/{workspaceId}/incidents/{incidentId}",
+                UUID.randomUUID(), UUID.randomUUID()).content(payload).contentType(MediaType.APPLICATION_JSON)).andExpect(status().is(400)).andExpect(jsonPath("$.status").value(400)).andExpect(jsonPath("$.detail").value("Request Validation Error"));
     }
 }
