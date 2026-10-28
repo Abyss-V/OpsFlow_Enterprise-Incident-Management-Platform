@@ -14,7 +14,7 @@ const Workspaces = ({profile,workspaces}:{profile:ProfileType,workspaces:Array<W
     <section className="ml-64 min-h-screen bg-slate-50 p-8">
         {workspaces.length != 0?
         workspaces.map(
-          (workspace)=>
+          (workspace:WorkspaceType)=>
             {
          
               return(

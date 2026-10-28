@@ -5,14 +5,15 @@ import Navbar from "./Navbar";
 import Incidents from "./Incidents";
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
+import { type IncidentsType } from "./IncidentsType";
 const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
   const { id } = useParams();
   const {token,logout} = useAuth()
   const navigate = useNavigate()
   const [error,setError] = useState("")
-  const [incidents,setIncidents] = useState({items:[],nextCursor: null})
+  const [incidents,setIncidents] = useState<IncidentsType>({items:[],nextCursor:''})
   const [loading,setLoading] = useState(false)
-  const getIncidents=async(cursor)=>
+  const getIncidents=async(cursor:string)=>
     { setLoading(true) 
       const requestOptions = 
       {
@@ -59,7 +60,7 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
     }
   useEffect(()=>
     {
-          getIncidents(null)
+          getIncidents("")
     },[])
     useEffect(()=>
       {

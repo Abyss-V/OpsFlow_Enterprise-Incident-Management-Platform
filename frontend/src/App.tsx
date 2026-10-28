@@ -19,16 +19,17 @@ import SolveIncident from './components/SolveIncident'
 import ShowSolution from './components/ShowSolution'
 
 import Teams from './components/Teams'
+import { type ProfileType } from './components/ProfileType'
 
 function App() {
   const { token, isAuthenticated ,logout} = useAuth();
-  const [profile,setProfile] = useState(null)
+  const [profile,setProfile] = useState<ProfileType>()
 
   useEffect(()=>
     {
       if(!token)
         {
-          setProfile(null)
+          setProfile(undefined)
           return;
         }
       const getProfile = async()=>{
@@ -57,7 +58,7 @@ function App() {
   
           throw new Error("Something Wrong")
         }
-      }catch(err)
+      }catch(err:any)
       {
         console.log(err.message)
         
@@ -87,7 +88,7 @@ function App() {
         
           if (res.status === 401) {
             logout();
-            setProfile(null);
+            setProfile(undefined);
           }
         } catch (err) {
           console.error("Authentication check failed:", err);
@@ -107,10 +108,10 @@ function App() {
  
       
       <Routes>
-         {((profile && profile.role!="PLATFORMADMIN") || !isAuthenticated ) &&<Route path="/" element={isAuthenticated? <HomePage profile={profile} /> :<Login/>}/>}
+         {((profile && profile.role!="PLATFORMADMIN") || !isAuthenticated ) &&<Route path="/" element={isAuthenticated && profile? <HomePage profile={profile} /> :<Login/>}/>}
         {!isAuthenticated&&<Route path="/signup" element={<Signup/>}/>}
         {((profile&&profile.role == "PLATFORMADMIN"))&&<Route path="/adminpanel" element={isAuthenticated && <AdminPanel profile={profile} /> }/>}
-        {isAuthenticated&& <Route path='/profile' element={<Profile profile={profile}/>}/>}
+        {isAuthenticated && profile&& <Route path='/profile' element={<Profile profile={profile}/>}/>}
         {(profile&&profile.role != "PLATFORMADMIN")&& <Route path='/:id' element={<WorkspacePanel profile={profile}/>}/>}
         {(profile&&profile.role != "PLATFORMADMIN")&& <Route path='/incidentpanel' element={<IncidentPanel profile={profile}/>}/>}
         {((profile&&profile.role == "WORKSPACEADMIN"))&&<Route path="/workspaceadminpanel" element={isAuthenticated && <WorkspaceAdminPanel profile={profile} /> }/>}

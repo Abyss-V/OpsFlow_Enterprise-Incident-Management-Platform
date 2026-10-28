@@ -18,5 +18,5 @@ export type IncidentsType =
     resolvedAt:string;
     resolution:string;
     }[];
-    nextCursor:String;
+    nextCursor:string;
 }

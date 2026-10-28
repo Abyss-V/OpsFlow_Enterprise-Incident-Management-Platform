@@ -7,12 +7,15 @@ import { useNavigate } from "react-router-dom"
 import Incident from "./Incident"
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
+import type { ServiceType } from "./ServiceType"
+import type { IncidentsType } from "./IncidentsType"
+import type { IncidentType } from "./IncidentType"
 const IncidentPanel = ({profile}:{profile:ProfileType}) => {
     const {token,logout} = useAuth()
-    const [incidents,setIncidents] = useState({items:[],nextCursor: null})
+    const [incidents,setIncidents] = useState<IncidentsType>({items:[],nextCursor:''})
     const [showEdit,setShowEdit] = useState("")
     const navigate = useNavigate()
-    const [services,setServices] = useState([])
+    const [services,setServices] = useState<Array<ServiceType>>([])
  const [notify, setNotify] = useState({
   createIncident: { error: "", success: "" },
   handleEditIncident: { error: "", success: "" },
@@ -27,9 +30,9 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
     const [editDescription,setEditDescription] = useState("")
     const [editSeverity,setEditSeverity] = useState("")
     const [loading,setLoading] = useState(false)
-    const handleCloseIncident = async(e,id)=>
+    const handleCloseIncident = async(id:string)=>
       {
-        e.preventDefault()
+  
         const requestOptions = 
         {
             method:'PUT',
@@ -46,8 +49,8 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
         if(res.ok)
           {
             
-            getIncidents(null)
-            setNotify((prev)=>({...prev,handleCloseIncident:{"error":"","success":"incident has been closed"}}))
+            getIncidents("")
+            setNotify((prev:any)=>({...prev,handleCloseIncident:{"error":"","success":"incident has been closed"}}))
 
 
           }
@@ -55,7 +58,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           {
                             const message = await readApiError(res)
 
-            setNotify((prev)=>({...prev,handleCloseIncident:{"error":message,"success":""}}))
+            setNotify((prev:any)=>({...prev,handleCloseIncident:{"error":message,"success":""}}))
           }
         }
         catch(err)
@@ -70,7 +73,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
   }));
         }
       }
-    const handleEditIncident = async(e,id)=>
+    const handleEditIncident = async(e:React.FormEvent<HTMLFormElement>,id:string)=>
       {
         e.preventDefault()
         const requestOptions = 
@@ -90,9 +93,9 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
         if(res.ok)
           {
             
-            getIncidents(null)
+            getIncidents("")
             
-            setNotify((prev)=>({...prev,handleEditIncident:{"error":"","success":"incident has been edited"}}))
+            setNotify((prev:any)=>({...prev,handleEditIncident:{"error":"","success":"incident has been edited"}}))
             setShowEdit("")
 
           }
@@ -100,7 +103,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           {
                             const message = await readApiError(res)
 
-            setNotify((prev)=>({...prev,handleEditIncident:{"error":message,"success":""}}))
+            setNotify((prev:any)=>({...prev,handleEditIncident:{"error":message,"success":""}}))
           }
         }
         catch(err)
@@ -115,7 +118,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
   }));
         }
       }
-     const getIncidents=async(cursor)=>
+     const getIncidents=async(cursor:string)=>
     { setLoading(true) 
       const requestOptions = 
       {
@@ -167,10 +170,10 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
         setLoading(false)
       }
     }
-    const handleCreateIncident = async(e)=>
+    const handleCreateIncident = async(e:React.FormEvent<HTMLFormElement>)=>
       {
         e.preventDefault()
-        const serviceId = services.find((s)=>s.name == service && s)?.id
+        const serviceId = services.find((s:ServiceType)=>s.name == service && s)?.id
         const requestOptions = 
         {
             method:'POST',
@@ -188,8 +191,8 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
         if(res.ok)
           {
     
-            getIncidents(null)
-            setNotify((prev)=>({...prev,createIncident:{"error":"","success":"incident has been created"}}))
+            getIncidents("")
+            setNotify((prev:any)=>({...prev,createIncident:{"error":"","success":"incident has been created"}}))
 
 
           }
@@ -197,7 +200,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           {
                              const message = await readApiError(res)
 
-            setNotify((prev)=>({...prev,createIncident:{"error":message,"success":""}}))
+            setNotify((prev:any)=>({...prev,createIncident:{"error":message,"success":""}}))
           }
         }
         catch(err)
@@ -256,7 +259,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
         }
         }
        
-            getIncidents(null)
+            getIncidents("")
             getServices()
       },[])
       useEffect(()=>
@@ -299,7 +302,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
                         <h3 className='text-sm font-medium text-slate-700'>Service:</h3>
                         <select className="	w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={service} onChange={(e)=>setService(e.target.value)}>
                           <option value="">select the service...</option>
-                          {services && services.map((service)=><option value={service.name}>{service.name}</option>)}
+                          {services && services.map((service:ServiceType)=><option value={service.name}>{service.name}</option>)}
                         </select>
                         {notify['createIncident'].error!=""&&<h3  className='text-red-500 text-center'>{notify['createIncident'].error}</h3>}
                         {notify['createIncident'].success&&<h3  className='text-green-500 text-center'>{notify['createIncident'].success}</h3>}
@@ -309,7 +312,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
             </div>
             <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-6 space-y-4">
             {incidents && incidents.items.length!=0?
-      incidents.items.map((incident)=>
+      incidents.items.map((incident:IncidentType)=>
       
       {
 
@@ -336,7 +339,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           </form>
         )
       }
-      {!["SOLVED","CLOSED"].includes(incident.status) &&(<button onClick={(e)=>{handleCloseIncident(e,incident.id)}} className="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer">Close</button>)}</div>)}):<h2 className="text-center text-sm text-slate-500 py-6">No incident found.</h2> }
+      {!["SOLVED","CLOSED"].includes(incident.status) &&(<button onClick={()=>{handleCloseIncident(incident.id)}} className="bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer">Close</button>)}</div>)}):<h2 className="text-center text-sm text-slate-500 py-6">No incident found.</h2> }
 
             </div>
             {incidents.nextCursor !== null && (<button disabled={loading} onClick={()=>getIncidents(incidents.nextCursor)} className="mt-4 bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-100 cursor-pointer disabled:opacity-50">{loading?"Loading...":"Load More"}</button>)}

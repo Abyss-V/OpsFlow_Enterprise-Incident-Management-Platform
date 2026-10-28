@@ -7,15 +7,9 @@ import { useNavigate } from 'react-router-dom'
 import User from './User'
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
+import type { WorkspaceType } from './WorkspaceType'
 
-type WorkspaceType = 
-{
-  companyEmail: string;
-  companyName: string;
-  country: string;
-  id: string;
-  name:string
-}
+
 const AdminPanel = ({profile}:{profile:ProfileType}) => {
   const [notify,setNotify]= useState({"createWorkspace":{"error":"","success":""},"editWorkspace":{"error":"","success":""},"removeWorkspace":{"error":"","success":""},"defaultError":{"error":"","success":""}})
 
@@ -26,7 +20,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
   const [country,setCountry] = useState("")
   const [workspaces,setWorkspaces] = useState<Array<WorkspaceType>>([])
   const [editName,setEditName] = useState("")
-  const [users,setUsers] = useState([])
+  const [users,setUsers] = useState<Array<ProfileType>>([])
   const [editCompanyName,setEditCompanyName] = useState("")
   const [editCompanyEmail,setEditCompanyEmail] = useState("")
   const [editCountry,setEditCountry] = useState("")
@@ -101,7 +95,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
     
 
     }
-    const handleeditsubmit = async(e:any,id)=>
+    const handleeditsubmit = async(e:any,id:string)=>
       {
   
           e.preventDefault()
@@ -142,7 +136,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
           if(data.ok)
           {
             const ws = await data.json()
-            setWorkspaces((prev)=> prev.map((workspace)=> workspace.id == id ? ws :workspace))
+            setWorkspaces((prev:Array<WorkspaceType>)=> prev.map((workspace:WorkspaceType)=> workspace.id == id ? ws :workspace))
             setShowEdit("")
             setEditCompanyEmail("")
             setEditCompanyName("")
@@ -171,7 +165,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
       
   
       }
-    const removeworkspace = async(id)=>
+    const removeworkspace = async(id:string)=>
       {
 
        
@@ -190,7 +184,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
           }
             if(res.ok)
               {
-                setWorkspaces((prev)=> prev.filter((workspace)=>workspace.id != id))
+                setWorkspaces((prev:Array<WorkspaceType>)=> prev.filter((workspace:WorkspaceType)=>workspace.id != id))
               
               }
               else
@@ -233,7 +227,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
             if(res.ok)
               {
                 const us = await res.json()
-                setUsers(us.filter((user)=>user.role != "PLATFORMADMIN"))
+                setUsers(us.filter((user:ProfileType)=>user.role != "PLATFORMADMIN"))
 
               }
             
@@ -349,7 +343,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
       <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
         <h1 className='text-xl font-semibold text-slate-800 mb-5'>Manage Workspaces</h1>
         <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
-        {workspaces.length!=0?workspaces.map((workspace)=>{
+        {workspaces.length!=0?workspaces.map((workspace:WorkspaceType)=>{
           return (
             <div key={workspace.id} className='rounded-lg border border-slate-200 p-4 space-y-4 min-w-0'>
             
@@ -388,7 +382,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
         <h1 className='text-xl font-semibold text-slate-800 mb-5'>Manage Users</h1>
       <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
           {users.length != 0?
-          users.map((user)=> <User profile={profile} setUsers={setUsers}   user={user}/>):<h2 className="text-center text-sm text-slate-500 py-6">No user found.</h2> 
+          users.map((user:ProfileType)=> <User profile={profile} setUsers={setUsers}   user={user}/>):<h2 className="text-center text-sm text-slate-500 py-6">No user found.</h2> 
         }
 
       </div>

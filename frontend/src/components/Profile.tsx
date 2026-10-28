@@ -7,14 +7,14 @@ import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
 const Profile = ({profile}:{profile:ProfileType}) => {
   const [name,setName] = useState("")
-  const [profileState,setProfileState] = useState(profile)
+  const [profileState,setProfileState] = useState<ProfileType>(profile)
   const [email,setEmail] = useState("")
   const [password,setPassword] = useState("")
   const navigate = useNavigate()
   const {logout,token} = useAuth()
   const [error,setError] = useState("")
   const [success,setSuccess] = useState("")
-  const handleeditprofile = async(e)=>
+  const handleeditprofile = async(e:React.FormEvent<HTMLFormElement>)=>
     {
       e.preventDefault()
 

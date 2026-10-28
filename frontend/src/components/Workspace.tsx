@@ -3,8 +3,9 @@ import { useAuth } from "./AuthContext";
 import { useNavigate } from "react-router-dom";
 import { readApiError } from './utils/apiError'
 import type { ProfileType } from './ProfileType'
+import { type WorkspaceType } from "./WorkspaceType";
 const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:String}) => {
-  const [workspaceState,setWorkspaceState] = useState(null)
+  const [workspaceState,setWorkspaceState] = useState<WorkspaceType>()
   const [error,setError] = useState("")
   const {token} = useAuth()
   const navigate = useNavigate()
@@ -63,7 +64,7 @@ setError(message)                  }
       <h2><span>Company Email: </span>{workspaceState?.companyEmail}</h2>
       <h2><span>Company Country: </span>{workspaceState?.country}</h2>
       {(profile && profile.role != "PLATFORMADMIN") &&(<div className="space-y-4">
-        <button className='	bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer' hidden={!profile.verified?true:false} onClick={()=>navigate(`/${workspaceState.id}`)} >Open</button>
+        <button className='	bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer' hidden={!profile.verified?true:false} onClick={()=>navigate(`/${workspaceState?.id}`)} >Open</button>
 
         <h3><span>Status:</span> {profile.workspace && profile.verified == false ?"Unverified":profile.workspace == null?"Unjoined":"Verified"}</h3>
       </div>)}

@@ -10,15 +10,19 @@ import { readApiError } from './utils/apiError'
 
 
 import type { ProfileType } from './ProfileType'
+import type { ServiceType } from './ServiceType'
+import type { TeamType } from './TeamType'
+import type { IncidentType } from './IncidentType'
+import { type IncidentsType } from './IncidentsType'
 const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
-  const [users,setUsers]= useState([])
-  const [teams,setTeams] = useState([])
-  const [services,setServices] = useState([])
+  const [users,setUsers]= useState<Array<ProfileType>>([])
+  const [teams,setTeams] = useState<Array<TeamType>>([])
+  const [services,setServices] = useState<Array<ServiceType>>([])
   const [showServiceForm,setShowServiceForm] = useState(false)
   const navigate = useNavigate()
   const {token,logout} = useAuth()
   const [showTeamForm,setShowTeamForm] = useState(false)
-  const [incidents,setIncidents] = useState({items:[],nextCursor: null})
+  const [incidents,setIncidents] = useState<IncidentsType>({items:[],nextCursor:''})
   const [editTeamName,setEditTeamName] = useState("")
   const [teamName,setTeamName] = useState("")
   const [showEditTeamForm,setShowEditTeamForm] = useState("")
@@ -30,7 +34,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
   const [notify,setNotify]= useState({"createTeam":{"error":"","success":""},"editTeam":{"error":"","success":""},"createService":{"error":"","success":""},"editService":{"error":"","success":""},"removeService":{"error":"","success":""},"removeTeam":{"error":"","success":""},"editIncident":{"error":"","success":""},"handleJoin":{"error":"","success":""},"defaultError":{"error":"","success":""}})
   const [showEditServiceForm,setShowEditServiceForm] = useState("")
   const [email,setEmail] = useState("")
-  const getIncidents=async(cursor)=>
+  const getIncidents=async(cursor:string)=>
     { setLoading(true) 
       const requestOptions = 
       {
@@ -76,7 +80,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
         setLoading(false)
       }
     }
-  const handlejoin = async(e)=>
+  const handlejoin = async(e:React.FormEvent<HTMLFormElement>)=>
     {
       e.preventDefault()
       try{
@@ -122,8 +126,8 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
 
       }
     }
-  const handleRemoveService = async(e,id)=>{
-    e.preventDefault()
+  const handleRemoveService = async(id:string)=>{
+
     const requestOptions = 
       {
           method:'DELETE',
@@ -141,7 +145,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
         if(res.ok)
           {
 
-            setServices((prev)=>prev.filter((s)=>s.id != id && s ))
+            setServices((prev:Array<ServiceType>)=>prev.filter((s:ServiceType)=>s.id != id && s ))
             setShowEditServiceForm("")
        
           }
@@ -160,10 +164,10 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
 
         }
   }
-  const handleEditService = async(e,id)=>
+  const handleEditService = async(e:React.FormEvent<HTMLFormElement>,id:string)=>
     {
       e.preventDefault()
-      const editedTeam = teams.find((t)=>t.name==editTeam&&t)?.id
+      const editedTeam = teams.find((t:TeamType)=>t.name==editTeam&&t)?.id
       
       const requestOptions = 
       {
@@ -182,7 +186,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
         if(res.ok)
           {
             const service = await res.json()
-            setServices((prev)=>prev.map((s)=>s.id == service.id? service : s ))
+            setServices((prev:Array<ServiceType>)=>prev.map((s:ServiceType)=>s.id == service.id? service : s ))
             setNotify(prev=> ({...prev,editService:{"error":"","success":"service has been Edited"}}))
             setShowEditServiceForm("")
             setEditServiceName("")
@@ -203,10 +207,10 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
        setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
         }
     }
-  const handleCreateService = async(e)=>
+  const handleCreateService = async(e:React.FormEvent<HTMLFormElement>)=>
     {
       e.preventDefault()
-      const editedTeam = teams.find((t)=>t.name==team&&t)?.id
+      const editedTeam = teams.find((t:TeamType)=>t.name==team&&t)?.id
 
       const requestOptions = 
       {
@@ -225,7 +229,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
         if(res.ok)
           {
             const service = await res.json()
-            setServices((prev)=>[...prev,service])
+            setServices((prev:Array<ServiceType>)=>[...prev,service])
             setNotify(prev=> ({...prev,createService:{"error":"","success":"service has been created"}}))
 
             setShowServiceForm(false)
@@ -245,7 +249,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
                      setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
         }
     }
-  const handleEditTeam = async(e,id)=>
+  const handleEditTeam = async(e:React.FormEvent<HTMLFormElement>,id:string)=>
     {
       e.preventDefault() 
       const requestOptions = 
@@ -265,7 +269,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
       if(res.ok)
         {
           const team = await res.json()
-          setTeams((prev)=>prev.map((t)=>t.id == team.id? team:t))
+          setTeams((prev:Array<TeamType>)=>prev.map((t:TeamType)=>t.id == team.id? team:t))
         setNotify(prev=> ({...prev,editTeam:{"error":"","success":"Team has been edited"}}))
           setEditTeamName("")
           setShowEditTeamForm("")
@@ -283,7 +287,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
           setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
       }
     }
-  const handleCreateTeam = async(e)=>
+  const handleCreateTeam = async(e:React.FormEvent<HTMLFormElement>)=>
     {
       e.preventDefault() 
       const requestOptions = 
@@ -303,7 +307,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
           if(res.ok)
             {
               const team = await res.json()
-              setTeams((prev)=>[...prev,team])
+              setTeams((prev:Array<TeamType>)=>[...prev,team])
               setNotify(prev=> ({...prev,createTeam:{"error":"","success":"Team has been created"}}))
               setTeamName("")
               setShowTeamForm(false)
@@ -324,9 +328,9 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
 
           }
     }
-    const handleRemoveTeam = async(e,id)=>
+    const handleRemoveTeam = async(id:string)=>
       {
-        e.preventDefault() 
+   
         const requestOptions = 
             {
                 method:'DELETE',
@@ -342,7 +346,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
               }
             if(res.ok)
               {
-                setTeams((prev)=>prev.filter((t)=>t.id != id && t))
+                setTeams((prev:Array<TeamType>)=>prev.filter((t:TeamType)=>t.id != id && t))
 
     
               }
@@ -456,7 +460,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
         if(res.ok)
           {
             const us = await res.json()
-            setUsers(us.filter((user)=>user.role != "WORKSPACEADMIN"))
+            setUsers(us.filter((user:ProfileType)=>user.role != "WORKSPACEADMIN"))
 
           }
           else
@@ -475,7 +479,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
         getUsers()
         getTeams()
         getServices()
-        getIncidents(null)
+        getIncidents("")
     },[])
     useEffect(()=>
       {
@@ -496,7 +500,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
             <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
               <h2 className="text-xl font-semibold text-slate-800 mb-5">Manage Workspace Users</h2>
               <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
-                {users.length != 0 ? users.map((user)=><User  profile={profile} user={user} setUsers={setUsers}/> ):<h2 className="text-center text-sm text-slate-500 py-6">no user found.</h2>}
+                {users.length != 0 ? users.map((user:ProfileType)=><User  profile={profile} user={user} setUsers={setUsers}/> ):<h2 className="text-center text-sm text-slate-500 py-6">no user found.</h2>}
               </div>
             </div>
             <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
@@ -504,12 +508,12 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
               <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
              
                 {teams.length != 0?
-                  teams.map((team)=> (
+                  teams.map((team:TeamType)=> (
                     <div className='rounded-lg border border-slate-200 p-4 space-y-3'>
                   <Team team={team} error={notify['removeTeam'].error}/>
                   {!showEditTeamForm&& <button onClick={()=>setShowEditTeamForm(team.id)} className='bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer'>Edit</button>}
 
-                  <button onClick={(e)=>handleRemoveTeam(e,team.id)} className='bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer'>Remove</button>
+                  <button onClick={()=>handleRemoveTeam(team.id)} className='bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer'>Remove</button>
 
                   {showEditTeamForm == team.id &&(
 
@@ -549,14 +553,14 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
               <h2 className='text-xl font-semibold text-slate-800 mb-5'>Manage Workspace Services</h2>
               <div className='grid grid-cols-1 xl:grid-cols-2 gap-4'>
                 {services.length != 0?
-                  services.map((service)=>
+                  services.map((service:ServiceType)=>
                   
                   
                   (
                     <div className='rounded-lg border border-slate-200 p-4 space-y-3'>
                   <Service service={service} error={notify['removeService'].error} />
                     {!showEditServiceForm &&<button onClick={()=>setShowEditServiceForm(service.id)} className='bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer'>Edit</button>}
-                    <button onClick={(e)=>handleRemoveService(e,service.id)} className='bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer'>Remove</button>
+                    <button onClick={()=>handleRemoveService(service.id)} className='bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm hover:bg-red-100 cursor-pointer'>Remove</button>
 
                     {showEditServiceForm == service.id && 
                       (
@@ -568,7 +572,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
                             <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={editTeam} onChange={(e) => setEditTeam(e.target.value)}>
                   
                   <option value="">Select a team...</option>
-                  {teams && teams.map((t)=><option value={t.name}>{t.name}</option>)}
+                  {teams && teams.map((t:TeamType)=><option value={t.name}>{t.name}</option>)}
                   </select>
                   <button className='bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer'>Edit</button>
                   <button onClick={()=>setShowEditServiceForm("")} className='bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer' type='button'>Cancel</button>
@@ -593,7 +597,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
                       <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={team} onChange={(e) => setTeam(e.target.value)}>
             
             <option value="">Select a team...</option>
-            {teams && teams.map((t)=><option value={t.name}>{t.name}</option>)}
+            {teams && teams.map((t:TeamType)=><option value={t.name}>{t.name}</option>)}
             </select>
             <button className='	bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer'>Create</button>
             {notify['createService'].error!=""&&<h3 className='text-red-500 text-center'>{notify['createService'].error}</h3>}
@@ -605,7 +609,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
             <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>
               <h2 className='text-xl font-semibold text-slate-800 mb-5'>Manage Workspace Incidents</h2>
               <div className='flex flex-col gap-4'>
-                  {incidents && incidents.items.length != 0 ? incidents.items.map((incident)=>
+                  {incidents && incidents.items.length != 0 ? incidents.items.map((incident:IncidentType)=>
                   {
                     return(<div className='rounded-xl border border-slate-200 p-5 shadow-sm'> 
                   <Incident incident={incident} /></div>)}):<h3 className="text-center text-sm text-slate-500 py-6">no incident found.</h3>}

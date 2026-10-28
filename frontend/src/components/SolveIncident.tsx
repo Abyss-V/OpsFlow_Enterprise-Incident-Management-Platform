@@ -4,15 +4,16 @@ import { useAuth } from './AuthContext'
 import Navbar from './Navbar'
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
+import { type IncidentType } from './IncidentType'
 const SolveIncident = ({profile}:{profile:ProfileType}) => {
     const {id,incidentId} = useParams()
     const {token,logout} = useAuth()
-    const [incident,setIncident] = useState(null)
+    const [incident,setIncident] = useState<IncidentType>()
     const navigate = useNavigate()
     const [error,setError]= useState("")
     const [solution,setSolution] = useState("")
 
-    const handleSolveIncident = async(e)=>
+    const handleSolveIncident = async(e:React.FormEvent<HTMLFormElement>)=>
         {
             e.preventDefault()
             const requestOptions = 

@@ -5,12 +5,13 @@ import { useAuth } from './AuthContext'
 import type { ProfileType } from './ProfileType'
 import type { IncidentsType } from './IncidentsType'
 import { readApiError } from './utils/apiError'
+import type { IncidentType } from './IncidentType'
 const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,profile:ProfileType,setIncidents:any}) => {
   const {token,logout} = useAuth()
   const navigate = useNavigate()
   const [success,setSuccess] = useState("")
   const [error,setError] = useState("")
-  const handleTakeOwnership = async(id)=>
+  const handleTakeOwnership = async(id:string)=>
     {
       const requestOptions = 
         {
@@ -33,7 +34,7 @@ const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,pro
           if(res.ok)
             {
               const data = await res.json()
-              setIncidents(prev=>({...prev,items: prev.items.map(incident=>incident.id==id ? {...incident,owner:data.id,status:"IN_PROGRESS"}:incident)
+              setIncidents((prev:IncidentsType)=>({...prev,items: prev.items.map((incident:IncidentType)=>incident.id==id ? {...incident,owner:data.id,status:"IN_PROGRESS"}:incident)
           }))
               setSuccess(id)
          
@@ -61,7 +62,7 @@ const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,pro
   return (
     <div className='flex flex-col gap-4'>
       {incidents.items && incidents.items.length != 0?
-      incidents.items.map((incident)=>
+      incidents.items.map((incident:IncidentType)=>
       (<div className='rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-200 transition-colors'>
       <Incident incident={incident}/>
       {profile.role == "AGENT" && 

@@ -3,16 +3,17 @@ import { useNavigate } from "react-router-dom"
 import { useAuth } from "./AuthContext";
 import type { IncidentType } from "./IncidentType";
 import { readApiError } from './utils/apiError'
+import type { ServiceType } from "./ServiceType";
 const Incident = ({incident}:{incident:IncidentType}) => {
   const navigate = useNavigate()
   const {token,logout} = useAuth()
   const [showserviceEdit,setShowServiceEdit] = useState("")
-  const [services,setServices] = useState([])
+  const [services,setServices] = useState<Array<ServiceType>>([])
   const [service,setService] = useState("")
   const [notify,setNotify]= useState({"serviceChange":{"error":"","success":""},"defaultError":{"error":"","success":""}})
 
   const endpoint = window.location.pathname;
-  const handleServiceChange= async(e)=>
+  const handleServiceChange= async(e:React.FormEvent<HTMLFormElement>)=>
     {
       e.preventDefault()
       const requestOptions = 
@@ -146,7 +147,7 @@ incident.priority === "MEDIUM" ? "bg-amber-100 text-amber-700" :
           <h3>Service</h3>
           <select className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" value={service} onChange={(e)=>setService(e.target.value)}>
             <option value="">Select Service...</option>
-            {services && services.map((service)=><option value={service.name}>{service.name}</option>)}
+            {services && services.map((service:ServiceType)=><option value={service.name}>{service.name}</option>)}
           </select>
    
           <button className="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm hover:bg-slate-200 cursor-pointer">Edit</button>

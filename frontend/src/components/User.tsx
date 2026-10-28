@@ -3,6 +3,8 @@ import { useAuth } from "./AuthContext"
 import { useNavigate } from "react-router-dom"
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
+import type { WorkspaceType } from "./WorkspaceType"
+import type { TeamType } from "./TeamType"
 const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:ProfileType}) => {
     const [notify,setNotify]= useState({"addUser":{"error":"","success":""},"teamUserEdit":{"error":"","success":""},"roleEdit":{"error":"","success":""},"teamUserRemove":{"error":"","success":""},defaultError: { error: "", success: "" },
 handleUserRemove: { error: "", success: "" }})
@@ -10,22 +12,22 @@ handleUserRemove: { error: "", success: "" }})
     const [role,setRole] = useState("")
     const [roles,setRoles] = useState([])
     const {token,logout} = useAuth()
-    const [teams,setTeams] = useState([])
+    const [teams,setTeams] = useState<Array<TeamType>>([])
     const [workspace,setWorkspace] = useState("")
-    const [workspaces,setWorkspaces] = useState([])
+    const [workspaces,setWorkspaces] = useState<Array<WorkspaceType>>([])
     const [team,setTeam] = useState("")
     const navigate = useNavigate()
 
-    const handleTeamAddUser = async(e)=>
+    const handleTeamAddUser = async()=>
         {
-            e.preventDefault()
+
             if(team == "")
                 {
                     setNotify(prev=> ({...prev,addUser:{"error":"Something wrong with the add","success":""}}))
 
                     return;
                 }
-            const addto = teams.find((t)=>t.name == team &&t)?.id
+            const addto = teams.find((t:TeamType)=>t.name == team &&t)?.id
 
             const requestOptions = 
             {
@@ -45,7 +47,7 @@ handleUserRemove: { error: "", success: "" }})
             if(res.ok)
                 {
                     const addeduser = await res.json()
-                    setUsers((prev)=>prev.map((usr)=>usr.id==user.id ? addeduser:usr))
+                    setUsers((prev:Array<ProfileType>)=>prev.map((usr:ProfileType)=>usr.id==user.id ? addeduser:usr))
                     setNotify(prev=> ({...prev,addUser:{"error":"","success":"user added to the team"}}))
           
                     setShowEdit("")
@@ -84,7 +86,7 @@ handleUserRemove: { error: "", success: "" }})
                 if(res.ok)
                     {
                         const removedTeamUser = await res.json()
-                        setUsers((prev)=>prev.map((usr)=>usr.id==user.id ? removedTeamUser:usr))
+                        setUsers((prev:Array<ProfileType>)=>prev.map((usr:ProfileType)=>usr.id==user.id ? removedTeamUser:usr))
                         setNotify(prev=> ({...prev,teamUserRemove:{"error":"","success":"user has been removed from the team"}}))
                     
                 
@@ -121,7 +123,7 @@ handleUserRemove: { error: "", success: "" }})
             if(res.ok)
                 {
                     
-                    setUsers((prev)=>prev.filter((usr)=>usr.id!=user.id && usr))
+                    setUsers((prev:Array<ProfileType>)=>prev.filter((usr:ProfileType)=>usr.id!=user.id && usr))
                     
 
                 
@@ -140,9 +142,9 @@ handleUserRemove: { error: "", success: "" }})
             
         }
     
-    const handleWorkspaceUserEdit = async(e)=>
+    const handleWorkspaceUserEdit = async()=>
         {
-            e.preventDefault()
+
             const requestOptions = 
             {
                 method:'PUT',
@@ -160,7 +162,7 @@ handleUserRemove: { error: "", success: "" }})
             if(res.ok)
                 {
                     const editeduser =  await res.json()
-                    setUsers((prev)=>prev.map((usr)=>usr.id==user.id ? editeduser:usr))
+                    setUsers((prev:Array<ProfileType>)=>prev.map((usr)=>usr.id==user.id ? editeduser:usr))
                     setShowEdit("")
                     setTeam("")
                     setNotify(prev=> ({...prev,teamUserEdit:{"error":"","success":"User team is edited"}}))
@@ -208,7 +210,7 @@ handleUserRemove: { error: "", success: "" }})
                     setNotify(prev=> ({...prev,roleEdit:{"error":"","success":"Role changed"}}))
 
                     setShowEdit("")
-                    setUsers((prev)=>prev.map((u)=>
+                    setUsers((prev:Array<ProfileType>)=>prev.map((u:ProfileType)=>
                         {
                             if(u.id == user.id)
                                 {
@@ -252,7 +254,7 @@ handleUserRemove: { error: "", success: "" }})
                 if(res.ok)
                     {
                  
-                        setUsers((prev)=> prev.filter((usr)=>usr.id != user.id))
+                        setUsers((prev:Array<ProfileType>)=> prev.filter((usr:ProfileType)=>usr.id != user.id))
 
                   
                     }
@@ -419,13 +421,13 @@ handleUserRemove: { error: "", success: "" }})
             <select className="w-full rounded-lg border  border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={role} onChange={(e) => setRole(e.target.value)}>
             
             <option value="">Select a role...</option>
-            {profile.role =="PLATFORMADMIN" && roles && roles.map((roleName)=>(!["EMPLOYEE","AGENT","PLATFORMADMIN","VISITOR"].includes(roleName))&&<option value={roleName}>{roleName}</option>)}
-            {profile.role =="WORKSPACEADMIN" && roles && roles.map((roleName)=>(!["WORKSPACEADMIN","PLATFORMADMIN","VISITOR"].includes(roleName))&&<option value={roleName}>{roleName}</option>)}
+            {profile.role =="PLATFORMADMIN" && roles && roles.map((roleName:string)=>(!["EMPLOYEE","AGENT","PLATFORMADMIN","VISITOR"].includes(roleName))&&<option value={roleName}>{roleName}</option>)}
+            {profile.role =="WORKSPACEADMIN" && roles && roles.map((roleName:string)=>(!["WORKSPACEADMIN","PLATFORMADMIN","VISITOR"].includes(roleName))&&<option value={roleName}>{roleName}</option>)}
             
 </select>
 {user.workspace == null && (<select className="w-full rounded-lg border  border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={workspace} onChange={(e)=>setWorkspace(e.target.value)}>
                 <option>Select Workspace...</option>
-                {workspaces && workspaces.map((w)=><option value={w.id}>{w.id}</option>)}
+                {workspaces && workspaces.map((w:WorkspaceType)=><option value={w.id}>{w.id}</option>)}
 
             </select>)}
 <button onClick={()=>handleUserEdit()}className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer">Edit Role</button>
@@ -455,7 +457,7 @@ handleUserRemove: { error: "", success: "" }})
             <select className="w-full rounded-lg border  border-slate-300 bg-white px-3 py-2 text-sm text-slate-700" value={team} onChange={(e) => setTeam(e.target.value)}>
                   
                   <option value="">Select a team...</option>
-                  {teams && teams.map((t)=><option value={t.name}>{t.name}</option>)}
+                  {teams && teams.map((t:TeamType)=><option value={t.name}>{t.name}</option>)}
                   </select>
                   {notify.teamUserEdit.error && (
   <h3 className="text-red-500 text-center">
@@ -469,7 +471,7 @@ handleUserRemove: { error: "", success: "" }})
 )}
                   {notify["addUser"].error!=""&&<h3 className='text-red-500 text-center'>{notify["addUser"].error}</h3>}
                   {notify["addUser"].success&&<h3 className='text-green-500 text-center'>{notify["addUser"].success}</h3>}
-        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer" onClick={user.team ?(e)=>handleWorkspaceUserEdit(e):(e)=>handleTeamAddUser(e)}>{user.team?"Edit Team":"Add"}</button>
+        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 cursor-pointer" onClick={user.team ?()=>handleWorkspaceUserEdit():()=>handleTeamAddUser()}>{user.team?"Edit Team":"Add"}</button>
         
     
 </div>)}
