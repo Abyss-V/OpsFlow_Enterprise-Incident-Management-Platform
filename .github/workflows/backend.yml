@@ -1,0 +1,16 @@
+name: backend
+on: [push,pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: setup repository
+        uses: actions/checkout@v7
+      - name: configure java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: run tests
+        run: ./mvnw clean test
+        working-directory: backend
