@@ -2,7 +2,7 @@
 name: Frontend CI
 on: [push, pull_request]
 permissions:
-  content: read
+  contents: read
 jobs:
   frontend:
     runs-on: ubuntu-latest
