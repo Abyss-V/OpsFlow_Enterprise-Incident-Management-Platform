@@ -12,7 +12,7 @@ export type IncidentsType =
     service:string;
     owner:string;
     assignedTeam:string;
-    serverity:string;
+    severity:string;
     priority:string;
     closedAt:string;
     resolvedAt:string;
