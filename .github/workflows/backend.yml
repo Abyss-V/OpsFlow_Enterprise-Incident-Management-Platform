@@ -11,6 +11,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: run tests
-        run: ./mvnw clean test
+      - name: Generate test JWT keys
+        run: |
+          umask 077
+          mkdir -p backend/target/ci-keys
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out backend/target/ci-keys/private.pem
+          openssl pkey -in backend/target/ci-keys/private.pem -pubout -out backend/target/ci-keys/public.pem
+      - name: Run tests
         working-directory: backend
+        env:
+          JWT_PRIVATE_KEY: file:${{ github.workspace }}/backend/target/ci-keys/private.pem
+          JWT_PUBLIC_KEY: file:${{ github.workspace }}/backend/target/ci-keys/public.pem
+        run: ./mvnw clean test
