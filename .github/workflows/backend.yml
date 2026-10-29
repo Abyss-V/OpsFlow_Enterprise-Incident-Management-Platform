@@ -11,15 +11,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      
       - name: Generate test JWT keys
         run: |
           umask 077
-          mkdir -p backend/target/ci-keys
-          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out backend/target/ci-keys/private.pem
-          openssl pkey -in backend/target/ci-keys/private.pem -pubout -out backend/target/ci-keys/public.pem
+          mkdir -p "$RUNNER_TEMP/opsflow-jwt"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$RUNNER_TEMP/opsflow-jwt/private.pem"
+          openssl pkey -in "$RUNNER_TEMP/opsflow-jwt/private.pem" -pubout -out "$RUNNER_TEMP/opsflow-jwt/public.pem"
+
       - name: Run tests
         working-directory: backend
         env:
-          JWT_PRIVATE_KEY: file:${{ github.workspace }}/backend/target/ci-keys/private.pem
-          JWT_PUBLIC_KEY: file:${{ github.workspace }}/backend/target/ci-keys/public.pem
+          JWT_PRIVATE_KEY: file:${{ runner.temp }}/opsflow-jwt/private.pem
+          JWT_PUBLIC_KEY: file:${{ runner.temp }}/opsflow-jwt/public.pem
         run: ./mvnw clean test
