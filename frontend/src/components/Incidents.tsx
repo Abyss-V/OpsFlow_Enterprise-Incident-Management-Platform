@@ -1,12 +1,13 @@
+import type { Dispatch, SetStateAction } from "react"
 import { useEffect, useState } from 'react'
 import Incident from './Incident'
 import { useNavigate } from 'react-router-dom'
-import { useAuth } from './AuthContext'
+import { useAuth } from './useAuth'
 import type { ProfileType } from './ProfileType'
 import type { IncidentsType } from './IncidentsType'
 import { readApiError } from './utils/apiError'
 import type { IncidentType } from './IncidentType'
-const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,profile:ProfileType,setIncidents:any}) => {
+const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,profile:ProfileType,setIncidents:Dispatch<SetStateAction<IncidentsType>>}) => {
   const {token,logout} = useAuth()
   const navigate = useNavigate()
   const [success,setSuccess] = useState("")
@@ -44,7 +45,7 @@ const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,pro
            const message = await readApiError(res)
                 setError(message)
               }
-        }catch(err)
+        }catch
         {
       setError("something wrong with the server")
         }

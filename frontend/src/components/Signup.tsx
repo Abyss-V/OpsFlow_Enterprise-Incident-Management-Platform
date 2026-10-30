@@ -1,7 +1,8 @@
+import type { FormEvent } from "react"
 import { useEffect, useState } from 'react'
 import '../App.css'
 import { useNavigate } from 'react-router-dom'
-import { useAuth } from './AuthContext'
+import { useAuth } from './useAuth'
 import { readApiError } from './utils/apiError'
 const Signup = () => {
     const [name,setName] = useState("")
@@ -11,7 +12,7 @@ const Signup = () => {
     const [success,setSuccess] = useState("")
     const navigate = useNavigate()
     const {logout} = useAuth();
-    const handlesubmit = async (e:any)=>
+    const handlesubmit = async (e:FormEvent<HTMLFormElement>)=>
         {
 
             e.preventDefault()
@@ -54,7 +55,7 @@ const Signup = () => {
 
                 
             }
-        }catch(err:any)
+        }catch
         {
             setError("something wrong with the server")
         }

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Navbar from "./Navbar"
-import { useAuth } from "./AuthContext"
+import { useAuth } from "./useAuth"
 import { useNavigate } from "react-router-dom"
 import Incident from "./Incident"
 import type { ProfileType } from './ProfileType'
@@ -50,7 +50,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           {
             
             getIncidents("")
-            setNotify((prev:any)=>({...prev,handleCloseIncident:{"error":"","success":"incident has been closed"}}))
+            setNotify((prev)=>({...prev,handleCloseIncident:{"error":"","success":"incident has been closed"}}))
 
 
           }
@@ -58,10 +58,10 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           {
                             const message = await readApiError(res)
 
-            setNotify((prev:any)=>({...prev,handleCloseIncident:{"error":message,"success":""}}))
+            setNotify((prev)=>({...prev,handleCloseIncident:{"error":message,"success":""}}))
           }
         }
-        catch(err)
+        catch
         
         {
                setNotify(prev => ({
@@ -95,7 +95,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
             
             getIncidents("")
             
-            setNotify((prev:any)=>({...prev,handleEditIncident:{"error":"","success":"incident has been edited"}}))
+            setNotify((prev)=>({...prev,handleEditIncident:{"error":"","success":"incident has been edited"}}))
             setShowEdit("")
 
           }
@@ -103,10 +103,10 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           {
                             const message = await readApiError(res)
 
-            setNotify((prev:any)=>({...prev,handleEditIncident:{"error":message,"success":""}}))
+            setNotify((prev)=>({...prev,handleEditIncident:{"error":message,"success":""}}))
           }
         }
-        catch(err)
+        catch
         
         {
                  setNotify(prev => ({
@@ -156,7 +156,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
         setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
 
             }
-      }catch(err)
+      }catch
       {
             setNotify(prev => ({
     ...prev,
@@ -192,7 +192,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           {
     
             getIncidents("")
-            setNotify((prev:any)=>({...prev,createIncident:{"error":"","success":"incident has been created"}}))
+            setNotify((prev)=>({...prev,createIncident:{"error":"","success":"incident has been created"}}))
 
 
           }
@@ -200,10 +200,10 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           {
                              const message = await readApiError(res)
 
-            setNotify((prev:any)=>({...prev,createIncident:{"error":message,"success":""}}))
+            setNotify((prev)=>({...prev,createIncident:{"error":message,"success":""}}))
           }
         }
-        catch(err)
+        catch
         
         {
                  setNotify(prev => ({
@@ -246,7 +246,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
         setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
             }
         }
-        catch(err)
+        catch
         
         {
                 setNotify(prev => ({
@@ -261,6 +261,8 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
        
             getIncidents("")
             getServices()
+      // Intentionally run on mount using initial values.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       },[])
       useEffect(()=>
         {

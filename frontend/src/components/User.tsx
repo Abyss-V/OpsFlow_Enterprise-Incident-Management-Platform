@@ -1,11 +1,12 @@
+import type { Dispatch, SetStateAction } from "react"
 import { useEffect, useState } from "react"
-import { useAuth } from "./AuthContext"
+import { useAuth } from "./useAuth"
 import { useNavigate } from "react-router-dom"
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
 import type { WorkspaceType } from "./WorkspaceType"
 import type { TeamType } from "./TeamType"
-const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:any,profile:ProfileType}) => {
+const User = ({user,setUsers,profile}:{user:ProfileType,setUsers:Dispatch<SetStateAction<Array<ProfileType>>>,profile:ProfileType}) => {
     const [notify,setNotify]= useState({"addUser":{"error":"","success":""},"teamUserEdit":{"error":"","success":""},"roleEdit":{"error":"","success":""},"teamUserRemove":{"error":"","success":""},defaultError: { error: "", success: "" },
 handleUserRemove: { error: "", success: "" }})
     const [showEdit,setShowEdit] = useState("")
@@ -61,7 +62,7 @@ handleUserRemove: { error: "", success: "" }})
 
                     }
             }
-            catch(err)
+            catch
             {
                                     setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with server","success":""}}))
 
@@ -98,7 +99,7 @@ handleUserRemove: { error: "", success: "" }})
 
                     }
                 }
-                catch(err)
+                catch
                 {
                                            setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
 
@@ -134,7 +135,7 @@ handleUserRemove: { error: "", success: "" }})
                                            setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
                 }
             }
-            catch(err)
+            catch
             {
                                                            setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
 
@@ -177,7 +178,7 @@ handleUserRemove: { error: "", success: "" }})
 
                     }
                 }
-            catch(err)
+            catch
             {
                            setNotify(prev=> ({...prev,defaultError:{"error":"Something wrong with the server","success":""}}))
 
@@ -229,7 +230,7 @@ handleUserRemove: { error: "", success: "" }})
 
                     }
                 }
-            catch(err)
+            catch
             {
                 setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
     
@@ -264,7 +265,7 @@ handleUserRemove: { error: "", success: "" }})
 
                     }
                 }
-                catch(err)
+                catch
                 {
                                            setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
                 }                
@@ -303,7 +304,7 @@ handleUserRemove: { error: "", success: "" }})
 
                         }
                     }
-                    catch(err)
+                    catch
                     
                     {
                                            setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
@@ -341,7 +342,7 @@ handleUserRemove: { error: "", success: "" }})
                            const message = await readApiError(res)
                                            setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
                     }
-                }catch(err)
+                }catch
                 {
                        
                                            setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
@@ -376,7 +377,7 @@ handleUserRemove: { error: "", success: "" }})
                         }
              
                   }
-                  catch(err)
+                  catch
                   {
                                                                setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
 
@@ -386,6 +387,8 @@ handleUserRemove: { error: "", success: "" }})
        
             getRoles()
           
+            // Intentionally run on mount using initial values.
+            // eslint-disable-next-line react-hooks/exhaustive-deps
             },[])
         useEffect(()=>
             {

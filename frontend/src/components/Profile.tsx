@@ -2,7 +2,7 @@
 import Navbar from './Navbar'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAuth } from './AuthContext'
+import { useAuth } from './useAuth'
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
 const Profile = ({profile}:{profile:ProfileType}) => {
@@ -50,7 +50,7 @@ const Profile = ({profile}:{profile:ProfileType}) => {
                             setError(message)
 
             }
-        }catch(err:any)
+        }catch
         {
     
             setError("something wrong with the server")

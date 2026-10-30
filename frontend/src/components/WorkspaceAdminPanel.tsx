@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Navbar from './Navbar'
 import { useNavigate } from 'react-router-dom'
-import { useAuth } from './AuthContext'
+import { useAuth } from './useAuth'
 import User from './User'
 import Team from './Team'
 import Service from './Service'
@@ -30,12 +30,12 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
   const [editTeam,setEditTeam] = useState("")
   const [serviceName,setServiceName] = useState("")
   const [editServiceName,setEditServiceName] = useState("")
-  const [loading,setLoading] = useState(false)
+  const [loading,setLoading] = useState(true)
   const [notify,setNotify]= useState({"createTeam":{"error":"","success":""},"editTeam":{"error":"","success":""},"createService":{"error":"","success":""},"editService":{"error":"","success":""},"removeService":{"error":"","success":""},"removeTeam":{"error":"","success":""},"editIncident":{"error":"","success":""},"handleJoin":{"error":"","success":""},"defaultError":{"error":"","success":""}})
   const [showEditServiceForm,setShowEditServiceForm] = useState("")
   const [email,setEmail] = useState("")
-  const getIncidents=async(cursor:string)=>
-    { setLoading(true) 
+  const fetchIncidents=async(cursor:string)=>
+    { 
       const requestOptions = 
       {
         method:'GET',
@@ -45,7 +45,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
           Authorization:`Bearer ${token}`
         }
       }
-      try{
+    
         const params = new URLSearchParams({size:"10"
         })
         if(cursor) params.set("cursor",cursor)
@@ -54,32 +54,41 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
           {
             logout()
             navigate("/")
-            return;
+            throw new Error("Your session has expired");
+
           }
         if(res.ok)
           {
               const data  = await res.json()
-              setIncidents(prev=>({items:cursor?
-                [...prev.items,...data.items]
-                : data.items,
-                nextCursor:data.nextCursor}))
+              return data
                 
        
           }
-          else
-            {
-               const message = await readApiError(res)
-                                           setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
-            }
-      }catch(err)
-      {
-
-                                           setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with server","success":""}}))
-      }finally
-      {
-        setLoading(false)
-      }
+          if (!res.ok) {
+    throw new Error(await readApiError(res));
+  }
+        
     }
+    const getIncidents = (cursor:string)=>
+      {
+        fetchIncidents(cursor).then((data)=> setIncidents(prev=>({items:cursor?
+                [...prev.items,...data.items]
+                : data.items,
+                nextCursor:data.nextCursor}))).catch((err:unknown)=>
+                  {
+                
+      setNotify(prev => ({
+        ...prev,
+        defaultError: {
+          error: err instanceof Error
+            ? err.message
+            : "Something wrong with server",
+          success: "",
+        },
+      }));
+    }).finally(()=>setLoading(false))
+                  
+      }
   const handlejoin = async(e:React.FormEvent<HTMLFormElement>)=>
     {
       e.preventDefault()
@@ -120,7 +129,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
 
         }
       }
-      catch(err)
+      catch
       {
         setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
 
@@ -157,7 +166,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
             return;
           }
         }
-        catch(err)
+        catch
         
         {
                      setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
@@ -201,7 +210,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
   
         }
       }
-        catch(err)
+        catch
         
         {
        setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
@@ -243,7 +252,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
                      setNotify(prev=> ({...prev,createService:{"error":message,"success":""}}))
           }
         }
-        catch(err)
+        catch
         
         {
                      setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
@@ -281,7 +290,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
           setNotify(prev=> ({...prev,editTeam:{"error":message,"success":""}}))
         }
       }
-      catch(err)
+      catch
       
       {
           setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
@@ -321,7 +330,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
              
             }
           }
-          catch(err)
+          catch
           
           {
                          setNotify(prev=> ({...prev,createTeam:{"error":"something wrong with the server","success":""}}))
@@ -361,7 +370,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
               }
             
             }
-            catch(err)
+            catch
             
             {
                                 setNotify(prev=> ({...prev,removeTeam:{"error":"something wrong with the server","success":""}}))
@@ -400,7 +409,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
                   setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
             }
         }
-        catch(err)
+        catch
         
         {
                            setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
@@ -436,7 +445,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
                   setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
               }
           }
-          catch(err)
+          catch
           
           {
             setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
@@ -470,7 +479,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
                   setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
             }
         }
-        catch(err)
+        catch
         
         {
               setNotify(prev=> ({...prev,defaultError:{"error":"something wrong with the server","success":""}}))
@@ -480,6 +489,8 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
         getTeams()
         getServices()
         getIncidents("")
+    // Intentionally run on mount using initial values.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     },[])
     useEffect(()=>
       {
@@ -616,7 +627,9 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
 
                
               </div>
-              {incidents && incidents.nextCursor != null && (<button disabled={loading} onClick={()=>getIncidents(incidents.nextCursor)}>{loading?"Loading...":"Load More"}</button>)} 
+              {incidents && incidents.nextCursor != null && (<button disabled={loading} onClick={()=>{
+                setLoading(true)
+                getIncidents(incidents.nextCursor)}}>{loading?"Loading...":"Load More"}</button>)} 
 
             </div>
             <div className='bg-white rounded-xl border border-slate-200 shadow-sm p-6'>

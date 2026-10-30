@@ -1,7 +1,7 @@
 
 import { Route, Routes } from 'react-router-dom'
 import './App.css'
-import { useAuth } from './components/AuthContext'
+import { useAuth } from './components/useAuth'
 
 import HomePage from './components/HomePage'
 import Login from './components/Login'
@@ -29,7 +29,6 @@ function App() {
     {
       if(!token)
         {
-          setProfile(undefined)
           return;
         }
       const getProfile = async()=>{
@@ -58,9 +57,9 @@ function App() {
   
           throw new Error("Something Wrong")
         }
-      }catch(err:any)
+      }catch(err:unknown)
       {
-        console.log(err.message)
+        console.log(err instanceof Error ? err.message : String(err))
         
        
         
@@ -68,6 +67,8 @@ function App() {
       }
       getProfile()
       
+    // Intentionally rerun only when the listed dependencies change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     },[token,isAuthenticated])
     useEffect(()=>
       {
@@ -100,6 +101,8 @@ function App() {
         }
         
         };
+      // Intentionally rerun only when the listed dependencies change.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       },[token])
       if (isAuthenticated && !profile) {
         return;

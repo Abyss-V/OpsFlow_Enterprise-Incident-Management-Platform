@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import '../App.css'
-import { useAuth } from './AuthContext';
+import { useAuth } from './useAuth';
 import type { ProfileType } from './ProfileType'
 const Navbar = ({profile}:{profile:ProfileType}) => {
   const { logout } = useAuth();

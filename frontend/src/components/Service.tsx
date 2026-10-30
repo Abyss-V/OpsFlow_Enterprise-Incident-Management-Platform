@@ -1,6 +1,7 @@
+import type { ServiceType } from "./ServiceType"
 
 
-const Service = ({service,error}:{service: any,error:any}) => {
+const Service = ({service,error}:{service:ServiceType,error:string}) => {
   return (
    <div className="space-y-2 text-sm text-slate-700 break-words [&_span]:font-semibold [&_span]:text-slate-500">
    <h3><span>Service Id:</span> {service.id}</h3>

@@ -1,16 +1,27 @@
 import { useEffect, useState } from "react";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./useAuth";
 import { useNavigate } from "react-router-dom";
 import { readApiError } from './utils/apiError'
 import type { ProfileType } from './ProfileType'
 import { type WorkspaceType } from "./WorkspaceType";
-const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:String}) => {
+const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:string}) => {
   const [workspaceState,setWorkspaceState] = useState<WorkspaceType>()
   const [error,setError] = useState("")
   const {token} = useAuth()
   const navigate = useNavigate()
 
   
+          useEffect(()=>
+        {
+            const timer = setTimeout(() => {
+              setError("")
+  
+                }, 2000);
+            
+            return () => clearTimeout(timer);
+        
+        },[error])
+
     useEffect(()=>
       {
           const getworkspace = async()=>
@@ -35,27 +46,20 @@ const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:String}) 
                   {
                      const message = await readApiError(res)
 setError(message)                  }
-                  }catch(err)
+                  }catch
                   {
                     setError("something wrong with the server")
                   }
             }
             getworkspace()
+      // Intentionally run on mount using initial values.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       },[])
     if(workspace == null)
       {
         return <h2 className="text-center text-sm text-slate-500 py-4">No workspace found.</h2>
       }
-      useEffect(()=>
-        {
-            const timer = setTimeout(() => {
-              setError("")
   
-                }, 2000);
-            
-            return () => clearTimeout(timer);
-        
-        },[error])
   return (
     <div  className="space-y-3 min-w-0 text-sm text-slate-700 break-words [&_span]:font-semibold [&_span]:text-slate-500" >
       <h2><span>Workspace Id: </span>{workspaceState?.id}</h2>

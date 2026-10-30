@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom"
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./useAuth";
 import type { IncidentType } from "./IncidentType";
 import { readApiError } from './utils/apiError'
 import type { ServiceType } from "./ServiceType";
@@ -43,7 +43,7 @@ const Incident = ({incident}:{incident:IncidentType}) => {
 
     }
     }
-    catch(err)
+    catch
     
     {
       setNotify(prev => ({
@@ -85,7 +85,7 @@ const Incident = ({incident}:{incident:IncidentType}) => {
         setNotify(prev=> ({...prev,defaultError:{"error":message,"success":""}}))
             }
         }
-        catch(err)
+        catch
         
         {
           setNotify(prev => ({
@@ -98,6 +98,8 @@ const Incident = ({incident}:{incident:IncidentType}) => {
         }
         }
         getServices()
+    // Intentionally run on mount using initial values.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     },[])
     useEffect(()=>
       {

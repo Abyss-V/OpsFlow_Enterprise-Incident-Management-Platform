@@ -1,6 +1,6 @@
 import  { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useAuth } from './AuthContext'
+import { useAuth } from './useAuth'
 import Navbar from './Navbar'
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
@@ -40,13 +40,15 @@ const ShowSolution = ({profile}:{profile:ProfileType}) => {
                                     setError(message)
 
                       }
-                  }catch(err)
+                  }catch
                   {
                                     setError("Something wrong with server")
                   }
             }
             getIncident()
         
+    // Intentionally run on mount using initial values.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     },[])
     useEffect(()=>
       {

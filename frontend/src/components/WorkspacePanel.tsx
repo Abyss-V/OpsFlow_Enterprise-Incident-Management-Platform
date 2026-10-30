@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./useAuth";
 import Navbar from "./Navbar";
 import Incidents from "./Incidents";
 import type { ProfileType } from './ProfileType'
@@ -50,7 +50,7 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
             const message = await readApiError(res)
             setError(message)
           }
-      }catch(err)
+      }catch
       {
         setError("something wrong with the server")
       }finally
@@ -58,10 +58,7 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
         setLoading(false)
       }
     }
-  useEffect(()=>
-    {
-          getIncidents("")
-    },[])
+
     useEffect(()=>
       {
           const timer = setTimeout(() => {

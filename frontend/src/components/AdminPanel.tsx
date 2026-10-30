@@ -1,7 +1,8 @@
+import type { FormEvent } from "react"
 import { useEffect, useState } from 'react'
 import Navbar from './Navbar'
 
-import { useAuth } from './AuthContext'
+import { useAuth } from './useAuth'
 import Workspace from './Workspace'
 import { useNavigate } from 'react-router-dom'
 import User from './User'
@@ -26,7 +27,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
   const [editCountry,setEditCountry] = useState("")
   const [showEdit,setShowEdit] = useState("")
   const navigate = useNavigate()
-  const handlecreatesubmit = async(e:any)=>
+  const handlecreatesubmit = async(e:FormEvent<HTMLFormElement>)=>
     {
 
         e.preventDefault()
@@ -81,7 +82,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
 
             
         }
-    }catch(err:any)
+    }catch(err:unknown)
     {
           console.error(err);
   setNotify(prev => ({
@@ -95,7 +96,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
     
 
     }
-    const handleeditsubmit = async(e:any,id:string)=>
+    const handleeditsubmit = async(e:FormEvent<HTMLFormElement>,id:string)=>
       {
   
           e.preventDefault()
@@ -151,7 +152,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
         setNotify(prev=> ({...prev,editWorkspace:{"error":message,"success":""}}))
 
           }
-      }catch(err:any)
+      }catch(err:unknown)
       {
           console.error(err);
   setNotify(prev => ({
@@ -290,6 +291,8 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
           }
           getWorkspaces()
           getUsers()
+        // Intentionally run on mount using initial values.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
         },[])
         useEffect(()=>
           {
@@ -299,6 +302,8 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
                 navigate("/")
                 return;
               }
+          // Intentionally rerun only when the listed dependencies change.
+          // eslint-disable-next-line react-hooks/exhaustive-deps
           },[isAuthenticated])
           useEffect(()=>
             {

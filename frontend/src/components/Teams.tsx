@@ -1,6 +1,6 @@
 import  { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useAuth } from './AuthContext'
+import { useAuth } from './useAuth'
 import Navbar from './Navbar'
 import Team from './Team'
 import type { ProfileType } from './ProfileType'
@@ -44,7 +44,7 @@ const Teams = ({profile}:{profile:ProfileType}) => {
                                     setError(message)
                             }
                     }
-                    catch(err)
+                    catch
                     {
                         setError("something wrong with the server")
                     }
@@ -78,13 +78,15 @@ const Teams = ({profile}:{profile:ProfileType}) => {
 
                                 }
                         }
-                        catch(err)
+                        catch
                         {
                             setError("something wrong with the server")
                         }
                     }
                     getTeams()
                     getWorkspace()
+        // Intentionally run on mount using initial values.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
         },[])
         useEffect(()=>
             {
