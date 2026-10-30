@@ -34,7 +34,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
   const [notify,setNotify]= useState({"createTeam":{"error":"","success":""},"editTeam":{"error":"","success":""},"createService":{"error":"","success":""},"editService":{"error":"","success":""},"removeService":{"error":"","success":""},"removeTeam":{"error":"","success":""},"editIncident":{"error":"","success":""},"handleJoin":{"error":"","success":""},"defaultError":{"error":"","success":""}})
   const [showEditServiceForm,setShowEditServiceForm] = useState("")
   const [email,setEmail] = useState("")
-  const fetchIncidents=async(cursor:string)=>
+  const fetchIncidents=async(cursor:string | null)=>
     { 
       const requestOptions = 
       {
@@ -69,7 +69,7 @@ const WorkspaceAdminPanel = ({profile}:{profile:ProfileType}) => {
   }
         
     }
-    const getIncidents = (cursor:string)=>
+    const getIncidents = (cursor:string | null)=>
       {
         fetchIncidents(cursor).then((data)=> setIncidents(prev=>({items:cursor?
                 [...prev.items,...data.items]

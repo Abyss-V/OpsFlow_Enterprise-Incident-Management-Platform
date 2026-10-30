@@ -1,10 +1,9 @@
 export type TeamType =
 {
     id:string;
-    workspace:string;
+    workspaceId:string;
     name:string;
-    service:string;
+    serviceId:string | null;
     createdAt:string;
 
 }
-//incidents , getIncidents , team ,user, getUsers

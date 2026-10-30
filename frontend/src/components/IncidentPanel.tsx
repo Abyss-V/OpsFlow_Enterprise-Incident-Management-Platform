@@ -118,7 +118,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
   }));
         }
       }
-     const getIncidents=async(cursor:string)=>
+     const getIncidents=async(cursor:string | null)=>
     { setLoading(true) 
       const requestOptions = 
       {

@@ -6,16 +6,16 @@ export type IncidentType =
     description:string;
     status:string;
     createdAt:string;
-    version:BigInteger;
-    workspace:boolean;
+    version:number;
+    workspace:string;
     reporter:string;
     service:string;
-    owner:string;
+    owner:string | null;
     assignedTeam:string;
     severity:string;
     priority:string;
-    closedAt:string;
-    resolvedAt:string;
-    resolution:string;
+    closedAt:string | null;
+    resolvedAt:string | null;
+    resolution:string | null;
 
 }

@@ -13,7 +13,7 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
   const [error,setError] = useState("")
   const [incidents,setIncidents] = useState<IncidentsType>({items:[],nextCursor:''})
   const [loading,setLoading] = useState(false)
-  const getIncidents=async(cursor:string)=>
+  const getIncidents=async(cursor:string | null)=>
     { setLoading(true) 
       const requestOptions = 
       {
