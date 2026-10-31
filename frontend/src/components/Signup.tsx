@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config"
 import type { FormEvent } from "react"
 import { useEffect, useState } from 'react'
 import '../App.css'
@@ -35,7 +36,7 @@ const Signup = () => {
             }
             try
             {
-            const data = await fetch("http://localhost:8080/api/auth/signup",requestOptions)
+            const data = await fetch(`${API_BASE_URL}/api/auth/signup`,requestOptions)
             if(data.status==401)
                 {
                   logout()

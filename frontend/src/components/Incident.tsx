@@ -4,6 +4,7 @@ import { useAuth } from "./useAuth";
 import type { IncidentType } from "./IncidentType";
 import { readApiError } from './utils/apiError'
 import type { ServiceType } from "./ServiceType";
+import { API_BASE_URL } from "../config";
 const Incident = ({incident}:{incident:IncidentType}) => {
   const navigate = useNavigate()
   const {token,logout} = useAuth()
@@ -23,7 +24,7 @@ const Incident = ({incident}:{incident:IncidentType}) => {
           body: service
       }
       try{
-      const res = await fetch(`http://localhost:8080/api/workspaces/${incident.workspace}/incidents/${incident.id}/reclassify`,requestOptions)
+      const res = await fetch(`${API_BASE_URL}/api/workspaces/${incident.workspace}/incidents/${incident.id}/reclassify`,requestOptions)
     if(res.status==401)
       {
         logout()
@@ -65,7 +66,7 @@ const Incident = ({incident}:{incident:IncidentType}) => {
               headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
           }
           try{
-          const res = await fetch(`http://localhost:8080/api/workspaces/${incident.workspace}/services`,requestOptions)
+          const res = await fetch(`${API_BASE_URL}/api/workspaces/${incident.workspace}/services`,requestOptions)
         if(res.status==401)
           {
             logout()

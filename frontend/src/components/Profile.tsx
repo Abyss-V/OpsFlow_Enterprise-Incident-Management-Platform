@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config"
 
 import Navbar from './Navbar'
 import { useEffect, useState } from 'react'
@@ -26,7 +27,7 @@ const Profile = ({profile}:{profile:ProfileType}) => {
         }
         try
             {
-            const res = await fetch(`http://localhost:8080/api/users/${profile.id}`,requestOptions)
+            const res = await fetch(`${API_BASE_URL}/api/users/${profile.id}`,requestOptions)
             if(res.status==401)
                 {
                   logout()

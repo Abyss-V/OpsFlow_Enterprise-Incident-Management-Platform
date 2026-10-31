@@ -1,4 +1,10 @@
 package com.opsflow.backend.security;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import java.util.List;
+
 
 import com.nimbusds.jose.jwk.JWK;
 import com.nimbusds.jose.jwk.JWKSet;
@@ -38,6 +44,8 @@ import java.security.interfaces.RSAPublicKey;
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
+    @Value("${app.cors.allowed-origin}")
+    private String allowedFrontendOrigin;
     private UserDetailsServiceImpl userDetailsService;
     @Value("${jwt.public.key}")
     RSAPublicKey pubkey;
@@ -53,6 +61,17 @@ public class SecurityConfig {
         return  new BCryptPasswordEncoder();
     }
 
+    @Bean
+    UrlBasedCorsConfigurationSource corsConfigurationSource()
+    {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of(allowedFrontendOrigin));
+        config.setAllowedMethods(List.of("GET","POST","PUT","DELETE","PATCH","OPTIONS"));
+        config.setAllowedHeaders(List.of("Authorization","Content-Type"));
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**",config);
+        return source;
+    }
     @Bean
     public SecurityFilterChain SecurityFilterChain(HttpSecurity http, AuthenticationManager authenticationManager) throws Exception
     {

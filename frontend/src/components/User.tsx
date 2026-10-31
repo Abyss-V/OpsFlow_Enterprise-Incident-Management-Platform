@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config"
 import type { Dispatch, SetStateAction } from "react"
 import { useEffect, useState } from "react"
 import { useAuth } from "./useAuth"
@@ -38,7 +39,7 @@ handleUserRemove: { error: "", success: "" }})
             }
             try
             {
-            const res =  await fetch(`http://localhost:8080/api/workspaces/${user.workspace}/teams/${addto}/users`,requestOptions)
+            const res =  await fetch(`${API_BASE_URL}/api/workspaces/${user.workspace}/teams/${addto}/users`,requestOptions)
             if(res.status==401)
                 {
                     logout()
@@ -77,7 +78,7 @@ handleUserRemove: { error: "", success: "" }})
                 }
                 try
                 {
-                const res =  await fetch(`http://localhost:8080/api/workspaces/${user.workspace}/teams/${user.team}/users/${user.id}`,requestOptions)
+                const res =  await fetch(`${API_BASE_URL}/api/workspaces/${user.workspace}/teams/${user.team}/users/${user.id}`,requestOptions)
                 if(res.status==401)
                     {
                         logout()
@@ -114,7 +115,7 @@ handleUserRemove: { error: "", success: "" }})
             }
             try
             {
-            const res =  await fetch(`http://localhost:8080/api/workspaces/${user.workspace}/users/${user.id}`,requestOptions)
+            const res =  await fetch(`${API_BASE_URL}/api/workspaces/${user.workspace}/users/${user.id}`,requestOptions)
             if(res.status==401)
                 {
                     logout()
@@ -153,7 +154,7 @@ handleUserRemove: { error: "", success: "" }})
                 body:JSON.stringify({newTeamName:team})
             }
             try{
-            const res =  await fetch(`http://localhost:8080/api/workspaces/${profile.workspace}/users/${user.id}`,requestOptions)
+            const res =  await fetch(`${API_BASE_URL}/api/workspaces/${profile.workspace}/users/${user.id}`,requestOptions)
             if(res.status==401)
                 {
                     logout()
@@ -198,7 +199,7 @@ handleUserRemove: { error: "", success: "" }})
                 body:role
             };
             try{
-            const res =  await fetch(`http://localhost:8080/api/workspaces/${user.workspace? user.workspace: workspace}/users/${user.id}/role`,requestOptions)
+            const res =  await fetch(`${API_BASE_URL}/api/workspaces/${user.workspace? user.workspace: workspace}/users/${user.id}/role`,requestOptions)
             if(res.status==401)
                 {
                     logout()
@@ -245,7 +246,7 @@ handleUserRemove: { error: "", success: "" }})
                     headers:{Authorization:`Bearer ${token}`}
                 }
                 try{
-                const res =  await fetch(`http://localhost:8080/api/users/${user.id}`,requestOptions)
+                const res =  await fetch(`${API_BASE_URL}/api/users/${user.id}`,requestOptions)
                 if(res.status==401)
                     {
                         logout()
@@ -284,7 +285,7 @@ handleUserRemove: { error: "", success: "" }})
                           headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
                       }
                       try{
-                      const res = await fetch(`http://localhost:8080/api/workspaces/${user.workspace}/teams`,requestOptions)
+                      const res = await fetch(`${API_BASE_URL}/api/workspaces/${user.workspace}/teams`,requestOptions)
                     if(res.status==401)
                       {
                         logout()
@@ -324,7 +325,7 @@ handleUserRemove: { error: "", success: "" }})
               
             }
             try{
-            const res =  await fetch(`http://localhost:8080/api/users/roles`,requestOptions)
+            const res =  await fetch(`${API_BASE_URL}/api/users/roles`,requestOptions)
             if(res.status==401)
                 {
                     logout()
@@ -357,7 +358,7 @@ handleUserRemove: { error: "", success: "" }})
               }
               try
               {
-                  const res = await fetch("http://localhost:8080/api/workspaces",requestOptions)
+                  const res = await fetch(`${API_BASE_URL}/api/workspaces`,requestOptions)
                   if(res.status==401)
                     {
                       logout()

@@ -5,6 +5,7 @@ import { useAuth } from './useAuth'
 import {  useNavigate } from 'react-router-dom'
 import { readApiError } from './utils/apiError'
 import "./Signup"
+import { API_BASE_URL } from "../config"
 
 const Login = () => {
 
@@ -31,7 +32,7 @@ const Login = () => {
             }
             try
             {
-            const data = await fetch("http://localhost:8080/api/auth/login",requestOptions)
+            const data = await fetch(`${API_BASE_URL}/api/auth/login`,requestOptions)
         
             if(data.ok)
             {
@@ -47,7 +48,7 @@ const Login = () => {
                         Authorization:`Bearer ${token}`
                     }
                 }
-                const res = await fetch("http://localhost:8080/api/users/profile",requestOptions)
+                const res = await fetch(`${API_BASE_URL}/api/users/profile`,requestOptions)
                 if(res.ok)
                 {
                     const profile = await res.json()

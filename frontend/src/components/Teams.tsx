@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config"
 import  { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from './useAuth'
@@ -25,7 +26,7 @@ const Teams = ({profile}:{profile:ProfileType}) => {
                     }
                     try
                     {
-                    const res =  await fetch(`http://localhost:8080/api/workspaces/${id}/teams`,requestOptions)
+                    const res =  await fetch(`${API_BASE_URL}/api/workspaces/${id}/teams`,requestOptions)
                     if(res.status==401)
                         {
                             logout()
@@ -58,7 +59,7 @@ const Teams = ({profile}:{profile:ProfileType}) => {
                         }
                         try
                         {
-                        const res =  await fetch(`http://localhost:8080/api/workspaces/${id}`,requestOptions)
+                        const res =  await fetch(`${API_BASE_URL}/api/workspaces/${id}`,requestOptions)
                         if(res.status==401)
                             {
                                 logout()

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config"
 import { useEffect, useState } from "react";
 import { useAuth } from "./useAuth";
 import { useNavigate } from "react-router-dom";
@@ -36,7 +37,7 @@ const Workspace = ({profile,workspace}:{profile:ProfileType,workspace?:string}) 
                 }
               }
               try{
-              const res = await fetch(`http://localhost:8080/api/workspaces/${workspace}`,requestOptions)
+              const res = await fetch(`${API_BASE_URL}/api/workspaces/${workspace}`,requestOptions)
               if(res.ok)
                 {
                   const data = await res.json();

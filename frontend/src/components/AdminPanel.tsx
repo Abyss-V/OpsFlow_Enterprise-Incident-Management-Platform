@@ -9,6 +9,7 @@ import User from './User'
 import type { ProfileType } from './ProfileType'
 import { readApiError } from './utils/apiError'
 import type { WorkspaceType } from './WorkspaceType'
+import { API_BASE_URL } from "../config"
 
 
 const AdminPanel = ({profile}:{profile:ProfileType}) => {
@@ -58,7 +59,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
         }
         try
         {
-        const data = await fetch("http://localhost:8080/api/workspaces",requestOptions)
+        const data = await fetch(`${API_BASE_URL}/api/workspaces`,requestOptions)
         if(data.status==401)
           {
             logout()
@@ -127,7 +128,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
           }
           try
           {
-          const data = await fetch(`http://localhost:8080/api/workspaces/${id}`,requestOptions)
+          const data = await fetch(`${API_BASE_URL}/api/workspaces/${id}`,requestOptions)
           if(data.status==401)
             {
               logout()
@@ -176,7 +177,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
             headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
         }
         try{
-            const res = await fetch(`http://localhost:8080/api/workspaces/${id}`,requestOptions)
+            const res = await fetch(`${API_BASE_URL}/api/workspaces/${id}`,requestOptions)
             if(res.status==401)
           {
             logout()
@@ -218,7 +219,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
                   headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
               }
               try{
-              const res = await fetch("http://localhost:8080/api/users",requestOptions)
+              const res = await fetch(`${API_BASE_URL}/api/users`,requestOptions)
             if(res.status==401)
               {
                 logout()
@@ -259,7 +260,7 @@ const AdminPanel = ({profile}:{profile:ProfileType}) => {
         }
         try
         {
-            const res = await fetch("http://localhost:8080/api/workspaces",requestOptions)
+            const res = await fetch(`${API_BASE_URL}/api/workspaces`,requestOptions)
             if(res.status==401)
               {
                 logout()

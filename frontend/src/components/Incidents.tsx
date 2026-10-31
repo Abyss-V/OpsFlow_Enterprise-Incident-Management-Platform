@@ -7,6 +7,7 @@ import type { ProfileType } from './ProfileType'
 import type { IncidentsType } from './IncidentsType'
 import { readApiError } from './utils/apiError'
 import type { IncidentType } from './IncidentType'
+import { API_BASE_URL } from "../config"
 const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,profile:ProfileType,setIncidents:Dispatch<SetStateAction<IncidentsType>>}) => {
   const {token,logout} = useAuth()
   const navigate = useNavigate()
@@ -25,7 +26,7 @@ const Incidents = ({incidents,profile,setIncidents}:{incidents:IncidentsType,pro
         }
         try{
 
-          const res = await fetch(`http://localhost:8080/api/workspaces/${profile.workspace}/incidents/${id}/ownership/assign`,requestOptions)
+          const res = await fetch(`${API_BASE_URL}/api/workspaces/${profile.workspace}/incidents/${id}/ownership/assign`,requestOptions)
           if(res.status == 401)
             {
               logout()

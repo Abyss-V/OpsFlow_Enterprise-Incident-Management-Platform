@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config"
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "./useAuth";
@@ -28,7 +29,7 @@ const WorkspacePanel = ({profile}:{profile:ProfileType}) => {
         const params = new URLSearchParams({size:"10"
         })
         if(cursor) params.set("cursor",cursor)
-        const res = await fetch(`http://localhost:8080/api/workspaces/${id}/incidents?${params}`,requestOptions)
+        const res = await fetch(`${API_BASE_URL}/api/workspaces/${id}/incidents?${params}`,requestOptions)
         if(res.status == 401)
           {
             logout()

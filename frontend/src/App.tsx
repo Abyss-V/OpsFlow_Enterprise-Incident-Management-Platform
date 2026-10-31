@@ -20,6 +20,7 @@ import ShowSolution from './components/ShowSolution'
 
 import Teams from './components/Teams'
 import { type ProfileType } from './components/ProfileType'
+import { API_BASE_URL } from './config'
 
 function App() {
   const { token, isAuthenticated ,logout} = useAuth();
@@ -40,7 +41,7 @@ function App() {
         }
         try
         {
-        const res = await fetch("http://localhost:8080/api/users/profile",requestOptions)
+        const res = await fetch(`${API_BASE_URL}/api/users/profile`,requestOptions)
         if(res.status == 401)
           {
             logout()
@@ -79,7 +80,7 @@ function App() {
      
         try {
           const res = await fetch(
-            "http://localhost:8080/api/users/profile",
+            `${API_BASE_URL}/api/users/profile`,
             {
               headers: {
                 Authorization: `Bearer ${token}`

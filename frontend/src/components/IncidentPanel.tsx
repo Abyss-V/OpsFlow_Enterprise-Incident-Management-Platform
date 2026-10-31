@@ -10,6 +10,7 @@ import { readApiError } from './utils/apiError'
 import type { ServiceType } from "./ServiceType"
 import type { IncidentsType } from "./IncidentsType"
 import type { IncidentType } from "./IncidentType"
+import { API_BASE_URL } from "../config"
 const IncidentPanel = ({profile}:{profile:ProfileType}) => {
     const {token,logout} = useAuth()
     const [incidents,setIncidents] = useState<IncidentsType>({items:[],nextCursor:''})
@@ -39,7 +40,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
             headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
         }
         try{
-          const res = await fetch(`http://localhost:8080/api/workspaces/${profile.workspace}/incidents/${id}/close`,requestOptions)
+          const res = await fetch(`${API_BASE_URL}/api/workspaces/${profile.workspace}/incidents/${id}/close`,requestOptions)
         if(res.status==401)
           {
             logout()
@@ -83,7 +84,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
             body:JSON.stringify({title:editTitle,description:editDescription,severity:editSeverity})
         }
         try{
-          const res = await fetch(`http://localhost:8080/api/workspaces/${profile.workspace}/incidents/${id}`,requestOptions)
+          const res = await fetch(`${API_BASE_URL}/api/workspaces/${profile.workspace}/incidents/${id}`,requestOptions)
         if(res.status==401)
           {
             logout()
@@ -133,7 +134,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
         const params = new URLSearchParams({size:"10"
         })
         if(cursor) params.set("cursor",cursor)
-        const res = await fetch(`http://localhost:8080/api/workspaces/${profile.workspace}/incidents?${params}`,requestOptions)
+        const res = await fetch(`${API_BASE_URL}/api/workspaces/${profile.workspace}/incidents?${params}`,requestOptions)
         if(res.status == 401)
           {
             logout()
@@ -181,7 +182,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
             body:JSON.stringify({title:title,description:description,severity:severity,service:serviceId})
         }
         try{
-          const res = await fetch(`http://localhost:8080/api/workspaces/${profile.workspace}/incidents`,requestOptions)
+          const res = await fetch(`${API_BASE_URL}/api/workspaces/${profile.workspace}/incidents`,requestOptions)
         if(res.status==401)
           {
             logout()
@@ -226,7 +227,7 @@ const IncidentPanel = ({profile}:{profile:ProfileType}) => {
           }
           try{
 
-          const res = await fetch(`http://localhost:8080/api/workspaces/${profile.workspace}/services`,requestOptions)
+          const res = await fetch(`${API_BASE_URL}/api/workspaces/${profile.workspace}/services`,requestOptions)
         if(res.status==401)
           {
             logout()
