@@ -37,3 +37,4 @@ backend/src/main/resources/app.key
 .idea/
 backend/.idea/
 backend/target/
+.env
